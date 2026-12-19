@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-18",
+  "last_updated": "2026-12-19",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1420,7 +1420,7 @@
       "exam_date": "2026-12-21",
       "official_url": "https://upsssc.gov.in/",
       "note": "Advt. No. 17-Exam/2026: 1,251 Livestock Extension Officer posts, Directorate of Animal Husbandry UP. Admit card download 17 Dec 2026 se upsssc.gov.in par (Reg. No. + Date of Birth), sirf mains fee paid shortlisted candidates. Main exam 21 Dec 2026, 10 AM-12 Noon. 11 Dec wali exam city slip admit card nahi hai.",
-      "instagram_post": null
+      "instagram_post": "https://www.instagram.com/reel/DhGlNnazsBq/"
     },
     {
       "id": "pspcl-cra-314-26-admit",
@@ -1442,6 +1442,17 @@
       "exam_date": "2026-12-20",
       "official_url": "https://uppsc.up.nic.in/",
       "note": "Advt. D-6/E-1/2025 (S-09/05): 168 Chikitsa Adhikari (Ayurved) posts. Admit card 17 Dec 2026 se uppsc.up.nic.in par OTR login se. Screening exam 20 Dec 2026, 2:30-4:30 PM, 7 districts. District slip admit card nahi hai.",
+      "instagram_post": null
+    },
+    {
+      "id": "rrb-ntpc-graduate-2026-admit",
+      "job_id": null,
+      "title": "RRB NTPC Graduate (CEN 06/2026) CBT-1 — E-Call Letter / Admit Card",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-23",
+      "official_url": "https://rrb.indianrailways.gov.in/",
+      "note": "CEN 06/2026, 3,548 Graduate posts. CBT-1 exam 23, 24, 28, 29, 30, 31 Dec 2026. E-Call Letter 19 Dec 2026 se phase-wise jaari — pehle 23 Dec exam walo ke liye, baaki dates ke liye exam se lagbhag 4 din pehle. rrb.indianrailways.gov.in / apne regional RRB par Registration No. + DOB/password se download karke print nikalein. City intimation slip admit card nahi hai — asli e-Call Letter alag se download hoga, usi par centre, shift aur reporting time hoga.",
       "instagram_post": null
     }
   ],

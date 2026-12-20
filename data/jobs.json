@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-19",
+  "last_updated": "2026-12-20",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1453,6 +1453,28 @@
       "exam_date": "2026-12-23",
       "official_url": "https://rrb.indianrailways.gov.in/",
       "note": "CEN 06/2026, 3,548 Graduate posts. CBT-1 exam 23, 24, 28, 29, 30, 31 Dec 2026. E-Call Letter 19 Dec 2026 se phase-wise jaari — pehle 23 Dec exam walo ke liye, baaki dates ke liye exam se lagbhag 4 din pehle. rrb.indianrailways.gov.in / apne regional RRB par Registration No. + DOB/password se download karke print nikalein. City intimation slip admit card nahi hai — asli e-Call Letter alag se download hoga, usi par centre, shift aur reporting time hoga.",
+      "instagram_post": null
+    },
+    {
+      "id": "ibps-clerk-mains-2026-admit",
+      "job_id": "ibps-clerk-2026",
+      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter / Admit Card",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-27",
+      "official_url": "https://www.ibps.in/",
+      "note": "CRP-CSA-XVI Online Main Examination Call Letter official ibps.in par 19 Dec 2026 ko jaari. Mains exam 27 Dec 2026. Prelims result 17 Dec 2026 ko aaya tha, 11,663 Customer Service Associate posts. Call letter ibps.in par Registration No./Roll No. + Password/Date of Birth se download karke print nikalein, centre aur reporting time check karein.",
+      "instagram_post": null
+    },
+    {
+      "id": "htet-2026-admit",
+      "job_id": null,
+      "title": "HTET 2026 (Haryana TET) — Admit Card",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-26",
+      "official_url": "https://bseh.org.in/",
+      "note": "Board of School Education Haryana (BSEH) HTET-2026 admit card 19 Dec 2026 se bseh.org.in / htet2026.org par download ho raha hai. Exam: Level-3 PGT 26 Dec 2026 (3:00-5:30 PM), Level-2 TGT 27 Dec 2026 (10:00 AM-12:30 PM), Level-1 PRT 27 Dec 2026 (3:00-5:30 PM). Centre copy + Candidate copy dono colour print, photo chipka kar self-attest karein; centre par samay se pehle pahunchein.",
       "instagram_post": null
     }
   ],

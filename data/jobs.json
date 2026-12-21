@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1068,6 +1068,17 @@
     }
   ],
   "admit_cards": [
+    {
+      "id": "up-tgt-2026-admit",
+      "job_id": null,
+      "title": "UP TGT (Assistant Teacher, Graduate Scale) 2026 — Admit Card",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-23",
+      "official_url": "https://apply.upessc.org/",
+      "note": "Uttar Pradesh Education Service Selection Commission (UPESSC) Advt. No. 07/2026 Assistant Teacher (Trained Graduate Teacher / TGT) 17,735 posts ka admit card 20 Dec 2026 se official candidate portal apply.upessc.org par jaari hai. Written exam 23 aur 24 Dec 2026 ko 36 districts me do shifts me hoga (9:30 AM-11:30 AM aur 2:30 PM-4:30 PM). Admit card OTR ID / registered mobile / email + password se sign in karke Admit Card tab se download karein. 12 Dec wali district/city slip admit card NAHI hai. Centre par printed admit card, 3 photographs aur original photo ID + uski photocopy le jayein; admit card par 'e-KYC Required at Exam Centre' likha ho to original Aadhaar card bhi le jayein.",
+      "instagram_post": "https://www.instagram.com/reel/DhMZdgSw9J3/"
+    },
     {
       "id": "psssb-je-2026-admit",
       "job_id": null,

@@ -43,22 +43,22 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
-<h1>🛠️ Student Tools — Form Bharne Ke Saare Tool Ek Jagah</h1>
+<h1>🛠️ 🛠️ स्टूडेंट टूल्स — फ़ॉर्म भरने के सारे टूल एक जगह</h1>
 <div class="note">Photo, signature aur PDF <b>kahi upload nahi hota</b> — sab kaam aapke phone/computer ke browser me hi hota hai. Isliye bilkul safe hai. Neeche tool chunein 👇</div>
 <div class="tabs">
-<button data-tab="photo" class="on">📷 Photo Compress + Crop</button>
-<button data-tab="sign">✍️ Signature Compress + Crop</button>
-<button data-tab="sheet">🖨️ Passport Photo Sheet (A4)</button>
-<button data-tab="pdf">📄 PDF Compress</button>
+<button data-tab="photo" class="on">📷 फ़ोटो क्रॉप + कंप्रेस</button>
+<button data-tab="sign">✍️ हस्ताक्षर क्रॉप + कंप्रेस</button>
+<button data-tab="sheet">🖨️ पासपोर्ट फ़ोटो शीट (A4)</button>
+<button data-tab="pdf">📄 PDF कंप्रेस + स्प्लिट</button>
 </div>
 
 <!-- PHOTO / SIGN shared -->
 <section id="tab-photo">
-<h2 class="sec" id="cropTitle">📷 Photo Compress + Fix Size Crop</h2>
-<label>Photo chunein</label>
+<h2 class="sec" id="cropTitle">📷 फ़ोटो — फ़िक्स साइज़ क्रॉप + कंप्रेस</h2>
+<label>फ़ोटो चुनें</label>
 <input type="file" id="cropFile" accept="image/*">
 <div class="row">
-<div><label>Size preset</label>
+<div><label>साइज़ चुनें (Preset)</label>
 <select id="cropPreset">
 <option value="200x230">200 × 230 px (SSC / aam form)</option>
 <option value="413x531">413 × 531 px (3.5 × 4.5 cm, 300 DPI)</option>
@@ -66,60 +66,57 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <option value="240x320">240 × 320 px</option>
 <option value="140x60">140 × 60 px (Signature)</option>
 <option value="256x64">256 × 64 px (Signature bada)</option>
-<option value="custom">Custom size…</option>
+<option value="custom">अपना साइज़ लिखें…</option>
 </select></div>
-<div><label>Target size (KB ke andar)</label>
-<select id="cropKB">
-<option value="20">20 KB</option><option value="30">30 KB</option>
-<option value="50" selected>50 KB</option><option value="100">100 KB</option>
-<option value="200">200 KB</option><option value="500">500 KB</option>
-</select></div>
+<div><label>फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट</label>
+<div class="row"><div><label>न्यूनतम (Min KB)</label><input type="number" id="cropMinKB" value="30" min="1" max="5000"></div>
+<div><label>अधिकतम (Max KB)</label><input type="number" id="cropMaxKB" value="50" min="2" max="10000"></div></div></div>
 </div>
 <div class="row" id="customRow" style="display:none">
-<div><label>Width (px)</label><input type="number" id="cropW" value="200" min="20" max="4000"></div>
-<div><label>Height (px)</label><input type="number" id="cropH" value="230" min="20" max="4000"></div>
+<div><label>चौड़ाई (Width px)</label><input type="number" id="cropW" value="200" min="20" max="4000"></div>
+<div><label>ऊँचाई (Height px)</label><input type="number" id="cropH" value="230" min="20" max="4000"></div>
 </div>
-<label>Zoom (photo bada/chhota karein) — photo ko ungli/mouse se ghaseet kar sahi jagah rakhein</label>
+<label>ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें</label>
 <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
 <div class="row">
-<div><label>Tedha photo sidha karo (rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
-<div><label>Background colour</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+<div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label>बैकग्राउंड रंग चुनें</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="cropEnhance">✨ AI Enhance</button><button type="button" id="cropBgRemove">🎨 Auto Background Remove + Colour Lagao</button></div>
+<div class="tabs"><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
-<p class="info" id="cropInfo">Photo chunein, phir download karein.</p>
-<button class="btn" id="cropDownload" disabled>⬇️ Photo Download Karo (JPG)</button>
+<p class="info" id="cropInfo">फ़ोटो चुनें, phir download karein.</p>
+<button class="btn" id="cropDownload" disabled>⬇️ फ़ोटो डाउनलोड करें (JPG)</button>
 </section>
 
 <!-- SHEET -->
 <section id="tab-sheet" style="display:none">
-<h2 class="sec green">🖨️ Passport Size Photo Sheet — Auto Border Ke Saath</h2>
-<label>Passport photo chunein</label>
+<h2 class="sec green">🖨️ पासपोर्ट साइज़ फ़ोटो शीट — ऑटो बॉर्डर के साथ</h2>
+<label>पासपोर्ट फ़ोटो चुनें</label>
 <input type="file" id="sheetFile" accept="image/*">
 <div class="row">
-<div><label>Page size</label>
+<div><label>पेज साइज़ चुनें</label>
 <select id="sheetPage">
 <option value="210x297" selected>A4 (210 × 297 mm)</option>
 <option value="148x210">A5 (148 × 210 mm)</option>
 <option value="216x279">Letter (216 × 279 mm)</option>
 <option value="102x152">4 × 6 inch Photo Paper</option>
 <option value="127x178">5 × 7 inch Photo Paper</option>
-<option value="custom">Custom page size…</option>
+<option value="custom">अपना पेज साइज़ लिखें…</option>
 </select></div>
-<div><label>Kitni photo (copy)</label>
+<div><label>कितनी फ़ोटो (Copy)</label>
 <select id="sheetCopies">
-<option value="0" selected>Auto — page bhar kar</option>
+<option value="0" selected>ऑटो — पूरा पेज भरकर</option>
 <option value="4">4 photo</option><option value="8">8 photo</option>
 <option value="12">12 photo</option><option value="16">16 photo</option>
 <option value="20">20 photo</option><option value="32">32 photo</option>
 </select></div>
 </div>
 <div class="row" id="sheetCustomRow" style="display:none">
-<div><label>Page width (mm)</label><input type="number" id="sheetPW" value="210" min="50" max="1000"></div>
-<div><label>Page height (mm)</label><input type="number" id="sheetPH" value="297" min="50" max="1000"></div>
+<div><label>पेज चौड़ाई (mm)</label><input type="number" id="sheetPW" value="210" min="50" max="1000"></div>
+<div><label>पेज ऊँचाई (mm)</label><input type="number" id="sheetPH" value="297" min="50" max="1000"></div>
 </div>
 <div class="row">
-<div><label>Photo size</label>
+<div><label>फ़ोटो साइज़</label>
 <select id="sheetPhotoSize">
 <option value="30.48x38.1" selected>1.2 × 1.5 inch (A4 me ek line me 6 photo)</option>
 <option value="35x45">35 × 45 mm (Passport standard)</option>
@@ -127,57 +124,54 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <option value="30x40">30 × 40 mm</option>
 <option value="25x35">25 × 35 mm (Stamp)</option>
 </select></div>
-<div><label>Border</label>
-<select id="sheetBorder">
-<option value="2" selected>Border lagega (patla)</option>
-<option value="4">Border lagega (mota)</option>
-<option value="0">Border nahi</option>
+<div><label>बॉर्डर</label>
+<select id="sheetबॉर्डर">
+<option value="2" selected>बॉर्डर lagega (patla)</option>
+<option value="4">बॉर्डर lagega (mota)</option>
+<option value="0">बॉर्डर nahi</option>
 </select></div>
 </div>
-<label>Zoom — photo ko ghaseet kar chehra sahi jagah rakhein</label>
+<label>ज़ूम — पिंच/स्क्रॉल से ज़ूम करें, चेहरा सही जगह रखें</label>
 <input type="range" id="sheetZoom" min="1" max="3" step="0.01" value="1">
 <div class="row">
-<div><label>Tedha photo sidha karo (rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
-<div><label>Background colour</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+<div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label>बैकग्राउंड रंग चुनें</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="sheetEnhance">✨ AI Enhance</button><button type="button" id="sheetBgRemove">🎨 Auto Background Remove + Colour Lagao</button></div>
+<div class="tabs"><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
-<p class="info" id="sheetInfo">Photo chunein — sheet auto ban jayegi, har photo par border lagega.</p>
+<p class="info" id="sheetInfo">फ़ोटो चुनें — sheet auto ban jayegi, har photo par border lagega.</p>
 <canvas class="prev" id="sheetPreview" style="display:none"></canvas>
-<button class="btn" id="sheetJpg" disabled>⬇️ Sheet Download Karo (JPG — Print Ke Liye)</button>
-<button class="btn blue" id="sheetPdf" disabled>⬇️ Sheet Download Karo (PDF — Print Ke Liye)</button>
+<button class="btn" id="sheetJpg" disabled>⬇️ शीट डाउनलोड करें (JPG — प्रिंट के लिए)</button>
+<button class="btn blue" id="sheetPdf" disabled>⬇️ शीट डाउनलोड करें (PDF — प्रिंट के लिए)</button>
 </section>
 
 <!-- PDF -->
 <section id="tab-pdf" style="display:none">
-<h2 class="sec blue">📄 PDF Compress — Fix KB Ke Andar</h2>
-<label>PDF chunein</label>
+<h2 class="sec blue">📄 PDF कंप्रेस + स्प्लिट — Fix KB Ke Andar</h2>
+<label>PDF चुनें</label>
 <input type="file" id="pdfFile" accept="application/pdf">
 <div class="row">
-<div><label>Target size</label>
-<select id="pdfKB">
-<option value="100">100 KB</option><option value="200" selected>200 KB</option>
-<option value="300">300 KB</option><option value="500">500 KB</option>
-<option value="1024">1 MB</option><option value="2048">2 MB</option>
-</select></div>
-<div><label>Quality</label>
+<div><label>फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट</label>
+<div class="row"><div><label>न्यूनतम (Min KB)</label><input type="number" id="pdfMinKB" value="100" min="1" max="10000"></div>
+<div><label>अधिकतम (Max KB)</label><input type="number" id="pdfMaxKB" value="200" min="2" max="20000"></div></div></div>
+<div><label>क्वालिटी</label>
 <select id="pdfQ">
-<option value="0.85">Achhi quality</option>
-<option value="0.7" selected>Normal (form ke liye sahi)</option>
-<option value="0.5">Chhoti size (quality kam)</option>
+<option value="0.85">अच्छी क्वालिटी</option>
+<option value="0.7" selected>सामान्य (फ़ॉर्म के लिए सही)</option>
+<option value="0.5">छोटा साइज़ (क्वालिटी कम)</option>
 </select></div>
 </div>
-<p class="info" id="pdfInfo">PDF chunein. Dhyaan dein: scanned/photo wali PDF sabse zyada compress hoti hai; text wali PDF me size kam ghat sakta hai.</p>
-<button class="btn blue" id="pdfGo" disabled>⬇️ PDF Compress Karke Download Karo</button>
-<label style="margin-top:22px">✂️ PDF Split — har page alag PDF</label>
+<p class="info" id="pdfInfo">PDF चुनें. Dhyaan dein: scanned/photo wali PDF sabse zyada compress hoti hai; text wali PDF me size kam ghat sakta hai.</p>
+<button class="btn blue" id="pdfGo" disabled>⬇️ PDF कंप्रेस करके डाउनलोड करें</button>
+<label style="margin-top:22px">✂️ PDF स्प्लिट — हर पेज अलग PDF</label>
 <p class="info">Ek PDF ke saare page alag-alag PDF bankar ek ZIP file me download honge. Ya page range likhkar sirf wahi page nikalein (jaise 2-5).</p>
-<div class="row"><div><label>Page range (khaali = saare page alag)</label><input type="text" id="pdfRange" placeholder="jaise 2-5 ya 3"></div></div>
-<button class="btn" id="pdfSplit" disabled>✂️ PDF Split Karke Download Karo</button>
+<div class="row"><div><label>पेज रेंज (खाली = सारे पेज अलग)</label><input type="text" id="pdfRange" placeholder="jaise 2-5 ya 3"></div></div>
+<button class="btn" id="pdfSplit" disabled>✂️ PDF स्प्लिट करके डाउनलोड करें</button>
 </section>
 </div>
 
 <div class="card">
-<h2 class="sec dark">❓ Aksar Puche Jane Wale Sawal</h2>
+<h2 class="sec dark">❓ अक्सर पूछे जाने वाले सवाल</h2>
 <p class="info"><b>Photo kitne KB ki honi chahiye?</b> Har form me alag hota hai — notification me jo size/KB likha ho wahi chunein. Aam taur par photo 20–50 KB aur sign 10–20 KB manga jata hai.<br>
 <b>Kya meri photo kahi upload hoti hai?</b> Nahi. Sab kuchh aapke phone ke browser me banta hai.<br>
 <b>A4 sheet print kaise karun?</b> Sheet JPG/PDF download karke print shop par dein aur kahein "actual size / 100% par print karo" — tabhi photo sahi passport size ki kategi.</p>
@@ -204,10 +198,10 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
   $("tab-pdf").style.display=t==="pdf"?"":"none";
   if(t==="sign"||t==="photo"){
     mode=t;
-    $("cropTitle").textContent=t==="sign"?"✍️ Signature Compress + Fix Size Crop":"📷 Photo Compress + Fix Size Crop";
+    $("cropTitle").textContent=t==="sign"?"✍️ Signature Compress + Fix Size Crop":"📷 फ़ोटो — फ़िक्स साइज़ क्रॉप + कंप्रेस";
     $("cropPreset").value=t==="sign"?"140x60":"200x230";
-    $("cropKB").value=t==="sign"?"20":"50";
-    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ Photo Download Karo (JPG)";
+    $("cropMinKB").value=t==="sign"?"10":"30";$("cropMaxKB").value=t==="sign"?"20":"50";
+    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ फ़ोटो डाउनलोड करें (JPG)";
     wirePro("crop",crop,$("cropInfo"));
 sizeCropCanvas(); drawCrop();
   }
@@ -307,7 +301,7 @@ function makeCrop(canvas,zoomEl){
 function wirePro(prefix,obj,infoEl){
   $(prefix+"Rot").oninput=e=>{obj.st.rot=parseFloat(e.target.value);obj.draw();};
   $(prefix+"Enhance").onclick=()=>{obj.st.enh=!obj.st.enh;obj.draw();
-    if(infoEl)infoEl.textContent=obj.st.enh?"✨ AI Enhance ON — brightness, contrast aur colour sudhar gaya.":"Enhance OFF.";};
+    if(infoEl)infoEl.textContent=obj.st.enh?"✨ AI एन्हांस (फ़ोटो साफ़ करें) ON — brightness, contrast aur colour sudhar gaya.":"Enhance OFF.";};
   $(prefix+"BgRemove").onclick=()=>{
     if(obj.removeBg($(prefix+"Bg").value)&&infoEl)
       infoEl.textContent="🎨 Background auto remove karke chuna hua colour lag gaya. Saaf/plain background wali photo par sabse achha result aata hai.";};
@@ -315,11 +309,25 @@ function wirePro(prefix,obj,infoEl){
 }
 
 function blobAt(canvas,q){return new Promise(r=>canvas.toBlob(r,"image/jpeg",q));}
-async function compressToKB(canvas,targetKB){
-  let lo=0.05,hi=0.95,best=await blobAt(canvas,hi);
-  if(best.size<=targetKB*1024)return best;
-  for(let i=0;i<9;i++){const mid=(lo+hi)/2;const b=await blobAt(canvas,mid);
-    if(b.size<=targetKB*1024){best=b;lo=mid;}else hi=mid;}
+async function padJpeg(blob,minBytes){
+  if(blob.size>=minBytes)return blob;
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  let need=minBytes-buf.length;const parts=[buf.slice(0,2)];
+  while(need>0){const seg=Math.min(need-2,65533);
+    if(seg<4)break;
+    const head=new Uint8Array([0xFF,0xFE,(seg>>8)&255,seg&255]);
+    parts.push(head);parts.push(new Uint8Array(seg-2).fill(0x20));need-=seg+2;}
+  parts.push(buf.slice(2));
+  return new Blob(parts,{type:"image/jpeg"});
+}
+async function compressToRange(canvas,minKB,maxKB){
+  if(maxKB<minKB)[minKB,maxKB]=[maxKB,minKB];
+  const maxB=maxKB*1024,minB=minKB*1024;
+  let best=await blobAt(canvas,0.98);
+  if(best.size>maxB){let lo=0.03,hi=0.98;
+    for(let i=0;i<10;i++){const mid=(lo+hi)/2;const b=await blobAt(canvas,mid);
+      if(b.size<=maxB){best=b;lo=mid;}else hi=mid;}}
+  if(best.size<minB)best=await padJpeg(best,minB);
   return best;
 }
 function download(blob,name){const a=document.createElement("a");
@@ -343,11 +351,11 @@ $("cropFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
   crop.load(f,()=>{$("cropDownload").disabled=false;
     $("cropInfo").textContent="Photo taiyaar hai — zoom aur ghaseet kar sahi jagah rakhein, phir download karein.";});};
 $("cropDownload").onclick=async()=>{
-  const[w,h]=cropSize(),kb=+$("cropKB").value;
-  const blob=await compressToKB(crop.render(w,h),kb);
+  const[w,h]=cropSize(),minKB=+$("cropMinKB").value||1,maxKB=+$("cropMaxKB").value||50;
+  const blob=await compressToRange(crop.render(w,h),minKB,maxKB);
   download(blob,(mode==="sign"?"signature":"photo")+"-"+w+"x"+h+".jpg");
   $("cropInfo").textContent="✅ Download ho gaya: "+w+"×"+h+" px, "+
-    Math.max(1,Math.round(blob.size/1024))+" KB (target "+kb+" KB ke andar).";
+    Math.max(1,Math.round(blob.size/1024))+" KB ("+minKB+"–"+maxKB+" KB ke beech, best quality).";
 };
 sizeCropCanvas();
 /* ---------- passport sheet ---------- */
@@ -355,7 +363,7 @@ const sheet=makeCrop($("sheetCanvas"),$("sheetZoom"));
 wirePro("sheet",sheet,$("sheetInfo"));
 $("sheetFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
   sheet.load(f,()=>{$("sheetJpg").disabled=false;$("sheetPdf").disabled=false;previewSheet();});};
-["sheetPage","sheetCopies","sheetPhotoSize","sheetBorder"].forEach(id=>$(id).onchange=()=>{
+["sheetPage","sheetCopies","sheetPhotoSize","sheetबॉर्डर"].forEach(id=>$(id).onchange=()=>{
   $("sheetCustomRow").style.display=$("sheetPage").value==="custom"?"grid":"none";previewSheet();});
 $("sheetPW").oninput=previewSheet;$("sheetPH").oninput=previewSheet;
 $("sheetZoom").addEventListener("input",previewSheet);
@@ -364,7 +372,7 @@ function buildSheet(){
   const DPI=300,mm=v=>Math.round(v/25.4*DPI);
   const[pw,ph]=$("sheetPage").value==="custom"?[+$("sheetPW").value||210,+$("sheetPH").value||297]:$("sheetPage").value.split("x").map(Number);
   const[fw,fh]=$("sheetPhotoSize").value.split("x").map(Number);
-  const border=+$("sheetBorder").value,gap=mm(2),margin=mm(6);
+  const border=+$("sheetबॉर्डर").value,gap=mm(2),margin=mm(6);
   const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh);
   const cols=Math.max(1,Math.floor((W-2*margin+gap)/(FW+gap)));
   const rows=Math.max(1,Math.floor((H-2*margin+gap)/(FH+gap)));
@@ -420,7 +428,7 @@ $("pdfGo").onclick=async()=>{
   try{
     pdfjsLib.GlobalWorkerOptions.workerSrc=
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    const target=+$("pdfKB").value*1024;
+    const minB=(+$("pdfMinKB").value||1)*1024,target=(+$("pdfMaxKB").value||200)*1024;
     const data=await pdfFile.arrayBuffer();
     const src=await pdfjsLib.getDocument({data}).promise;
     let scale=1.6,quality=parseFloat($("pdfQ").value),out=null;
@@ -444,6 +452,8 @@ $("pdfGo").onclick=async()=>{
       if(out.length<=target)break;
       scale*=0.75;quality=Math.max(0.35,quality-0.15);
     }
+    if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(minB-out.length-2)+"\n");
+      const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
     download(new Blob([out],{type:"application/pdf"}),
       pdfFile.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
     $("pdfInfo").textContent="✅ Ho gaya: "+Math.round(pdfFile.size/1024)+" KB → "+

@@ -1140,6 +1140,19 @@
   ],
   "admit_cards": [
     {
+      "admit_card_date": "2026-12-22",
+      "exam_date": "2026-12-26",
+      "id": "ousssc-cpse-2024-admit",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "OUSSSC Combined Police Service Examination (CPSE)-2024 (SI Police, SI Armed, Station Officer Fire Service, Assistant Jailor - kul 933 posts) ke Admission Letter 22 Dec 2026 subah 10:00 AM se ousssc.odisha.gov.in par download ho rahe hain. Sirf jinhone application data successfully validate kiya hai wahi download kar sakte hain. Login: Registered Mobile Number / Email-Id / Registration Number. Written exam OMR mode me 26 Dec 2026 (Paper-I English+Odia 10:00-11:30 AM, Paper-II General Studies 1:30-4:30 PM) aur 27 Dec 2026 (Paper-III Technical, sirf Station Officer ke liye, 10:00 AM-1:00 PM). Admit card post se nahi aayega - hard copy + original Aadhaar (ya EPIC/DL/PAN/Passport) centre le jana hai.",
+      "official_url": "https://ousssc.odisha.gov.in/Public/OUSSSC/Default.aspx",
+      "official_website": "https://ousssc.odisha.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "Odisha Police SI CPSE-2024 — Admit Card (Admission Letter)"
+    },
+    {
       "admit_card_date": "2026-12-20",
       "date_extend_url": "https://upessc.up.gov.in/Notice/47ad-baf9-4893-45ef-1f16.pdf",
       "exam_city_date": "2026-12-12",
@@ -1878,6 +1891,18 @@
     }
   ],
   "answer_keys": [
+    {
+      "exam_date": "2026-12-15",
+      "id": "up-pgt-2026-answer-key",
+      "job_id": null,
+      "note": "UPESSC Advt. No. 06/2026 Lecturer (PGT/Pravakta) written exam 15-16 Dec 2026 ki provisional answer key 19 Dec 2026 ko upessc.up.gov.in par jaari ho gayi hai. Question objection online 26 Dec 2026 raat 11:59 PM tak, fee Rs 100 per question (objection sahi nikla to fee refund, galat nikla to forfeit; saboot/argument jaruri). Login: Registration No. + Date of Birth. Dhyaan dein: kuch websites par last date 25 Dec likhi hai, official notice me 26 Dec 2026 hai.",
+      "notification_url": "https://upessc.up.gov.in/Notice/014c-ef4f-4811-a6b8-003a.pdf",
+      "official_url": "https://upessc.up.gov.in/",
+      "official_website": "https://upessc.up.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 26 Dec Tak"
+    },
     {
       "exam_date": "2026-12-06",
       "id": "rpsc-ras-pre-2026-answer-key",

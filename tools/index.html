@@ -285,7 +285,9 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <h3 class="sub">🔗 मर्ज / 🖼️ इमेज→PDF / PDF→इमेज / वॉटरमार्क</h3>
 <div class="row3">
 <button class="btn" id="pdfMerge" disabled>🔗 चुनी PDF मर्ज करें</button>
-<button class="btn blue" id="pdfToImg" disabled>🖼️ PDF → JPG (ZIP)</button>
+<div><label>PDF → इमेज फ़ॉर्मेट</label><select id="pdfImgFormat"><option value="jpg" selected>JPG (सबसे बेस्ट)</option><option value="png">PNG (सबसे साफ़)</option><option value="webp">WebP</option></select></div>
+<div><label>इमेज क्वालिटी (DPI)</label><select id="pdfImgDpi"><option value="150">150 DPI</option><option value="300" selected>300 DPI (HD — क्वालिटी लो नहीं होगी)</option><option value="600">600 DPI (सबसे HD)</option></select></div>
+<button class="btn blue" id="pdfToImg" disabled>🖼️ पूरी PDF → इमेज बदलें (1 पेज = सीधे इमेज, ज़्यादा पेज = ZIP)</button>
 <div><label>इमेज चुनें (Image → PDF)</label><input type="file" id="imgToPdfFiles" accept="image/*" multiple></div>
 </div>
 <div class="row3">
@@ -1236,23 +1238,33 @@ $("pdfMerge").onclick=async()=>{
 };
 $("pdfToImg").onclick=async()=>{
   if(!window.pdfjsLib){$("pdfInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई।";return;}
+  const btn=$("pdfToImg");btn.disabled=true;
   try{
     pdfjsLib.GlobalWorkerOptions.workerSrc=
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const fmt=$("pdfImgFormat").value,dpi=+$("pdfImgDpi").value||300;
+    const mime=fmt==="png"?"image/png":fmt==="webp"?"image/webp":"image/jpeg";
     const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
-    const zip=new JSZip(),base=pdfFiles[0].name.replace(/\.pdf$/i,"");
+    const base=pdfFiles[0].name.replace(/\.pdf$/i,"");
+    const zip=src.numPages>1?new JSZip():null;
     for(let i=1;i<=src.numPages;i++){
-      $("pdfInfo").textContent="⏳ इमेज बन रही है… पेज "+i+"/"+src.numPages;
-      const page=await src.getPage(i),vp=page.getViewport({scale:2});
+      $("pdfInfo").textContent="⏳ HD इमेज बन रही है… पेज "+i+"/"+src.numPages+" ("+dpi+" DPI)";
+      const page=await src.getPage(i),vp=page.getViewport({scale:dpi/72});
       const c=document.createElement("canvas");
       c.width=Math.round(vp.width);c.height=Math.round(vp.height);
       const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
       await page.render({canvasContext:ctx,viewport:vp}).promise;
-      zip.file(base+"-page-"+i+".jpg",await blobOf(c,"image/jpeg",0.92));
+      const blob=await blobOf(c,mime,0.96);
+      if(zip)zip.file(base+"-page-"+i+"."+fmt,blob);
+      else download(blob,base+"."+fmt);
     }
-    download(await zip.generateAsync({type:"blob"}),base+"-images.zip");
-    $("pdfInfo").textContent="✅ "+src.numPages+" पेज JPG बनकर ZIP में डाउनलोड हो गए।";
+    if(zip)download(await zip.generateAsync({type:"blob"}),base+"-images.zip");
+    $("pdfInfo").textContent=src.numPages>1
+      ?"✅ "+src.numPages+" पेज HD "+fmt.toUpperCase()+" ("+dpi+" DPI) बनकर ZIP में डाउनलोड हो गए।"
+      :"✅ 1 पेज HD "+fmt.toUpperCase()+" ("+dpi+" DPI) इमेज सीधे डाउनलोड हो गई।";
   }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+  btn.disabled=false;
 };
 $("pdfStamp").onclick=async()=>{
   try{

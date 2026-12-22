@@ -1,189 +1,361 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<html lang="hi" data-theme="light"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Student Tools — Photo, Sign, PDF Compress, Passport Photo Sheet | The Technical Server</title>
-<meta name="description" content="Free student tools: photo compress fix size crop, signature compress, PDF compress, A4 sheet par passport size photo auto border ke saath. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
+<title>Student Tools PRO — Photo, Signature &amp; PDF Studio | The Technical Server</title>
+<meta name="description" content="Free Student Tools PRO: AI background remove, photo crop/compress fix size KB, signature editor, passport photo sheet A4 print, PDF compress/merge/split. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
 <link rel="canonical" href="https://thetechnicalserver.github.io/tools/">
 <link rel="icon" href="../assets/logo.svg?v=20261222">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#b91c1c">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;background:#f3f4f6;color:#111827}
-a{color:#0b4fbf;text-decoration:none}
+:root{--bg:#f3f4f6;--card:#fff;--text:#111827;--muted:#4b5563;--border:#d1d5db;--input:#fff;--accent:#b91c1c;--accent2:#1d4ed8;--green:#059669;--note:#fef3c7;--noteb:#f59e0b}
+html[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#cbd5e1;--border:#475569;--input:#0f172a;--note:#451a03;--noteb:#b45309}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{color:#3b82f6;text-decoration:none}
 .topbar{background:#111827;color:#fde68a;text-align:center;font-size:13px;padding:7px 10px;font-weight:600}
 header{background:linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#991b1b);color:#fff;padding:14px}
-.head{max-width:980px;margin:auto;display:flex;gap:14px;align-items:center}
+.head{max-width:1100px;margin:auto;display:flex;gap:14px;align-items:center}
 .head img{width:58px;height:58px;border-radius:50%;border:3px solid #fbbf24;background:#fff}
 .head .t{font-size:clamp(22px,4.5vw,34px);font-weight:900;text-transform:uppercase;line-height:1.05}
 .head .s{color:#fee2e2;font-weight:700;margin-top:4px}
-nav{background:#0b2a5b}nav .n{max-width:980px;margin:auto;display:flex;overflow-x:auto}
+.wordmark{background:#fff;text-align:center;padding:8px 12px 2px}.wordmark img{max-width:min(560px,92vw);width:100%}
+nav{background:#0b2a5b}nav .n{max-width:1100px;margin:auto;display:flex;overflow-x:auto}
 nav a{color:#fff;font-weight:800;padding:12px 15px;white-space:nowrap}
-.wrap{max-width:980px;margin:auto;padding:16px 12px 34px}
-.card{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:20px;box-shadow:0 2px 12px #0001;margin-bottom:18px}
+.wrap{max-width:1100px;margin:auto;padding:16px 12px 34px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;box-shadow:0 2px 12px #0001;margin-bottom:18px}
 h1{font-size:clamp(24px,4.5vw,36px);margin:6px 0}
-h2.sec{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:8px;font-size:20px;margin:0 0 14px}
+h2.sec{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;font-size:20px;margin:0 0 14px}
 h2.sec.green{background:#047857}h2.sec.blue{background:#1d4ed8}h2.sec.dark{background:#111827;color:#fbbf24}
+h3.sub{margin:20px 0 6px;font-size:17px;border-bottom:2px solid var(--border);padding-bottom:5px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tabs button{border:2px solid #b91c1c;background:#fff;color:#b91c1c;font-weight:900;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px}
-.tabs button.on{background:#b91c1c;color:#fff}
+.tabs button,.chipbtn{border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:900;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px}
+.tabs button.on{background:var(--accent);color:#fff}
+.chipbtn{padding:9px 13px;font-size:14px}.chipbtn.on{background:var(--accent);color:#fff}
+.chipbtn:disabled{opacity:.45;cursor:not-allowed}
 label{font-weight:800;display:block;margin:12px 0 5px}
-input,select{width:100%;padding:11px;border:1.5px solid #9ca3af;border-radius:9px;font-size:16px;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
-.btn{display:block;width:100%;text-align:center;background:#059669;color:#fff;border:0;font-size:18px;font-weight:900;padding:15px;border-radius:10px;margin-top:16px;cursor:pointer}
-.btn.blue{background:#1d4ed8}.btn:disabled{background:#9ca3af}
-canvas.prev{max-width:100%;border:2px dashed #9ca3af;border-radius:10px;background:#fff;touch-action:none;cursor:grab}
-.note{background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0}
-.info{font-weight:700;color:#374151;line-height:1.7}
-footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{max-width:980px;margin:auto;line-height:1.7}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #9ca3af;border-radius:9px;font-size:16px;background:var(--input);color:var(--text)}
+input[type=range]{padding:0}input[type=color]{height:46px;padding:3px}
+input[type=checkbox]{width:auto;transform:scale(1.3);margin-right:8px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.row,.row3{grid-template-columns:1fr}}
+.btn{display:block;width:100%;text-align:center;background:var(--green);color:#fff;border:0;font-size:18px;font-weight:900;padding:15px;border-radius:10px;margin-top:16px;cursor:pointer}
+.btn.blue{background:var(--accent2)}.btn.red{background:var(--accent)}.btn:disabled{background:#9ca3af;cursor:not-allowed}
+canvas.prev{max-width:100%;border:2px dashed #9ca3af;border-radius:10px;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/22px 22px;touch-action:none;cursor:grab}
+canvas.prev.brush{cursor:crosshair}
+.note{background:var(--note);border:1.5px solid var(--noteb);border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0}
+.info{font-weight:700;color:var(--muted);line-height:1.7;white-space:pre-line}
+.err{color:#dc2626}.ok{color:#059669}
+progress{width:100%;height:20px;margin-top:8px;display:none}
+.toolbar{position:sticky;top:0;z-index:30;background:var(--card);padding:8px 0;border-bottom:1px solid var(--border)}
+.filelist{line-height:2;font-weight:700}
+.filelist button{margin-left:6px}
+.drop{border:2.5px dashed #9ca3af;border-radius:12px;padding:18px;text-align:center;font-weight:800;color:var(--muted)}
+.drop.over{border-color:var(--green);background:#ecfdf5;color:#065f46}
+.adj{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 18px}
+.adj label{margin:8px 0 2px;font-size:14px}
+footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{max-width:1100px;margin:auto;line-height:1.7}
 .foot a{color:#fbbf24;font-weight:700}
+#printArea{display:none}
+@media print{body>*{display:none!important}#printArea{display:block!important;margin:0;padding:0}#printArea img{width:100%;display:block}}
+@page{margin:0}
 </style></head>
 <body>
-<div class="topbar">✅ Free Student Tools &nbsp;|&nbsp; Photo/Sign kahi upload nahi hota — sab aapke phone me hi banta hai</div>
+<div class="topbar">✅ Free Student Tools PRO &nbsp;|&nbsp; <span data-i18n="privacy">फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है</span></div>
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
-<div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools</div></div></div></header>
-<div style="background:#fff;text-align:center;padding:8px 12px 2px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world" style="max-width:min(560px,92vw);width:100%"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
+<div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261224">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
-<h1>🛠️ 🛠️ स्टूडेंट टूल्स PRO — फ़ॉर्म भरने के सारे टूल एक जगह</h1>
-<div class="note">Photo, signature aur PDF <b>kahi upload nahi hota</b> — sab kaam aapke phone/computer ke browser me hi hota hai. Isliye bilkul safe hai. Neeche tool chunein 👇</div>
-<div class="tabs">
-<button data-tab="photo" class="on">📷 फ़ोटो क्रॉप + कंप्रेस</button>
-<button data-tab="sign">✍️ हस्ताक्षर क्रॉप + कंप्रेस</button>
-<button data-tab="sheet">🖨️ पासपोर्ट फ़ोटो शीट (A4)</button>
-<button data-tab="pdf">📄 PDF कंप्रेस + स्प्लिट</button>
+<h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
+<div class="row3">
+<div><label data-i18n="lang">भाषा / Language</label><select id="langSel"><option value="hi" selected>हिंदी</option><option value="en">English</option></select></div>
+<div><label data-i18n="theme">थीम / Theme</label><select id="themeSel"><option value="system" selected>System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
+<div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
-
-<!-- PHOTO / SIGN shared -->
+<div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
+<div class="tabs" id="mainTabs">
+<button data-tab="photo" class="on">📷 <span data-i18n="tabPhoto">फ़ोटो एडिटर</span></button>
+<button data-tab="sign">✍️ <span data-i18n="tabSign">हस्ताक्षर एडिटर</span></button>
+<button data-tab="sheet">🖨️ <span data-i18n="tabSheet">पासपोर्ट फ़ोटो शीट</span></button>
+<button data-tab="pdf">📄 <span data-i18n="tabPdf">PDF टूल्स</span></button>
+<button data-tab="batch">🗂️ <span data-i18n="tabBatch">Batch (एक साथ कई)</span></button>
+<button data-tab="utils">🧰 <span data-i18n="tabUtils">अन्य टूल्स</span></button>
+</div>
+<!-- PHOTO / SIGN EDITOR -->
 <section id="tab-photo">
-<h2 class="sec" id="cropTitle">📷 फ़ोटो — फ़िक्स साइज़ क्रॉप + कंप्रेस</h2>
-<label>फ़ोटो चुनें</label>
-<input type="file" id="cropFile" accept="image/*">
+<h2 class="sec" id="cropTitle">📷 फ़ोटो एडिटर — क्रॉप, AI बैकग्राउंड, कंप्रेस</h2>
+<div class="drop" id="cropDrop">📂 <span data-i18n="drop">फ़ोटो यहाँ खींचकर छोड़ें, पेस्ट करें (Ctrl+V), या नीचे से चुनें</span></div>
+<label data-i18n="choosePhoto">फ़ोटो चुनें</label>
+<input type="file" id="cropFile" accept="image/*,.heic,.heif">
+<div class="row"><div><label data-i18n="camera">कैमरा से फ़ोटो लें</label><input type="file" id="cropCamera" accept="image/*" capture="environment"></div>
+<div><label data-i18n="examPreset">सरकारी परीक्षा प्रीसेट (फ़ोटो + हस्ताक्षर साइज़)</label><select id="examPreset"></select></div></div>
+<p class="info" id="examInfo"></p>
 <div class="row">
-<div><label>साइज़ चुनें (Preset)</label>
+<div><label data-i18n="sizePreset">साइज़ चुनें (Preset)</label>
 <select id="cropPreset">
-<option value="200x230">200 × 230 px (SSC / aam form)</option>
+<option value="200x230">200 × 230 px (SSC / आम फ़ॉर्म)</option>
 <option value="413x531">413 × 531 px (3.5 × 4.5 cm, 300 DPI)</option>
 <option value="350x450">350 × 450 px (Passport)</option>
 <option value="240x320">240 × 320 px</option>
-<option value="140x60">140 × 60 px (Signature)</option>
-<option value="256x64">256 × 64 px (Signature bada)</option>
+<option value="600x600">600 × 600 px (2×2 inch, 300 DPI)</option>
+<option value="140x60">140 × 60 px (हस्ताक्षर)</option>
+<option value="256x64">256 × 64 px (हस्ताक्षर बड़ा)</option>
 <option value="custom">अपना साइज़ लिखें…</option>
 </select></div>
-<div><label>फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट</label>
+<div><label data-i18n="kbRange">फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट</label>
 <div class="row"><div><label>न्यूनतम (Min KB)</label><input type="number" id="cropMinKB" value="30" min="1" max="5000"></div>
-<div><label>अधिकतम (Max KB)</label><input type="number" id="cropMaxKB" value="50" min="2" max="10000"></div></div></div>
+<div><label>अधिकतम (Max KB)</label><input type="number" id="cropMaxKB" value="50" min="2" max="10000"></div></div>
+<label><input type="checkbox" id="cropExactKB"> <span data-i18n="exactKb">ठीक इतने KB (Exact Target — Max KB वाला नंबर)</span></label>
+<label><input type="checkbox" id="cropLockDim" checked> <span data-i18n="lockDim">साइज़ (px) लॉक रखें — कंप्रेस में px न बदलें</span></label>
+</div>
 </div>
 <div class="row" id="customRow" style="display:none">
-<div><label>चौड़ाई (Width px)</label><input type="number" id="cropW" value="200" min="20" max="4000"></div>
-<div><label>ऊँचाई (Height px)</label><input type="number" id="cropH" value="230" min="20" max="4000"></div>
+<div><label>चौड़ाई (Width px)</label><input type="number" id="cropW" value="200" min="20" max="6000"></div>
+<div><label>ऊँचाई (Height px)</label><input type="number" id="cropH" value="230" min="20" max="6000"></div>
 </div>
-<label>ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें</label>
-<input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+<label data-i18n="zoomHint">ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें</label>
+<input type="range" id="cropZoom" min="0.5" max="4" step="0.01" value="1">
+<div class="toolbar"><div class="tabs" style="margin:0">
+<button type="button" class="chipbtn" id="cropRotateCCW">⟲ 90° बाएँ</button>
+<button type="button" class="chipbtn" id="cropRotate90">⟳ 90° दाएँ</button>
+<button type="button" class="chipbtn" id="cropFlipH">⇋ Flip ↔</button>
+<button type="button" class="chipbtn" id="cropFlipV">⇵ Flip ↕</button>
+<button type="button" class="chipbtn" id="cropUndo">↩ Undo</button>
+<button type="button" class="chipbtn" id="cropRedo">↪ Redo</button>
+<button type="button" class="chipbtn" id="cropReset">↺ रीसेट</button>
+<button type="button" class="chipbtn" id="cropFace">🙂 चेहरा सेंटर करें</button>
+<button type="button" class="chipbtn" id="cropOriginal">👁 असली फ़ोटो देखें</button>
+<button type="button" class="chipbtn" id="cropFullscreen">⛶ Full Screen</button>
+</div></div>
 <div class="row">
-<div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
-<div><label>बैकग्राउंड रंग चुनें</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+<div><label>टेढ़ी फ़ोटो सीधी करें (Straighten °)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label data-i18n="bgColor">बैकग्राउंड रंग</label><select id="cropBg">
+<option value="#ffffff">सफ़ेद (White)</option><option value="transparent">पारदर्शी (Transparent PNG)</option>
+<option value="#87ceeb">आसमानी नीला (Sky Blue)</option><option value="#2563eb">नीला (Blue)</option>
+<option value="#dc2626">लाल (Red)</option><option value="#808080">धूसर (Grey)</option>
+<option value="#facc15">पीला (Yellow)</option><option value="custom">अपना रंग चुनें…</option></select>
+<input type="color" id="cropBgCustom" value="#ffffff" style="display:none"></div>
 </div>
-<div class="tabs"><button type="button" id="cropRotateCCW">⟲ 90° बाएँ (Anti-Clockwise)</button><button type="button" id="cropRotate90">⟳ 90° दाएँ (Clockwise)</button><button type="button" id="cropReset">↺ रीसेट (Reset)</button><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs">
+<button type="button" class="chipbtn" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button>
+<button type="button" class="chipbtn" id="cropBgRemove">🎨 AI बैकग्राउंड हटाएँ</button>
+<button type="button" class="chipbtn" id="cropBeforeAfter" style="display:none">🔀 पहले / बाद में (Before-After)</button>
+</div>
+<progress id="bgProgress" max="100" value="0"></progress>
+<div id="brushBox" style="display:none">
+<h3 class="sub">🖌️ किनारा ठीक करें (Brush)</h3>
+<div class="row3">
+<div><label>ब्रश</label><select id="brushMode"><option value="erase">मिटाएँ (Erase)</option><option value="restore">वापस लाएँ (Restore)</option></select></div>
+<div><label>ब्रश साइज़</label><input type="range" id="brushSize" min="4" max="80" value="24"></div>
+<div><label>किनारा नरम (Feather)</label><input type="range" id="featherRange" min="0" max="10" step="1" value="2"></div>
+</div>
+<p class="info">कैनवस पर उँगली/माउस घुमाकर किनारा ठीक करें। Undo/Redo ऊपर है।</p>
+</div>
 <canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
-<p class="info" id="cropInfo">फ़ोटो चुनें, phir download karein.</p>
-<div class="row"><div><label>सेव फ़ॉर्मेट चुनें (Required File Format)</label>
-<select id="cropFormat"><option value="jpg" selected>JPG (फ़ॉर्म के लिए सबसे सही)</option><option value="jpeg">JPEG</option><option value="png">PNG (सबसे साफ़ क्वालिटी)</option><option value="gif">GIF</option></select></div>
-<div><label>क्वालिटी</label><select id="cropQuality"><option value="best" selected>सबसे बेस्ट (High Quality)</option><option value="balanced">संतुलित (Balanced)</option></select></div></div>
+<p class="info" id="cropInfo">फ़ोटो चुनें, फिर डाउनलोड करें।</p>
+
+<div id="signBox" style="display:none">
+<h3 class="sub">✍️ हस्ताक्षर साफ़ करें (Signature Clean)</h3>
+<div class="row3">
+<div><label>सफ़ाई (Threshold)</label><input type="range" id="signThreshold" min="80" max="250" value="180"></div>
+<div><label>स्याही रंग</label><select id="signInk"><option value="#000000">काला (Black)</option><option value="#1e3a8a">नीला (Blue)</option><option value="transparent">पारदर्शी (Transparent)</option></select></div>
+<div><label>&nbsp;</label><button type="button" class="chipbtn" id="signClean" style="width:100%">✂️ काग़ज़ हटाकर ऑटो-क्रॉप करें</button></div>
+</div>
+<p class="info">काग़ज़ की छाया/दाग़ हटाकर सिर्फ़ हस्ताक्षर बचेगा, चारों तरफ़ की खाली जगह ऑटो कट जाएगी। असली लिखावट नहीं बदलेगी।</p>
+</div>
+
+<h3 class="sub">🎚️ फ़ोटो एडजस्टमेंट (Adjustments)</h3>
+<div class="adj" id="adjBox"></div>
+<div class="tabs"><button type="button" class="chipbtn" id="adjReset">एडजस्टमेंट रीसेट</button>
+<button type="button" class="chipbtn" id="redEye">👁 लाल आँख ठीक करें (Red-Eye)</button></div>
+
+<div class="row3"><div><label>सेव फ़ॉर्मेट (Required Format)</label>
+<select id="cropFormat"><option value="jpg" selected>JPG (फ़ॉर्म के लिए सबसे सही)</option><option value="jpeg">JPEG</option><option value="png">PNG (सबसे साफ़)</option><option value="webp">WebP</option><option value="bmp">BMP</option><option value="gif">GIF</option></select></div>
+<div><label>DPI (metadata)</label><select id="cropDpi"><option value="72">72</option><option value="150">150</option><option value="200">200</option><option value="300" selected>300</option><option value="600">600</option></select></div>
+<div><label>क्वालिटी</label><select id="cropQuality"><option value="best" selected>सबसे बेस्ट (High)</option><option value="balanced">संतुलित</option></select></div></div>
+<p class="info" id="cropFileInfo"></p>
 <button class="btn" id="cropDownload" disabled>⬇️ सेव / डाउनलोड करें</button>
 </section>
 
-<!-- SHEET -->
+<!-- PASSPORT SHEET -->
 <section id="tab-sheet" style="display:none">
-<h2 class="sec green">🖨️ पासपोर्ट साइज़ फ़ोटो शीट — ऑटो बॉर्डर के साथ</h2>
+<h2 class="sec green">🖨️ पासपोर्ट फ़ोटो स्टूडियो + प्रिंट शीट</h2>
 <label>पासपोर्ट फ़ोटो चुनें</label>
-<input type="file" id="sheetFile" accept="image/*">
-<div class="row">
-<div><label>पेज साइज़ चुनें</label>
-<select id="sheetPage">
-<option value="210x297" selected>A4 (210 × 297 mm)</option>
-<option value="148x210">A5 (148 × 210 mm)</option>
-<option value="216x279">Letter (216 × 279 mm)</option>
-<option value="102x152">4 × 6 inch Photo Paper</option>
-<option value="127x178">5 × 7 inch Photo Paper</option>
-<option value="custom">अपना पेज साइज़ लिखें…</option>
-</select></div>
-<div><label>कितनी फ़ोटो (Copy)</label>
-<select id="sheetCopies">
-<option value="0" selected>ऑटो — पूरा पेज भरकर</option>
-<option value="4">4 photo</option><option value="8">8 photo</option>
-<option value="12">12 photo</option><option value="16">16 photo</option>
-<option value="20">20 photo</option><option value="32">32 photo</option>
-</select></div>
+<input type="file" id="sheetFile" accept="image/*,.heic,.heif">
+<div class="row3">
+<div><label>पेज साइज़</label><select id="sheetPage">
+<option value="210x297" selected>A4 (210×297 mm)</option><option value="297x420">A3 (297×420 mm)</option>
+<option value="148x210">A5 (148×210 mm)</option><option value="101.6x152.4">4×6 inch</option>
+<option value="127x177.8">5×7 inch</option><option value="152.4x203.2">6×8 inch</option>
+<option value="215.9x279.4">Letter</option><option value="215.9x355.6">Legal</option>
+<option value="custom">अपना पेज साइज़…</option></select></div>
+<div><label>ओरिएंटेशन</label><select id="sheetOrient"><option value="portrait" selected>Portrait (खड़ा)</option><option value="landscape">Landscape (लेटा)</option></select></div>
+<div><label>DPI (प्रिंट क्वालिटी)</label><select id="sheetDpi"><option value="150">150</option><option value="300" selected>300 (सही)</option><option value="600">600</option><option value="1200">1200</option></select></div>
 </div>
 <div class="row" id="sheetCustomRow" style="display:none">
 <div><label>पेज चौड़ाई (mm)</label><input type="number" id="sheetPW" value="210" min="50" max="1000"></div>
 <div><label>पेज ऊँचाई (mm)</label><input type="number" id="sheetPH" value="297" min="50" max="1000"></div>
 </div>
+<div class="row3">
+<div><label>फ़ोटो साइज़</label><select id="sheetPhotoSize">
+<option value="30.48x38.1" selected>1.2×1.5 inch (A4 में एक लाइन में 6)</option>
+<option value="35x45">35×45 mm (Passport)</option><option value="35x35">35×35 mm</option>
+<option value="50.8x50.8">2×2 inch (US Visa)</option><option value="25x35">25×35 mm (Stamp)</option>
+<option value="30x40">30×40 mm</option><option value="33x48">33×48 mm</option>
+<option value="custom">अपना साइज़ (mm)…</option></select></div>
+<div><label>कॉपी (0 = ऑटो पूरा पेज)</label><input type="number" id="sheetCopies" value="0" min="0" max="500"></div>
+<div><label>बॉर्डर / कट लाइन</label><select id="sheetBorder">
+<option value="border" selected>पतला बॉर्डर</option><option value="thick">मोटा बॉर्डर</option>
+<option value="dashed">डैश कट लाइन</option><option value="crop">Crop marks</option><option value="none">कुछ नहीं</option></select></div>
+</div>
+<div class="row" id="sheetPhotoCustomRow" style="display:none">
+<div><label>फ़ोटो चौड़ाई (mm)</label><input type="number" id="sheetFW" value="35" min="10" max="200"></div>
+<div><label>फ़ोटो ऊँचाई (mm)</label><input type="number" id="sheetFH" value="45" min="10" max="200"></div>
+</div>
+<div class="row3">
+<div><label>Rows (0=ऑटो)</label><input type="number" id="sheetRows" value="0" min="0" max="50"></div>
+<div><label>Columns (0=ऑटो)</label><input type="number" id="sheetCols" value="0" min="0" max="50"></div>
+<div><label>मार्जिन (mm) / गैप (mm)</label><div class="row"><input type="number" id="sheetMargin" value="6" min="0" max="50"><input type="number" id="sheetGap" value="2" min="0" max="30"></div></div>
+</div>
 <div class="row">
-<div><label>फ़ोटो साइज़</label>
-<select id="sheetPhotoSize">
-<option value="30.48x38.1" selected>1.2 × 1.5 inch (A4 me ek line me 6 photo)</option>
-<option value="35x45">35 × 45 mm (Passport standard)</option>
-<option value="33x48">33 × 48 mm</option>
-<option value="30x40">30 × 40 mm</option>
-<option value="25x35">25 × 35 mm (Stamp)</option>
-</select></div>
-<div><label>बॉर्डर</label>
-<select id="sheetबॉर्डर">
-<option value="2" selected>बॉर्डर lagega (patla)</option>
-<option value="4">बॉर्डर lagega (mota)</option>
-<option value="0">बॉर्डर nahi</option>
-</select></div>
+<div><label>फ़ोटो के नीचे नाम (वैकल्पिक)</label><input type="text" id="sheetName" placeholder="जैसे: ARIPH ANSARI"></div>
+<div><label>फ़ोटो के नीचे तारीख़/टेक्स्ट (वैकल्पिक)</label><input type="text" id="sheetDate" placeholder="जैसे: 22-12-2026"></div>
 </div>
 <label>ज़ूम — पिंच/स्क्रॉल से ज़ूम करें, चेहरा सही जगह रखें</label>
-<input type="range" id="sheetZoom" min="1" max="3" step="0.01" value="1">
+<input type="range" id="sheetZoom" min="0.5" max="4" step="0.01" value="1">
 <div class="row">
-<div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
-<div><label>बैकग्राउंड रंग चुनें</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+<div><label>टेढ़ी फ़ोटो सीधी करें (°)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label>बैकग्राउंड रंग</label><select id="sheetBg">
+<option value="#ffffff">सफ़ेद</option><option value="transparent">पारदर्शी</option>
+<option value="#87ceeb">आसमानी नीला</option><option value="#dc2626">लाल</option>
+<option value="#808080">धूसर</option><option value="custom">अपना रंग…</option></select>
+<input type="color" id="sheetBgCustom" value="#ffffff" style="display:none"></div>
 </div>
-<div class="tabs"><button type="button" id="sheetRotateCCW">⟲ 90° बाएँ (Anti-Clockwise)</button><button type="button" id="sheetRotate90">⟳ 90° दाएँ (Clockwise)</button><button type="button" id="sheetReset">↺ रीसेट (Reset)</button><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs">
+<button type="button" class="chipbtn" id="sheetRotateCCW">⟲ 90° बाएँ</button>
+<button type="button" class="chipbtn" id="sheetRotate90">⟳ 90° दाएँ</button>
+<button type="button" class="chipbtn" id="sheetReset">↺ रीसेट</button>
+<button type="button" class="chipbtn" id="sheetEnhance">✨ AI एन्हांस</button>
+<button type="button" class="chipbtn" id="sheetBgRemove">🎨 AI बैकग्राउंड हटाएँ</button>
+<button type="button" class="chipbtn" id="sheetFace">🙂 चेहरा सेंटर</button>
+<label style="margin:0"><input type="checkbox" id="sheetGuides"> चेहरा गाइड लाइन</label>
+</div>
+<progress id="sheetBgProgress" max="100" value="0"></progress>
 <canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
-<p class="info" id="sheetInfo">फ़ोटो चुनें — sheet auto ban jayegi, har photo par border lagega.</p>
+<p class="info" id="sheetInfo">फ़ोटो चुनें — शीट ऑटो बन जाएगी। प्रिंट के समय Actual Size / 100% रखें।</p>
+<h3 class="sub">👥 एक शीट पर अलग-अलग फ़ोटो (Multi Photo)</h3>
+<p class="info">और फ़ोटो जोड़ें — हर फ़ोटो की कॉपी संख्या अलग रख सकते हैं। ऊपर वाली मुख्य फ़ोटो भी शामिल रहेगी।</p>
+<input type="file" id="sheetExtraFiles" accept="image/*" multiple>
+<div class="filelist" id="sheetExtraList"></div>
 <canvas class="prev" id="sheetPreview" style="display:none"></canvas>
-<button class="btn" id="sheetJpg" disabled>⬇️ शीट डाउनलोड करें (JPG — प्रिंट के लिए)</button>
-<button class="btn blue" id="sheetPdf" disabled>⬇️ शीट डाउनलोड करें (PDF — प्रिंट के लिए)</button>
+<div class="row3">
+<button class="btn" id="sheetJpg" disabled>⬇️ शीट JPG</button>
+<button class="btn blue" id="sheetPng" disabled>⬇️ शीट PNG</button>
+<button class="btn red" id="sheetPdf" disabled>⬇️ शीट PDF (Exact Size)</button>
+</div>
+<button class="btn blue" id="sheetPrint" disabled>🖨️ सीधे प्रिंट करें (Actual Size / 100% चुनें)</button>
 </section>
 
 <!-- PDF -->
 <section id="tab-pdf" style="display:none">
-<h2 class="sec blue">📄 PDF कंप्रेस + स्प्लिट — Fix KB Ke Andar</h2>
-<label>PDF चुनें</label>
-<input type="file" id="pdfFile" accept="application/pdf">
-<div class="row">
-<div><label>फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट</label>
-<div class="row"><div><label>न्यूनतम (Min KB)</label><input type="number" id="pdfMinKB" value="100" min="1" max="10000"></div>
-<div><label>अधिकतम (Max KB)</label><input type="number" id="pdfMaxKB" value="200" min="2" max="20000"></div></div></div>
-<div><label>क्वालिटी</label>
-<select id="pdfQ">
-<option value="0.85">अच्छी क्वालिटी</option>
-<option value="0.7" selected>सामान्य (फ़ॉर्म के लिए सही)</option>
-<option value="0.5">छोटा साइज़ (क्वालिटी कम)</option>
-</select></div>
+<h2 class="sec blue">📄 PDF टूल्स — कंप्रेस, मर्ज, स्प्लिट, रोटेट</h2>
+<label>PDF चुनें (मर्ज के लिए कई चुन सकते हैं)</label>
+<input type="file" id="pdfFile" accept="application/pdf" multiple>
+<p class="info" id="pdfInfo">PDF चुनें। नोट: कंप्रेस करने पर स्कैन/फ़ोटो वाली PDF सबसे ज़्यादा छोटी होती है; टेक्स्ट वाली PDF इमेज में बदल जाएगी (searchable text नहीं रहेगा) — इसलिए पहले Merge/Split/Rotate जैसे टूल बिना क्वालिटी खोए काम करते हैं।</p>
+<h3 class="sub">🗜️ PDF कंप्रेस (Min–Max KB ऑटो बेस्ट)</h3>
+<div class="row3">
+<div><label>न्यूनतम (Min KB)</label><input type="number" id="pdfMinKB" value="100" min="1"></div>
+<div><label>अधिकतम (Max KB)</label><input type="number" id="pdfMaxKB" value="200" min="2"></div>
+<div><label>क्वालिटी</label><select id="pdfQ"><option value="0.85">अच्छी</option><option value="0.7" selected>सामान्य</option><option value="0.5">छोटा साइज़</option></select></div>
 </div>
-<p class="info" id="pdfInfo">PDF चुनें. Dhyaan dein: scanned/photo wali PDF sabse zyada compress hoti hai; text wali PDF me size kam ghat sakta hai.</p>
 <button class="btn blue" id="pdfGo" disabled>⬇️ PDF कंप्रेस करके डाउनलोड करें</button>
-<label style="margin-top:22px">✂️ PDF स्प्लिट — हर पेज अलग PDF</label>
-<p class="info">Ek PDF ke saare page alag-alag PDF bankar ek ZIP file me download honge. Ya page range likhkar sirf wahi page nikalein (jaise 2-5).</p>
-<div class="row"><div><label>पेज रेंज (खाली = सारे पेज अलग)</label><input type="text" id="pdfRange" placeholder="jaise 2-5 ya 3"></div></div>
-<button class="btn" id="pdfSplit" disabled>✂️ PDF स्प्लिट करके डाउनलोड करें</button>
+<h3 class="sub">✂️ स्प्लिट / पेज निकालें / हटाएँ / रोटेट / क्रम बदलें</h3>
+<div class="row">
+<div><label>पेज रेंज (जैसे 2-5 या 1,3,5 — खाली = सारे पेज अलग)</label><input type="text" id="pdfRange" placeholder="जैसे 2-5"></div>
+<div><label>रोटेट</label><select id="pdfRotateDeg"><option value="90">90° दाएँ</option><option value="180">180°</option><option value="270">90° बाएँ</option></select></div>
+</div>
+<div class="row3">
+<button class="btn" id="pdfSplit" disabled>✂️ स्प्लिट / निकालें</button>
+<button class="btn red" id="pdfDelete" disabled>🗑️ ये पेज हटाएँ</button>
+<button class="btn blue" id="pdfRotate" disabled>⟳ पेज रोटेट करें</button>
+</div>
+<label>पेज क्रम (Page Order — नंबर लिखें, जैसे 3,1,2)</label>
+<div class="row"><input type="text" id="pdfOrder" placeholder="जैसे 3,1,2"><button class="btn blue" id="pdfReorder" disabled style="margin-top:0">↕ क्रम बदलकर डाउनलोड</button></div>
+<h3 class="sub">🔗 मर्ज / 🖼️ इमेज→PDF / PDF→इमेज / वॉटरमार्क</h3>
+<div class="row3">
+<button class="btn" id="pdfMerge" disabled>🔗 चुनी PDF मर्ज करें</button>
+<button class="btn blue" id="pdfToImg" disabled>🖼️ PDF → JPG (ZIP)</button>
+<div><label>इमेज चुनें (Image → PDF)</label><input type="file" id="imgToPdfFiles" accept="image/*" multiple></div>
+</div>
+<div class="row3">
+<div><label>वॉटरमार्क टेक्स्ट</label><input type="text" id="pdfWatermark" placeholder="जैसे: The Technical Server"></div>
+<div><label><input type="checkbox" id="pdfPageNum"> पेज नंबर लगाएँ</label></div>
+<button class="btn blue" id="pdfStamp" disabled>💧 वॉटरमार्क/नंबर लगाएँ</button>
+</div>
+<button class="btn" id="imgToPdfGo" disabled>🖼️ इमेज से PDF बनाएँ</button>
+</section>
+
+<!-- BATCH -->
+<section id="tab-batch" style="display:none">
+<h2 class="sec green">🗂️ Batch — एक साथ कई फ़ोटो कंप्रेस / रिसाइज़ / कन्वर्ट</h2>
+<label>कई फ़ोटो चुनें</label>
+<input type="file" id="batchFiles" accept="image/*,.heic,.heif" multiple>
+<div class="row3">
+<div><label>चौड़ाई px (0 = असली)</label><input type="number" id="batchW" value="0" min="0" max="6000"></div>
+<div><label>ऊँचाई px (0 = अनुपात से)</label><input type="number" id="batchH" value="0" min="0" max="6000"></div>
+<div><label>फ़ॉर्मेट</label><select id="batchFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="bmp">BMP</option></select></div>
+</div>
+<div class="row">
+<div><label>न्यूनतम KB (0 = कोई नहीं)</label><input type="number" id="batchMinKB" value="0" min="0"></div>
+<div><label>अधिकतम KB (0 = कोई नहीं)</label><input type="number" id="batchMaxKB" value="100" min="0"></div>
+</div>
+<p class="info" id="batchInfo">फ़ोटो चुनें — सब एक ZIP में डाउनलोड होंगी।</p>
+<button class="btn" id="batchGo" disabled>⬇️ Batch प्रोसेस करके ZIP डाउनलोड करें</button>
+</section>
+
+<!-- UTILS -->
+<section id="tab-utils" style="display:none">
+<h2 class="sec dark">🧰 अन्य टूल्स — कन्वर्टर, DPI, Base64, वॉटरमार्क, कोलाज, डॉक्यूमेंट</h2>
+<label>फ़ोटो चुनें</label>
+<input type="file" id="utilFile" accept="image/*,.heic,.heif">
+<p class="info" id="utilInfo">फ़ोटो चुनें — जानकारी यहाँ दिखेगी।</p>
+<canvas class="prev" id="utilCanvas" style="display:none"></canvas>
+<div class="row3">
+<div><label>कन्वर्ट फ़ॉर्मेट</label><select id="utilFormat"><option value="jpg">JPG</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="bmp">BMP</option><option value="gif">GIF</option></select></div>
+<div><label>DPI बदलें</label><select id="utilDpi"><option value="72">72</option><option value="150">150</option><option value="200">200</option><option value="300" selected>300</option><option value="600">600</option></select></div>
+<div><label>वॉटरमार्क टेक्स्ट</label><input type="text" id="utilWatermark" placeholder="The Technical Server"></div>
+</div>
+<div class="tabs">
+<button type="button" class="chipbtn" id="utilConvert">🔄 कन्वर्ट करके डाउनलोड</button>
+<button type="button" class="chipbtn" id="utilDpiGo">📐 DPI बदलकर डाउनलोड (JPG)</button>
+<button type="button" class="chipbtn" id="utilBase64">🔤 Base64 कॉपी करें</button>
+<button type="button" class="chipbtn" id="utilExif">🧹 EXIF हटाकर डाउनलोड</button>
+<button type="button" class="chipbtn" id="utilWmGo">💧 वॉटरमार्क लगाएँ</button>
+<button type="button" class="chipbtn" id="utilDoc">📄 B/W डॉक्यूमेंट साफ़ करें</button>
+</div>
+<textarea id="utilBase64Out" rows="4" placeholder="Base64 यहाँ आएगा" style="display:none"></textarea>
+<h3 class="sub">🖼️ कोलाज मेकर (Collage)</h3>
+<label>कई फ़ोटो चुनें</label>
+<input type="file" id="collageFiles" accept="image/*" multiple>
+<div class="row"><div><label>कॉलम (Columns)</label><input type="number" id="collageCols" value="2" min="1" max="6"></div>
+<div><label>&nbsp;</label><button class="btn" id="collageGo" disabled style="margin-top:0">🖼️ कोलाज बनाकर डाउनलोड</button></div></div>
 </section>
 </div>
 
 <div class="card">
 <h2 class="sec dark">❓ अक्सर पूछे जाने वाले सवाल</h2>
-<p class="info"><b>Photo kitne KB ki honi chahiye?</b> Har form me alag hota hai — notification me jo size/KB likha ho wahi chunein. Aam taur par photo 20–50 KB aur sign 10–20 KB manga jata hai.<br>
-<b>Kya meri photo kahi upload hoti hai?</b> Nahi. Sab kuchh aapke phone ke browser me banta hai.<br>
-<b>A4 sheet print kaise karun?</b> Sheet JPG/PDF download karke print shop par dein aur kahein "actual size / 100% par print karo" — tabhi photo sahi passport size ki kategi.</p>
+<p class="info"><b>फ़ोटो कितने KB की होनी चाहिए?</b> हर फ़ॉर्म में अलग होता है — नोटिफ़िकेशन में जो साइज़/KB लिखा हो वही चुनें, परीक्षा प्रीसेट सिर्फ़ मदद के लिए है।<br>
+<b>क्या मेरी फ़ोटो कहीं अपलोड होती है?</b> नहीं। सब कुछ आपके फ़ोन के ब्राउज़र में बनता है। AI बैकग्राउंड मॉडल पहली बार इंटरनेट से लोड होता है, फ़ोटो कहीं नहीं जाती।<br>
+<b>A4 शीट प्रिंट कैसे करूँ?</b> PDF/JPG डाउनलोड करके प्रिंट शॉप पर कहें "Actual Size / 100% पर प्रिंट करो" — तभी फ़ोटो सही साइज़ की कटेगी।<br>
+<b>HEIC फ़ोटो?</b> iPhone/Safari में खुल जाती है; Android Chrome में HEIC डिकोड नहीं होता — पहले JPG में बदलकर लाएँ।</p>
 </div>
 </main>
-<footer><div class="foot"><b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./">Student Tools</a>
+<footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
+<b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261224">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
+<div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
@@ -192,60 +364,284 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-/* ---------- tabs ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const kb=b=>Math.max(1,Math.round(b/1024));
+function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+function blobOf(canvas,type,q){return new Promise((res,rej)=>canvas.toBlob(
+  b=>b?res(b):rej(new Error("encode fail")),type,q));}
+async function loadImageFile(file){
+  if(/heic|heif/i.test(file.type)||/\.hei[cf]$/i.test(file.name)){
+    try{const bmp=await createImageBitmap(file);return bmp;}
+    catch(e){throw new Error("HEIC इस ब्राउज़र में नहीं खुली — फ़ोटो को JPG में बदलकर लाएँ (iPhone/Safari में HEIC चलती है)।");}}
+  try{return await createImageBitmap(file,{imageOrientation:"from-image"});}
+  catch(e){return await new Promise((res,rej)=>{const img=new Image();
+    img.onload=()=>res(img);img.onerror=()=>rej(new Error("फ़ाइल खुल नहीं पाई — फ़ाइल खराब हो सकती है।"));
+    img.src=URL.createObjectURL(file);});}
+}
+function imgToCanvas(img,maxSide){
+  const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;
+  const sc=maxSide?Math.min(1,maxSide/Math.max(w,h)):1;
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(w*sc));c.height=Math.max(1,Math.round(h*sc));
+  const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(img,0,0,c.width,c.height);return c;
+}
+/* ---- JPEG JFIF DPI metadata ---- */
+async function setJpegDpi(blob,dpi){
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  if(buf[0]!==0xFF||buf[1]!==0xD8)return blob;
+  // existing APP0 JFIF?
+  if(buf[2]===0xFF&&buf[3]===0xE0&&buf[6]===0x4A&&buf[7]===0x46){
+    const out=buf.slice();out[13]=1; // units = dpi
+    out[14]=(dpi>>8)&255;out[15]=dpi&255;out[16]=(dpi>>8)&255;out[17]=dpi&255;
+    return new Blob([out],{type:"image/jpeg"});
+  }
+  const app0=new Uint8Array([0xFF,0xE0,0,16,0x4A,0x46,0x49,0x46,0,1,1,1,
+    (dpi>>8)&255,dpi&255,(dpi>>8)&255,dpi&255,0,0]);
+  return new Blob([buf.slice(0,2),app0,buf.slice(2)],{type:"image/jpeg"});
+}
+/* ---- BMP encoder (24-bit) ---- */
+function canvasToBmp(canvas){
+  const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d");
+  const data=ctx.getImageData(0,0,w,h).data;
+  const rowSize=Math.floor((24*w+31)/32)*4,imgSize=rowSize*h,fileSize=54+imgSize;
+  const buf=new ArrayBuffer(fileSize),v=new DataView(buf),u=new Uint8Array(buf);
+  u[0]=0x42;u[1]=0x4D;v.setUint32(2,fileSize,true);v.setUint32(10,54,true);
+  v.setUint32(14,40,true);v.setInt32(18,w,true);v.setInt32(22,h,true);
+  v.setUint16(26,1,true);v.setUint16(28,24,true);v.setUint32(34,imgSize,true);
+  for(let y=0;y<h;y++){const srcY=h-1-y;let p=54+y*rowSize;
+    for(let x=0;x<w;x++){const i=(srcY*w+x)*4;u[p++]=data[i+2];u[p++]=data[i+1];u[p++]=data[i];}}
+  return new Blob([buf],{type:"image/bmp"});
+}
+async function padJpeg(blob,minBytes){
+  if(blob.size>=minBytes)return blob;
+  const buf=new Uint8Array(await blob.arrayBuffer());
+  let need=minBytes-buf.length;const parts=[buf.slice(0,2)];
+  while(need>3){const seg=Math.min(need-2,65533);if(seg<4)break;
+    parts.push(new Uint8Array([0xFF,0xFE,(seg>>8)&255,seg&255]));
+    parts.push(new Uint8Array(seg-2).fill(0x20));need-=seg+2;}
+  parts.push(buf.slice(2));
+  return new Blob(parts,{type:"image/jpeg"});
+}
+/* Compress canvas into [minKB,maxKB]; returns {blob,ok,note} — never lies. */
+async function compressToRange(canvas,minKB,maxKB,format){
+  format=format||"jpg";
+  if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
+  const maxB=maxKB?maxKB*1024:Infinity,minB=minKB?minKB*1024:0;
+  if(format==="png"||format==="bmp"||format==="webp"){
+    const type=format==="png"?"image/png":format==="webp"?"image/webp":null;
+    let blob=format==="bmp"?canvasToBmp(canvas):await blobOf(canvas,type,0.95);
+    if(blob.size<=maxB)return{blob,ok:true,note:""};
+    if(format==="webp"){ // quality search
+      let lo=0.05,hi=0.95,best=blob;
+      for(let i=0;i<9;i++){const mid=(lo+hi)/2;const b=await blobOf(canvas,type,mid);
+        if(b.size<=maxB){best=b;lo=mid;}else hi=mid;}
+      if(best.size<=maxB)return{blob:best,ok:true,note:""};
+      blob=best;
+    }
+    return{blob,ok:false,note:"⚠️ "+format.toUpperCase()+" में "+maxKB+" KB के अंदर नहीं आया ("+kb(blob.size)+" KB बना) — साइज़ (px) छोटा करें या JPG चुनें। फ़ाइल वैसी ही दी गई है, झूठा दावा नहीं।"};
+  }
+  let best=await blobOf(canvas,"image/jpeg",0.98);
+  if(best.size>maxB){let lo=0.03,hi=0.98,found=null;
+    for(let i=0;i<11;i++){const mid=(lo+hi)/2;const b=await blobOf(canvas,"image/jpeg",mid);
+      if(b.size<=maxB){found=b;lo=mid;}else hi=mid;}
+    if(found)best=found;
+    else return{blob:await blobOf(canvas,"image/jpeg",0.03),ok:false,
+      note:"⚠️ इस px साइज़ पर "+maxKB+" KB के अंदर आना संभव नहीं — px साइज़ छोटा करें। सबसे छोटी संभव फ़ाइल दी गई है।"};
+  }
+  if(best.size<minB)best=await padJpeg(best,minB);
+  return{blob:best,ok:true,note:""};
+}
+
+/* ---------- i18n + theme ---------- */
+const I18N={
+ hi:{privacy:"फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है",title:"स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो",lang:"भाषा / Language",theme:"थीम / Theme",install:"ऐप इंस्टॉल करें",note:"फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇",tabPhoto:"फ़ोटो एडिटर",tabSign:"हस्ताक्षर एडिटर",tabSheet:"पासपोर्ट फ़ोटो शीट",tabPdf:"PDF टूल्स",tabBatch:"Batch (एक साथ कई)",tabUtils:"अन्य टूल्स",drop:"फ़ोटो यहाँ खींचकर छोड़ें, पेस्ट करें (Ctrl+V), या नीचे से चुनें",choosePhoto:"फ़ोटो चुनें",camera:"कैमरा से फ़ोटो लें",examPreset:"सरकारी परीक्षा प्रीसेट (फ़ोटो + हस्ताक्षर साइज़)",sizePreset:"साइज़ चुनें (Preset)",kbRange:"फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट",exactKb:"ठीक इतने KB (Exact Target — Max KB वाला नंबर)",lockDim:"साइज़ (px) लॉक रखें — कंप्रेस में px न बदलें",zoomHint:"ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें",bgColor:"बैकग्राउंड रंग"},
+ en:{privacy:"Photo/sign/PDF is never uploaded — everything is made on your phone",title:"Student Tools PRO — Photo, Signature & PDF Studio",lang:"Language / भाषा",theme:"Theme / थीम",install:"Install App",note:"Photo, signature and PDF are never uploaded — everything runs in your browser. Pick a tool below 👇",tabPhoto:"Photo Editor",tabSign:"Signature Editor",tabSheet:"Passport Photo Sheet",tabPdf:"PDF Tools",tabBatch:"Batch",tabUtils:"Utilities",drop:"Drag & drop photo here, paste (Ctrl+V), or choose below",choosePhoto:"Choose Photo",camera:"Take Photo (Camera)",examPreset:"Govt Exam Preset (photo + signature size)",sizePreset:"Size Preset",kbRange:"File Size (KB) — auto best between min and max",exactKb:"Exact target KB (the Max KB number)",lockDim:"Lock dimensions (px) while compressing",zoomHint:"Zoom — pinch with two fingers or mouse scroll, drag photo into place",bgColor:"Background Colour"}};
+$("langSel").onchange=e=>{const d=I18N[e.target.value]||I18N.hi;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k];});
+  document.documentElement.lang=e.target.value;};
+function applyTheme(){const v=$("themeSel").value;
+  const dark=v==="dark"||(v==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";}
+$("themeSel").onchange=applyTheme;applyTheme();
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
+$("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").then(()=>{$("pwaInfo").textContent="✅ Offline तैयार (PWA)";})
+  .catch(()=>{$("pwaInfo").textContent="";});
+}
+/* ---------- exam presets (central config; notification se confirm karein) ---------- */
+const EXAM_PRESETS=[
+ {id:"",label:"— परीक्षा चुनें (वैकल्पिक) —"},
+ {id:"ssc",label:"SSC (CGL/CHSL/GD/MTS)",photo:[413,531,20,50],sign:[709,236,10,20],note:"नए SSC नोटिस में फ़ोटो live capture होती है; हस्ताक्षर ~6×2 cm, 10–20 KB।"},
+ {id:"upsc",label:"UPSC",photo:[413,531,20,200],sign:[400,500,20,100],note:"हस्ताक्षर: एक के नीचे एक, कुल 3 हस्ताक्षर एक ही इमेज में (350–500 px)।"},
+ {id:"rrb",label:"Railway RRB",photo:[413,531,20,50],sign:[280,160,30,49],note:"नए CEN में फ़ोटो live capture; हस्ताक्षर कम से कम 140×60 px, 30–49 KB।"},
+ {id:"ibps",label:"IBPS (PO/Clerk/RRB/SO)",photo:[200,230,20,50],sign:[140,60,10,20],note:"IBPS preferred px साइज़।"},
+ {id:"sbi",label:"SBI (PO/Clerk)",photo:[200,230,20,50],sign:[140,60,10,20],note:"IBPS जैसा ही पैटर्न।"},
+ {id:"neet",label:"NEET UG (NTA)",photo:[413,531,10,200],sign:[350,150,10,100],note:"बुलेटिन में सिर्फ़ KB है, px प्रीसेट सुविधा के लिए है।"},
+ {id:"jee",label:"JEE Main (NTA)",photo:[413,531,10,200],sign:[350,150,10,100],note:"बुलेटिन में सिर्फ़ KB है।"},
+ {id:"cuet",label:"CUET UG (NTA)",photo:[413,531,10,200],sign:[350,150,10,50],note:"हस्ताक्षर अधिकतम 50 KB।"},
+ {id:"ctet",label:"CTET (CBSE)",photo:[413,531,10,100],sign:[413,177,3,30],note:"आधिकारिक साइज़ cm में: फ़ोटो 3.5×4.5, हस्ताक्षर 3.5×1.5 (px = 300 DPI)।"},
+ {id:"uptet",label:"UPTET (UPESSC)",photo:[413,531,10,100],sign:[350,150,10,100],note:"myOTR मैनुअल अनुसार 10–100 KB; पोर्टल पर confirm करें।"},
+ {id:"uppolice",label:"UP Police",photo:[413,531,20,50],sign:[140,60,30,50],note:"फ़ोटो live capture; हस्ताक्षर 140×60 px, 30–50 KB (नोटिस)।"},
+ {id:"uppsc",label:"UPPSC (OTR)",photo:[394,472,5,50],sign:[472,236,5,30],note:"फ़ोटो 5×6 cm <50 KB, हस्ताक्षर 6×3 cm <30 KB, 200 DPI।"},
+ {id:"upsssc",label:"UPSSSC",photo:[413,531,20,50],sign:[413,177,10,20],note:"स्रोतों में अंतर है — OTR अपलोड स्क्रीन पर ज़रूर confirm करें।"},
+ {id:"nta",label:"NTA (UGC-NET आदि)",photo:[413,531,10,200],sign:[350,150,10,50],note:"हर परीक्षा का बुलेटिन अलग — वही देखें।"}
+];
+const EXAM_UPDATED="22 Dec 2026";
+$("examPreset").innerHTML=EXAM_PRESETS.map(p=>'<option value="'+p.id+'">'+p.label+"</option>").join("");
+$("examPreset").onchange=()=>{
+  const p=EXAM_PRESETS.find(x=>x.id===$("examPreset").value);
+  if(!p||!p.photo){$("examInfo").textContent="";return;}
+  const v=mode==="sign"?p.sign:p.photo;
+  $("cropPreset").value="custom";$("customRow").style.display="grid";
+  $("cropW").value=v[0];$("cropH").value=v[1];
+  $("cropMinKB").value=v[2];$("cropMaxKB").value=v[3];
+  sizeCropCanvas();
+  $("examInfo").textContent="📌 "+p.label+" — "+(mode==="sign"?"हस्ताक्षर":"फ़ोटो")+" "+v[0]+"×"+v[1]+" px, "+v[2]+"–"+v[3]+" KB। "+p.note+
+   " ⚠️ ये सामान्य मान हैं (अपडेट: "+EXAM_UPDATED+") — अपने नोटिफ़िकेशन से confirm ज़रूर करें, हर भर्ती में बदल सकता है। साइज़/KB ऊपर बदल भी सकते हैं।";
+};
+/* ---------- tabs (only main tab bar) ---------- */
 let mode="photo";
-document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+$("mainTabs").querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{
+  $("mainTabs").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
   const t=b.dataset.tab;
-  $("tab-photo").style.display=(t==="photo"||t==="sign")?"":"none";
-  $("tab-sheet").style.display=t==="sheet"?"":"none";
-  $("tab-pdf").style.display=t==="pdf"?"":"none";
+  ["photo","sheet","pdf","batch","utils"].forEach(k=>{
+    $("tab-"+k).style.display=(t===k||(t==="sign"&&k==="photo"))?"":"none";});
   if(t==="sign"||t==="photo"){
     mode=t;
-    $("cropTitle").textContent=t==="sign"?"✍️ Signature Compress + Fix Size Crop":"📷 फ़ोटो — फ़िक्स साइज़ क्रॉप + कंप्रेस";
+    $("cropTitle").textContent=t==="sign"?"✍️ हस्ताक्षर एडिटर — साफ़ करें, क्रॉप, कंप्रेस":"📷 फ़ोटो एडिटर — क्रॉप, AI बैकग्राउंड, कंप्रेस";
+    $("signBox").style.display=t==="sign"?"":"none";
     $("cropPreset").value=t==="sign"?"140x60":"200x230";
+    $("customRow").style.display="none";
     $("cropMinKB").value=t==="sign"?"10":"30";$("cropMaxKB").value=t==="sign"?"20":"50";
-    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ सेव / डाउनलोड करें";
-    wirePro("crop",crop,$("cropInfo"));
-sizeCropCanvas(); drawCrop();
+    $("cropDownload").textContent=t==="sign"?"⬇️ हस्ताक्षर सेव / डाउनलोड करें":"⬇️ सेव / डाउनलोड करें";
+    sizeCropCanvas();
   }
 });
-/* ---------- shared crop engine ---------- */
-function makeCrop(canvas,zoomEl){
-  const st={img:null,src:null,orig:null,zoom:1,ox:0,oy:0,rot:0,enh:false,bg:null,pointers:new Map(),pinch:0};
-  function filter(){return st.enh?"brightness(1.07) contrast(1.14) saturate(1.18)":"none";}
-  function drawInto(ctx,W,H){
-    ctx.fillStyle=st.bg||"#fff";ctx.fillRect(0,0,W,H);
-    if(!st.img)return;
+/* ---------- adjustments ---------- */
+const ADJ=[["brightness","चमक (Brightness)",50,150,100],["contrast","कंट्रास्ट",50,150,100],
+["saturation","रंग (Saturation)",0,200,100],["exposure","एक्सपोज़र",50,150,100],
+["shadows","छाया (Shadows)",-100,100,0],["highlights","रोशनी (Highlights)",-100,100,0],
+["temperature","तापमान (Temperature)",-100,100,0],["sharpness","शार्पनेस",0,100,0],
+["noise","नॉइज़ कम करें",0,100,0]];
+$("adjBox").innerHTML=ADJ.map(a=>'<div><label>'+a[1]+' <span id="adjv-'+a[0]+'">'+a[4]+'</span></label>'+
+ '<input type="range" id="adj-'+a[0]+'" min="'+a[2]+'" max="'+a[3]+'" value="'+a[4]+'"></div>').join("");
+function adjValues(){const o={};ADJ.forEach(a=>o[a[0]]=+$("adj-"+a[0]).value);return o;}
+function adjIsDefault(a){return ADJ.every(x=>a[x[0]]===x[4]);}
+function applyAdjustments(canvas,a){
+  if(adjIsDefault(a))return canvas;
+  const ctx=canvas.getContext("2d");
+  const id=ctx.getImageData(0,0,canvas.width,canvas.height),d=id.data;
+  const br=a.brightness/100,ex=a.exposure/100,con=a.contrast/100,sat=a.saturation/100;
+  const sh=a.shadows/100,hi=a.highlights/100,temp=a.temperature/100;
+  for(let i=0;i<d.length;i+=4){
+    let r=d[i],g=d[i+1],b=d[i+2];
+    r*=br*ex;g*=br*ex;b*=br*ex;
+    r=(r-128)*con+128;g=(g-128)*con+128;b=(b-128)*con+128;
+    const gray=0.299*r+0.587*g+0.114*b;
+    r=gray+(r-gray)*sat;g=gray+(g-gray)*sat;b=gray+(b-gray)*sat;
+    const lum=gray/255;
+    const sAdd=sh*60*(1-lum)*(1-lum),hAdd=hi*60*lum*lum;
+    r+=sAdd+hAdd+temp*22;g+=sAdd+hAdd;b+=sAdd+hAdd-temp*22;
+    d[i]=clamp(r,0,255);d[i+1]=clamp(g,0,255);d[i+2]=clamp(b,0,255);
+  }
+  ctx.putImageData(id,0,0);
+  if(a.noise>0){ // gentle denoise: blend with blurred copy
+    const blur=document.createElement("canvas");blur.width=canvas.width;blur.height=canvas.height;
+    const bx=blur.getContext("2d");bx.filter="blur(1.5px)";bx.drawImage(canvas,0,0);
+    ctx.save();ctx.globalAlpha=a.noise/100*0.55;ctx.drawImage(blur,0,0);ctx.restore();
+  }
+  if(a.sharpness>0){ // unsharp mask
+    const blur=document.createElement("canvas");blur.width=canvas.width;blur.height=canvas.height;
+    const bx=blur.getContext("2d");bx.filter="blur(2px)";bx.drawImage(canvas,0,0);
+    const bd=bx.getImageData(0,0,canvas.width,canvas.height).data;
+    const id2=ctx.getImageData(0,0,canvas.width,canvas.height),d2=id2.data,amt=a.sharpness/100*1.1;
+    for(let i=0;i<d2.length;i+=4)for(let k=0;k<3;k++)
+      d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*amt,0,255);
+    ctx.putImageData(id2,0,0);
+  }
+  return canvas;
+}
+
+/* ---------- editor engine (photo + sheet share) ---------- */
+function makeEditor(canvas,zoomEl,opts){
+  opts=opts||{};
+  const st={img:null,orig:null,origFile:null,zoom:1,ox:0,oy:0,rot:0,flipH:1,flipV:1,
+    bg:"#ffffff",cutout:null,cutoutOrig:null,showOriginal:false,pointers:new Map(),pinch:0,
+    history:[],future:[],brush:null,guides:false};
+  function snapshot(){
+    return JSON.stringify({img:st.img?st.img.toDataURL():null,
+      cut:st.cutout?st.cutout.toDataURL():null,zoom:st.zoom,ox:st.ox,oy:st.oy,
+      rot:st.rot,flipH:st.flipH,flipV:st.flipV,bg:st.bg});
+  }
+  function pushHistory(){if(!st.img)return;st.history.push(snapshot());
+    if(st.history.length>25)st.history.shift();st.future=[];}
+  async function restore(json){
+    const s=JSON.parse(json);
+    const load=u=>u?new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;}):Promise.resolve(null);
+    const im=await load(s.img),cu=await load(s.cut);
+    st.img=im?imgToCanvas(im):null;
+    st.cutout=cu?imgToCanvas(cu):null;
+    Object.assign(st,{zoom:s.zoom,ox:s.ox,oy:s.oy,rot:s.rot,flipH:s.flipH,flipV:s.flipV,bg:s.bg});
+    zoomEl.value=clamp(st.zoom,0.5,4);draw();if(opts.onChange)opts.onChange();
+  }
+  async function undo(){if(!st.history.length)return false;
+    st.future.push(snapshot());await restore(st.history.pop());return true;}
+  async function redo(){if(!st.future.length)return false;
+    st.history.push(snapshot());await restore(st.future.pop());return true;}
+  function source(){return st.showOriginal&&st.orig?st.orig:(st.cutout||st.img);}
+  function drawInto(ctx,W,H,forExport){
+    if(st.bg!=="transparent"){ctx.fillStyle=st.bg;ctx.fillRect(0,0,W,H);}
+    else if(!forExport){ctx.clearRect(0,0,W,H);}
+    const src=source();if(!src)return;
     const sx=W/canvas.width,sy=H/canvas.height;
-    const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
+    const base=Math.max(canvas.width/src.width,canvas.height/src.height);
     const sc=base*st.zoom;
-    ctx.save();ctx.filter=filter();
-    ctx.translate(W/2,H/2);ctx.rotate(st.rot*Math.PI/180);ctx.translate(-W/2,-H/2);
-    ctx.drawImage(st.img,st.ox*sx,st.oy*sy,st.img.width*sc*sx,st.img.height*sc*sy);
+    ctx.save();
+    ctx.translate(W/2,H/2);ctx.rotate(st.rot*Math.PI/180);
+    ctx.scale(st.flipH,st.flipV);ctx.translate(-W/2,-H/2);
+    ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+    ctx.drawImage(src,st.ox*sx,st.oy*sy,src.width*sc*sx,src.height*sc*sy);
     ctx.restore();
+    if(st.guides&&!forExport){
+      ctx.save();ctx.strokeStyle="rgba(220,38,38,.85)";ctx.lineWidth=2;ctx.setLineDash([8,6]);
+      // face oval + eye line + headroom guides
+      ctx.beginPath();ctx.ellipse(W/2,H*0.42,W*0.30,H*0.34,0,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(W*0.08,H*0.40);ctx.lineTo(W*0.92,H*0.40);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(W*0.08,H*0.08);ctx.lineTo(W*0.92,H*0.08);ctx.stroke();
+      ctx.restore();
+    }
   }
   function draw(){
     const ctx=canvas.getContext("2d");
-    if(!st.img){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(!st.img){ctx.clearRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
       ctx.fillStyle="#6b7280";ctx.font="700 18px system-ui";ctx.textAlign="center";
-      ctx.fillText("Photo yahan dikhegi",canvas.width/2,canvas.height/2);return;}
-    drawInto(ctx,canvas.width,canvas.height);
+      ctx.fillText("फ़ोटो यहाँ दिखेगी",canvas.width/2,canvas.height/2);return;}
+    drawInto(ctx,canvas.width,canvas.height,false);
   }
-  function load(file,cb){
-    const img=new Image();
-    img.onload=()=>{st.img=img;st.src=img;st.orig=img;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
-      const base=Math.max(canvas.width/img.width,canvas.height/img.height);
-      st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
-      draw();cb&&cb();};
-    img.src=URL.createObjectURL(file);
+  function fit(){const src=source();if(!src)return;
+    const base=Math.max(canvas.width/src.width,canvas.height/src.height);
+    st.ox=(canvas.width-src.width*base*st.zoom)/2;
+    st.oy=(canvas.height-src.height*base*st.zoom)/2;}
+  async function load(file){
+    const bmp=await loadImageFile(file);
+    const c=imgToCanvas(bmp,2400);
+    st.img=c;st.orig=imgToCanvas(bmp,2400);st.origFile=file;
+    st.cutout=null;st.cutoutOrig=null;st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;
+    st.showOriginal=false;st.history=[];st.future=[];zoomEl.value=1;fit();draw();
+    if(opts.onChange)opts.onChange();
   }
-  function setZoom(z,cx,cy){
-    z=Math.min(4,Math.max(0.5,z));const old=st.zoom;st.zoom=z;zoomEl.value=Math.min(3,z);
+  function setZoom(z,cx,cy){z=clamp(z,0.3,6);const old=st.zoom;st.zoom=z;
+    zoomEl.value=clamp(z,0.5,4);
     cx=cx==null?canvas.width/2:cx;cy=cy==null?canvas.height/2:cy;
     st.ox=cx-(cx-st.ox)*(z/old);st.oy=cy-(cy-st.oy)*(z/old);draw();
-  }
+    if(opts.onChange)opts.onChange();}
   zoomEl.oninput=()=>setZoom(parseFloat(zoomEl.value));
   canvas.addEventListener("wheel",e=>{e.preventDefault();
     const r=canvas.getBoundingClientRect();
@@ -254,11 +650,30 @@ function makeCrop(canvas,zoomEl){
   },{passive:false});
   const pos=e=>{const r=canvas.getBoundingClientRect();
     return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
+  function brushAt(p){
+    if(!st.cutout||!opts.brush)return;
+    const src=st.cutout;
+    const base=Math.max(canvas.width/src.width,canvas.height/src.height)*st.zoom;
+    const ix=(p.x-st.ox)/base,iy=(p.y-st.oy)/base;
+    const rad=(+$("brushSize").value/2)/base;
+    const ctx=src.getContext("2d");
+    ctx.save();
+    if($("brushMode").value==="erase"){
+      ctx.globalCompositeOperation="destination-out";
+      ctx.beginPath();ctx.arc(ix,iy,rad,0,Math.PI*2);ctx.fill();
+    }else if(st.cutoutOrig){
+      ctx.beginPath();ctx.arc(ix,iy,rad,0,Math.PI*2);ctx.clip();
+      ctx.drawImage(st.cutoutOrig,0,0);
+    }
+    ctx.restore();draw();
+  }
   canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);
-    st.pointers.set(e.pointerId,pos(e));
+    const p=pos(e);st.pointers.set(e.pointerId,p);
+    if(opts.brush&&st.cutout&&canvas.classList.contains("brush")){pushHistory();brushAt(p);st.brush=true;return;}
     if(st.pointers.size===2){const[a,b]=[...st.pointers.values()];
       st.pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
   canvas.addEventListener("pointermove",e=>{
+    if(st.brush){brushAt(pos(e));return;}
     if(!st.pointers.has(e.pointerId))return;
     const prev=st.pointers.get(e.pointerId),cur=pos(e);
     st.pointers.set(e.pointerId,cur);
@@ -266,353 +681,856 @@ function makeCrop(canvas,zoomEl){
       const d=Math.hypot(a.x-b.x,a.y-b.y);
       if(st.pinch>0)setZoom(st.zoom*d/st.pinch,(a.x+b.x)/2,(a.y+b.y)/2);
       st.pinch=d;}
-    else{st.ox+=cur.x-prev.x;st.oy+=cur.y-prev.y;draw();}
+    else{st.ox+=cur.x-prev.x;st.oy+=cur.y-prev.y;draw();if(opts.onChange)opts.onChange();}
   });
-  const up=e=>{st.pointers.delete(e.pointerId);st.pinch=0;};
-  canvas.addEventListener("pointerup",up);
-  canvas.addEventListener("pointercancel",up);
-  function removeBg(color){
-    if(!st.src)return false;
-    const maxSide=900,sc=Math.min(1,maxSide/Math.max(st.src.width,st.src.height));
-    const c=document.createElement("canvas");
-    c.width=Math.round(st.src.width*sc);c.height=Math.round(st.src.height*sc);
-    const ctx=c.getContext("2d");ctx.drawImage(st.src,0,0,c.width,c.height);
-    const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,W=c.width,H=c.height;
-    const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]];
-    let br=0,bgc=0,bb=0;
-    corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=d[i];bgc+=d[i+1];bb+=d[i+2];});
-    br/=4;bgc/=4;bb/=4;
-    const tol=78,seen=new Uint8Array(W*H),stack=[];
-    for(let x=0;x<W;x++){stack.push(x);stack.push((H-1)*W+x);}
-    for(let y=0;y<H;y++){stack.push(y*W);stack.push(y*W+W-1);}
-    while(stack.length){const idx=stack.pop();
-      if(seen[idx])continue;seen[idx]=1;
-      const i=idx*4,dist=Math.hypot(d[i]-br,d[i+1]-bgc,d[i+2]-bb);
-      if(dist>tol)continue;
-      d[i+3]=0;
-      const x=idx%W,y=(idx/W)|0;
-      if(x>0)stack.push(idx-1);if(x<W-1)stack.push(idx+1);
-      if(y>0)stack.push(idx-W);if(y<H-1)stack.push(idx+W);}
-    ctx.putImageData(id,0,0);
-    const img=new Image();
-    img.onload=()=>{st.img=img;st.bg=color;draw();};
-    img.src=c.toDataURL("image/png");
-    return true;
+  const up=e=>{st.pointers.delete(e.pointerId);st.pinch=0;st.brush=null;};
+  canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
+  function transformCanvas(fn){
+    if(!st.img)return false;pushHistory();
+    const apply=c=>{if(!c)return null;const out=fn(c);return out;};
+    st.img=apply(st.img);
+    if(st.cutout)st.cutout=apply(st.cutout);
+    if(st.cutoutOrig)st.cutoutOrig=apply(st.cutoutOrig);
+    fit();draw();if(opts.onChange)opts.onChange();return true;
   }
-
-  function toCanvas(img,maxSide){
-    const sc=Math.min(1,(maxSide||1400)/Math.max(img.width,img.height));
-    const c=document.createElement("canvas");
-    c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
-    c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c;
-  }
-  function setFromCanvas(c,keepBg){
-    return new Promise(res=>{const img=new Image();
-      img.onload=()=>{st.img=img;st.src=img;
-        const base=Math.max(canvas.width/img.width,canvas.height/img.height);
-        st.zoom=1;zoomEl.value=1;
-        st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
-        if(!keepBg)st.bg=null;
-        draw();res(true);};
-      img.src=c.toDataURL("image/png");});
-  }
-  async function rotate90(dir){
-    if(!st.src)return false;
-    const c=document.createElement("canvas");
-    c.width=st.src.height;c.height=st.src.width;
-    const ctx=c.getContext("2d");
-    ctx.translate(c.width/2,c.height/2);ctx.rotate((dir||1)*Math.PI/2);
-    ctx.drawImage(st.src,-st.src.width/2,-st.src.height/2);
-    await setFromCanvas(c,true);return true;
-  }
-  async function enhanceStrong(){
-    if(!st.src)return false;
-    const c=toCanvas(st.src,1400),ctx=c.getContext("2d");
+  const rotate90=dir=>transformCanvas(c=>{
+    const o=document.createElement("canvas");o.width=c.height;o.height=c.width;
+    const x=o.getContext("2d");x.translate(o.width/2,o.height/2);
+    x.rotate((dir||1)*Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2);return o;});
+  function resetAll(){if(!st.orig)return false;pushHistory();
+    st.img=imgToCanvas(st.orig);st.cutout=null;st.cutoutOrig=null;
+    st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;st.showOriginal=false;zoomEl.value=1;
+    fit();draw();if(opts.onChange)opts.onChange();return true;}
+  async function enhance(){
+    if(!st.img)return false;pushHistory();
+    const work=st.cutout||st.img;
+    const c=imgToCanvas(work),ctx=c.getContext("2d");
     const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,n=c.width*c.height;
-    // gray-world white balance + auto levels (1%-99% percentile)
-    let sr=0,sg=0,sb=0;const hist=new Uint32Array(256);
-    for(let i=0;i<d.length;i+=4){sr+=d[i];sg+=d[i+1];sb+=d[i+2];
+    let sr=0,sg=0,sb=0,cnt=0;const hist=new Uint32Array(256);
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;cnt++;
+      sr+=d[i];sg+=d[i+1];sb+=d[i+2];
       hist[Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])]++;}
-    const avg=(sr+sg+sb)/(3*n)||1;
-    const kr=Math.min(1.25,Math.max(0.8,avg/(sr/n||1))),
-          kg=Math.min(1.25,Math.max(0.8,avg/(sg/n||1))),
-          kb=Math.min(1.25,Math.max(0.8,avg/(sb/n||1)));
+    if(!cnt)return false;
+    const avg=(sr+sg+sb)/(3*cnt);
+    const kr=clamp(avg/(sr/cnt||1),0.85,1.2),kg=clamp(avg/(sg/cnt||1),0.85,1.2),kb=clamp(avg/(sb/cnt||1),0.85,1.2);
     let lo=0,hi=255,acc=0;
-    for(let v=0;v<256;v++){acc+=hist[v];if(acc>n*0.01){lo=v;break;}}
-    acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>n*0.01){hi=v;break;}}
-    const range=Math.max(40,hi-lo);
-    for(let i=0;i<d.length;i+=4){
+    for(let v=0;v<256;v++){acc+=hist[v];if(acc>cnt*0.01){lo=v;break;}}
+    acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>cnt*0.01){hi=v;break;}}
+    const range=Math.max(50,hi-lo);
+    for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;
       let r=(d[i]*kr-lo)*255/range,g=(d[i+1]*kg-lo)*255/range,b=(d[i+2]*kb-lo)*255/range;
-      const gray=0.299*r+0.587*g+0.114*b,sat=1.22;
+      const gray=0.299*r+0.587*g+0.114*b,sat=1.15;
       r=gray+(r-gray)*sat;g=gray+(g-gray)*sat;b=gray+(b-gray)*sat;
-      const con=1.08;
-      d[i]=Math.max(0,Math.min(255,(r-128)*con+128+4));
-      d[i+1]=Math.max(0,Math.min(255,(g-128)*con+128+4));
-      d[i+2]=Math.max(0,Math.min(255,(b-128)*con+128+4));
-    }
+      d[i]=clamp((r-128)*1.05+132,0,255);
+      d[i+1]=clamp((g-128)*1.05+132,0,255);
+      d[i+2]=clamp((b-128)*1.05+132,0,255);}
     ctx.putImageData(id,0,0);
-    // unsharp mask: original + (original - blurred) * amount
     const blur=document.createElement("canvas");blur.width=c.width;blur.height=c.height;
-    const bctx=blur.getContext("2d");bctx.filter="blur(2px)";bctx.drawImage(c,0,0);
-    const bd=bctx.getImageData(0,0,c.width,c.height).data;
+    const bx=blur.getContext("2d");bx.filter="blur(2px)";bx.drawImage(c,0,0);
+    const bd=bx.getImageData(0,0,c.width,c.height).data;
     const id2=ctx.getImageData(0,0,c.width,c.height),d2=id2.data;
-    for(let i=0;i<d2.length;i+=4)for(let k=0;k<3;k++)
-      d2[i+k]=Math.max(0,Math.min(255,d2[i+k]+(d2[i+k]-bd[i+k])*0.85));
+    for(let i=0;i<d2.length;i+=4){if(d2[i+3]<10)continue;
+      for(let k=0;k<3;k++)d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*0.7,0,255);}
     ctx.putImageData(id2,0,0);
-    await setFromCanvas(c,true);return true;
+    if(st.cutout)st.cutout=c;else st.img=c;
+    draw();if(opts.onChange)opts.onChange();return true;
   }
-  async function removeBgAI(color,progress){
-    if(!st.src)return false;
+  async function faceCenter(){
+    if(!st.img)return{ok:false,msg:"पहले फ़ोटो चुनें।"};
+    if(!("FaceDetector" in window))
+      return{ok:false,msg:"इस ब्राउज़र में Face Detection उपलब्ध नहीं है — फ़ोटो को घसीटकर/ज़ूम करके चेहरा बीच में रखें। (Chrome Android में आमतौर पर मिलता है)"};
     try{
-      if(progress)progress("🤖 AI मॉडल लोड हो रहा है… पहली बार थोड़ा समय लगेगा (इंटरनेट चाहिए)।");
-      if(!window.__bgPipe){
-        const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
-        try{window.__bgPipe=await T.pipeline("background-removal","briaai/RMBG-1.4");}
-        catch(e1){window.__bgPipe=await T.pipeline("background-removal","Xenova/modnet");}
-      }
-      if(progress)progress("🤖 AI बैकग्राउंड हटा रहा है… चेहरा/आदमी पहचानकर अलग कर रहा है।");
-      const src=toCanvas(st.src,1400);
-      const blob=await new Promise(r=>src.toBlob(r,"image/png"));
-      const out=await window.__bgPipe(URL.createObjectURL(blob));
-      const raw=Array.isArray(out)?out[0]:out;
-      const c=document.createElement("canvas");c.width=raw.width;c.height=raw.height;
-      const ctx=c.getContext("2d");
-      ctx.putImageData(new ImageData(new Uint8ClampedArray(raw.data),raw.width,raw.height),0,0);
-      st.bg=color;await setFromCanvas(c,true);
-      return true;
-    }catch(err){
-      if(progress)progress("AI मॉडल नहीं चला, मज़बूत ऑटो तरीका इस्तेमाल हो रहा है…");
-      return removeBg(color);
-    }
+      const det=new FaceDetector({fastMode:true,maxDetectedFaces:1});
+      const faces=await det.detect(st.img);
+      if(!faces.length)return{ok:false,msg:"चेहरा नहीं मिला — साफ़ सामने वाली फ़ोटो लें या हाथ से सेंटर करें।"};
+      const bb=faces[0].boundingBox,src=source();
+      const base=Math.max(canvas.width/src.width,canvas.height/src.height);
+      // zoom so face width ≈ 55% of frame width, centre face at 42% height
+      const targetZoom=clamp((canvas.width*0.55)/(bb.width*base),0.3,6);
+      st.zoom=targetZoom;zoomEl.value=clamp(targetZoom,0.5,4);
+      const sc=base*st.zoom;
+      st.ox=canvas.width/2-(bb.x+bb.width/2)*sc;
+      st.oy=canvas.height*0.42-(bb.y+bb.height/2)*sc;
+      draw();if(opts.onChange)opts.onChange();
+      return{ok:true,msg:"🙂 चेहरा सेंटर हो गया — पासपोर्ट फ्रेम के हिसाब से ज़ूम भी सेट है।"};
+    }catch(e){return{ok:false,msg:"Face Detection नहीं चला: "+e.message};}
   }
-  async function resetAll(){
-    if(!st.orig)return false;
-    st.img=st.orig;st.src=st.orig;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
-    const base=Math.max(canvas.width/st.orig.width,canvas.height/st.orig.height);
-    st.ox=(canvas.width-st.orig.width*base)/2;st.oy=(canvas.height-st.orig.height*base)/2;
-    draw();return true;
+  function render(w,h,adj){
+    const SS=2,big=document.createElement("canvas");
+    big.width=w*SS;big.height=h*SS;
+    drawInto(big.getContext("2d"),w*SS,h*SS,true);
+    const c=document.createElement("canvas");c.width=w;c.height=h;
+    const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;
+    ctx.imageSmoothingQuality="high";ctx.drawImage(big,0,0,w,h);
+    if(adj)applyAdjustments(c,adj);
+    return c;
   }
-  return{st,draw,load,setZoom,removeBg,rotate90,resetAll,enhanceStrong,removeBgAI,
-    render(w,h){const SS=3,big=document.createElement("canvas");
-      big.width=w*SS;big.height=h*SS;
-      drawInto(big.getContext("2d"),w*SS,h*SS);
-      const c=document.createElement("canvas");c.width=w;c.height=h;
-      const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;
-      ctx.imageSmoothingQuality="high";ctx.drawImage(big,0,0,w,h);return c;}};
-}
-function wirePro(prefix,obj,infoEl){
-  $(prefix+"Rot").oninput=e=>{obj.st.rot=parseFloat(e.target.value);obj.draw();};
-  $(prefix+"Enhance").onclick=()=>{obj.st.enh=!obj.st.enh;obj.draw();
-    if(infoEl)infoEl.textContent=obj.st.enh?"✨ AI एन्हांस (फ़ोटो साफ़ करें) ON — brightness, contrast aur colour sudhar gaya.":"Enhance OFF.";};
-  $(prefix+"BgRemove").onclick=()=>{
-    if(obj.removeBg($(prefix+"Bg").value)&&infoEl)
-      infoEl.textContent="🎨 Background auto remove karke chuna hua colour lag gaya. Saaf/plain background wali photo par sabse achha result aata hai.";};
-  $(prefix+"Bg").onchange=e=>{if(obj.st.bg){obj.st.bg=e.target.value;obj.draw();}};
+  return{st,draw,load,setZoom,rotate90,resetAll,enhance,faceCenter,render,undo,redo,pushHistory,fit};
 }
 
-function blobAt(canvas,q){return new Promise(r=>canvas.toBlob(r,"image/jpeg",q));}
-async function padJpeg(blob,minBytes){
-  if(blob.size>=minBytes)return blob;
-  const buf=new Uint8Array(await blob.arrayBuffer());
-  let need=minBytes-buf.length;const parts=[buf.slice(0,2)];
-  while(need>0){const seg=Math.min(need-2,65533);
-    if(seg<4)break;
-    const head=new Uint8Array([0xFF,0xFE,(seg>>8)&255,seg&255]);
-    parts.push(head);parts.push(new Uint8Array(seg-2).fill(0x20));need-=seg+2;}
-  parts.push(buf.slice(2));
-  return new Blob(parts,{type:"image/jpeg"});
-}
-async function compressToRange(canvas,minKB,maxKB){
-  if(maxKB<minKB)[minKB,maxKB]=[maxKB,minKB];
-  const maxB=maxKB*1024,minB=minKB*1024;
-  let best=await blobAt(canvas,0.98);
-  if(best.size>maxB){let lo=0.03,hi=0.98;
-    for(let i=0;i<10;i++){const mid=(lo+hi)/2;const b=await blobAt(canvas,mid);
-      if(b.size<=maxB){best=b;lo=mid;}else hi=mid;}}
-  if(best.size<minB)best=await padJpeg(best,minB);
-  return best;
-}
-function download(blob,name){const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-/* ---------- photo/sign ---------- */
-const crop=makeCrop($("cropCanvas"),$("cropZoom"));
+/* ---------- photo/sign wiring ---------- */
+const crop=makeEditor($("cropCanvas"),$("cropZoom"),{brush:true});
 function cropSize(){
   if($("cropPreset").value==="custom")
     return[Math.max(20,+$("cropW").value||200),Math.max(20,+$("cropH").value||230)];
   return $("cropPreset").value.split("x").map(Number);
 }
 function sizeCropCanvas(){const[w,h]=cropSize();
-  const scale=Math.min(1,420/w);$("cropCanvas").width=Math.round(w*scale*2);
-  $("cropCanvas").height=Math.round(h*scale*2);crop.draw();}
-function drawCrop(){crop.draw();}
+  const scale=Math.min(1,460/Math.max(w,h));
+  $("cropCanvas").width=Math.round(w*scale*1.6);
+  $("cropCanvas").height=Math.round(h*scale*1.6);
+  crop.fit();crop.draw();}
 $("cropPreset").onchange=()=>{$("customRow").style.display=
   $("cropPreset").value==="custom"?"grid":"none";sizeCropCanvas();};
 $("cropW").oninput=sizeCropCanvas;$("cropH").oninput=sizeCropCanvas;
-$("cropFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
-  crop.load(f,()=>{$("cropDownload").disabled=false;
-    $("cropInfo").textContent="Photo taiyaar hai — zoom aur ghaseet kar sahi jagah rakhein, phir download karein.";});};
-$("cropDownload").onclick=async()=>{
-  const[w,h]=cropSize(),minKB=+$("cropMinKB").value||1,maxKB=+$("cropMaxKB").value||50;
-  const fmt=$("cropFormat").value,canvas=crop.render(w,h);
-  const name=(mode==="sign"?"signature":"photo")+"-"+w+"x"+h;
-  let blob;
-  if(fmt==="png"){
-    blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
-    if(blob.size>maxKB*1024)blob=await compressToRange(canvas,minKB,maxKB);
-  }else if(fmt==="gif"&&window.gifshot){
-    blob=await new Promise((res,rej)=>gifshot.createGIF(
-      {images:[canvas.toDataURL("image/png")],gifWidth:w,gifHeight:h,numFrames:1},
-      o=>o.error?rej(new Error(o.error)):fetch(o.image).then(r=>r.blob()).then(res)));
-  }else{
-    blob=await compressToRange(canvas,minKB,maxKB);
+async function loadCropFile(f){
+  if(!f)return;
+  try{await crop.load(f);$("cropDownload").disabled=false;
+    $("cropInfo").textContent="✅ फ़ोटो तैयार है — ज़ूम/घसीटकर सही जगह रखें, फिर डाउनलोड करें।";
+    $("cropFileInfo").textContent="असली फ़ाइल: "+f.name+" · "+kb(f.size)+" KB · "+
+      crop.st.img.width+"×"+crop.st.img.height+" px";
+  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+e.message+"</span>";}
+}
+$("cropFile").onchange=e=>loadCropFile(e.target.files[0]);
+$("cropCamera").onchange=e=>loadCropFile(e.target.files[0]);
+const dropEl=$("cropDrop");
+["dragover","dragenter"].forEach(ev=>dropEl.addEventListener(ev,e=>{e.preventDefault();dropEl.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>dropEl.addEventListener(ev,e=>{e.preventDefault();dropEl.classList.remove("over");}));
+dropEl.addEventListener("drop",e=>loadCropFile(e.dataTransfer.files[0]));
+document.addEventListener("paste",e=>{
+  if($("tab-photo").style.display==="none")return;
+  const item=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith("image/"));
+  if(item)loadCropFile(item.getAsFile());
+});
+function bgValue(prefix){
+  const v=$(prefix+"Bg").value;
+  return v==="custom"?$(prefix+"BgCustom").value:v;
+}
+function wireEditor(prefix,ed,infoEl,extra){
+  $(prefix+"Rot").oninput=e=>{ed.st.rot=parseFloat(e.target.value);ed.draw();if(extra)extra();};
+  $(prefix+"Rotate90").onclick=()=>{ed.rotate90(1);infoEl.textContent="⟳ 90° दाएँ घूम गई।";};
+  $(prefix+"RotateCCW").onclick=()=>{ed.rotate90(-1);infoEl.textContent="⟲ 90° बाएँ घूम गई।";};
+  $(prefix+"Reset").onclick=()=>{if(ed.resetAll()){$(prefix+"Rot").value=0;
+    infoEl.textContent="↺ रीसेट हो गया — असली फ़ोटो वापस आ गई।";}};
+  $(prefix+"Enhance").onclick=async()=>{infoEl.textContent="✨ एन्हांस चल रहा है…";
+    if(await ed.enhance())infoEl.textContent="✨ एन्हांस हो गया — रोशनी, रंग, सफ़ेदी और शार्पनेस ठीक हो गई, चेहरा नहीं बदला।";
+    else infoEl.textContent="पहले फ़ोटो चुनें।";};
+  $(prefix+"Bg").onchange=()=>{$(prefix+"BgCustom").style.display=
+    $(prefix+"Bg").value==="custom"?"":"none";ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
+  $(prefix+"BgCustom").oninput=()=>{ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
+  $(prefix+"BgRemove").onclick=()=>removeBackground(ed,prefix,infoEl,extra);
+  const faceBtn=$(prefix+"Face");
+  if(faceBtn)faceBtn.onclick=async()=>{const r=await ed.faceCenter();infoEl.textContent=r.msg;};
+}
+wireEditor("crop",crop,$("cropInfo"));
+$("cropFlipH").onclick=()=>{crop.pushHistory();crop.st.flipH*=-1;crop.draw();};
+$("cropFlipV").onclick=()=>{crop.pushHistory();crop.st.flipV*=-1;crop.draw();};
+$("cropUndo").onclick=async()=>{if(await crop.undo())$("cropInfo").textContent="↩ Undo हो गया।";};
+$("cropRedo").onclick=async()=>{if(await crop.redo())$("cropInfo").textContent="↪ Redo हो गया।";};
+$("cropOriginal").onclick=()=>{crop.st.showOriginal=!crop.st.showOriginal;crop.draw();
+  $("cropInfo").textContent=crop.st.showOriginal?"👁 असली फ़ोटो दिख रही है — फिर दबाएँ तो एडिट वाली दिखेगी।":"एडिट वाली फ़ोटो दिख रही है।";};
+$("cropFullscreen").onclick=()=>{const c=$("cropCanvas");
+  if(c.requestFullscreen)c.requestFullscreen();};
+$("cropBeforeAfter").onclick=()=>{crop.st.showOriginal=!crop.st.showOriginal;crop.draw();
+  $("cropInfo").textContent=crop.st.showOriginal?"🔀 पहले (असली फ़ोटो)":"🔀 बाद में (बैकग्राउंड हटा हुआ)";};
+ADJ.forEach(a=>{$("adj-"+a[0]).oninput=e=>{$("adjv-"+a[0]).textContent=e.target.value;
+  const v=adjValues();
+  $("cropCanvas").style.filter="brightness("+v.brightness+"%) contrast("+v.contrast+
+    "%) saturate("+v.saturation+"%)";
+};});
+$("adjReset").onclick=()=>{ADJ.forEach(a=>{$("adj-"+a[0]).value=a[4];$("adjv-"+a[0]).textContent=a[4];});$("cropCanvas").style.filter="";};
+$("redEye").onclick=()=>{
+  if(!crop.st.img){$("cropInfo").textContent="पहले फ़ोटो चुनें।";return;}
+  crop.pushHistory();
+  const work=crop.st.cutout||crop.st.img,ctx=work.getContext("2d");
+  const id=ctx.getImageData(0,0,work.width,work.height),d=id.data;let fixed=0;
+  for(let i=0;i<d.length;i+=4){
+    if(d[i]>110&&d[i]>d[i+1]*1.6&&d[i]>d[i+2]*1.6){ // strong red pixel
+      const avg=(d[i+1]+d[i+2])/2;d[i]=avg;fixed++;}}
+  ctx.putImageData(id,0,0);crop.draw();
+  $("cropInfo").textContent=fixed?"👁 लाल आँख ठीक हो गई ("+fixed+" pixel सुधारे)।":"लाल आँख वाला हिस्सा नहीं मिला — फ़ोटो पहले से ठीक है।";
+};
+/* signature clean: threshold + ink colour + auto-crop to ink box */
+$("signClean").onclick=()=>{
+  if(!crop.st.img){$("cropInfo").textContent="पहले हस्ताक्षर की फ़ोटो चुनें।";return;}
+  crop.pushHistory();
+  const src=imgToCanvas(crop.st.orig||crop.st.img,1600),ctx=src.getContext("2d");
+  const id=ctx.getImageData(0,0,src.width,src.height),d=id.data;
+  const th=+$("signThreshold").value,ink=$("signInk").value;
+  let minX=src.width,minY=src.height,maxX=0,maxY=0;
+  const lum=new Float32Array(src.width*src.height);
+  for(let i=0,p=0;i<d.length;i+=4,p++)lum[p]=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+  for(let y=0;y<src.height;y++)for(let x=0;x<src.width;x++){
+    if(lum[y*src.width+x]<th){if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;}}
+  if(maxX<=minX||maxY<=minY){$("cropInfo").textContent="❌ हस्ताक्षर नहीं मिला — Threshold बढ़ाकर फिर कोशिश करें।";return;}
+  const pad=12;
+  minX=Math.max(0,minX-pad);minY=Math.max(0,minY-pad);
+  maxX=Math.min(src.width-1,maxX+pad);maxY=Math.min(src.height-1,maxY+pad);
+  const out=document.createElement("canvas");
+  out.width=maxX-minX+1;out.height=maxY-minY+1;
+  const octx=out.getContext("2d");
+  const oid=octx.createImageData(out.width,out.height),od=oid.data;
+  const inkRgb=ink==="transparent"?[0,0,0]:[parseInt(ink.slice(1,3),16),parseInt(ink.slice(3,5),16),parseInt(ink.slice(5,7),16)];
+  for(let y=0;y<out.height;y++)for(let x=0;x<out.width;x++){
+    const l=lum[(y+minY)*src.width+(x+minX)];
+    const a=clamp((th-l)/(th*0.55),0,1); // soft edge, stroke preserved
+    const i=(y*out.width+x)*4;
+    if(ink==="transparent"){od[i]=0;od[i+1]=0;od[i+2]=0;od[i+3]=Math.round(a*255);}
+    else{od[i]=Math.round(255-(255-inkRgb[0])*a);
+      od[i+1]=Math.round(255-(255-inkRgb[1])*a);
+      od[i+2]=Math.round(255-(255-inkRgb[2])*a);od[i+3]=255;}
   }
-  const ext=fmt==="jpeg"?"jpeg":fmt;
+  octx.putImageData(oid,0,0);
+  crop.st.img=out;crop.st.cutout=null;crop.st.bg=ink==="transparent"?"transparent":"#ffffff";
+  if(ink==="transparent")$("cropBg").value="transparent";
+  crop.st.zoom=1;$("cropZoom").value=1;crop.fit();crop.draw();
+  $("cropInfo").textContent="✅ हस्ताक्षर साफ़ हो गया — काग़ज़/छाया हटी, ऑटो-क्रॉप हो गया ("+out.width+"×"+out.height+" px)। अब साइज़/KB चुनकर डाउनलोड करें।";
+};
+$("cropDownload").onclick=async()=>{
+  const[w,h]=cropSize();
+  let minKB=+$("cropMinKB").value||0,maxKB=+$("cropMaxKB").value||0;
+  if($("cropExactKB").checked){minKB=maxKB;}
+  const fmt=$("cropFormat").value,dpi=+$("cropDpi").value;
+  const canvas=crop.render(w,h,adjValues());
+  const name=(mode==="sign"?"signature":"photo")+"-"+w+"x"+h;
+  let blob,note="";
+  try{
+    if(fmt==="gif"){
+      if(!window.gifshot)throw new Error("GIF लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करें।");
+      blob=await new Promise((res,rej)=>gifshot.createGIF(
+        {images:[canvas.toDataURL("image/png")],gifWidth:w,gifHeight:h,numFrames:1},
+        o=>o.error?rej(new Error(o.error)):fetch(o.image).then(r=>r.blob()).then(res)));
+      if(maxKB&&blob.size>maxKB*1024)note="⚠️ GIF "+maxKB+" KB से बड़ा है ("+kb(blob.size)+" KB) — GIF में KB कंट्रोल नहीं होता, JPG चुनें।";
+    }else{
+      const r=await compressToRange(canvas,
+      $("cropQuality").value==="balanced"?0:minKB,maxKB,fmt==="jpeg"?"jpg":fmt);
+      blob=r.blob;note=r.note;
+      if((fmt==="jpg"||fmt==="jpeg")&&blob.type==="image/jpeg")blob=await setJpegDpi(blob,dpi);
+    }
+  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+e.message+"</span>";return;}
+  const ext=fmt;
   download(blob,name+"."+ext);
-  $("cropInfo").textContent="✅ सेव हो गया: "+w+"×"+h+" px, "+ext.toUpperCase()+", "+
-    Math.max(1,Math.round(blob.size/1024))+" KB ("+minKB+"–"+maxKB+" KB के बीच, सबसे बेस्ट क्वालिटी)।";
+  const orig=crop.st.origFile?crop.st.origFile.size:0;
+  $("cropInfo").textContent="✅ सेव हो गया: "+w+"×"+h+" px, "+ext.toUpperCase()+", "+kb(blob.size)+" KB"+
+    (minKB||maxKB?" ("+minKB+"–"+maxKB+" KB रेंज)":"")+", "+dpi+" DPI"+
+    (orig?" · असली "+kb(orig)+" KB से "+Math.max(0,Math.round((1-blob.size/orig)*100))+"% छोटा":"")+
+    (note?"\n"+note:"");
 };
 sizeCropCanvas();
+
 /* ---------- passport sheet ---------- */
-const sheet=makeCrop($("sheetCanvas"),$("sheetZoom"));
-wirePro("sheet",sheet,$("sheetInfo"));
-$("sheetFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
-  sheet.load(f,()=>{$("sheetJpg").disabled=false;$("sheetPdf").disabled=false;previewSheet();});};
-["sheetPage","sheetCopies","sheetPhotoSize","sheetबॉर्डर"].forEach(id=>$(id).onchange=()=>{
-  $("sheetCustomRow").style.display=$("sheetPage").value==="custom"?"grid":"none";previewSheet();});
-$("sheetPW").oninput=previewSheet;$("sheetPH").oninput=previewSheet;
-$("sheetZoom").addEventListener("input",previewSheet);
-$("sheetCanvas").addEventListener("pointermove",()=>setTimeout(previewSheet,60));
-function buildSheet(){
-  const DPI=300,mm=v=>Math.round(v/25.4*DPI);
-  const[pw,ph]=$("sheetPage").value==="custom"?[+$("sheetPW").value||210,+$("sheetPH").value||297]:$("sheetPage").value.split("x").map(Number);
-  const[fw,fh]=$("sheetPhotoSize").value.split("x").map(Number);
-  const border=+$("sheetबॉर्डर").value,gap=mm(2),margin=mm(6);
-  const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh);
-  const cols=Math.max(1,Math.floor((W-2*margin+gap)/(FW+gap)));
-  const rows=Math.max(1,Math.floor((H-2*margin+gap)/(FH+gap)));
-  let copies=+$("sheetCopies").value||cols*rows;
-  copies=Math.min(copies,cols*rows);
-  const c=document.createElement("canvas");c.width=W;c.height=H;
-  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
-  const photo=sheet.render(FW,FH);
-  for(let i=0;i<copies;i++){
-    const x=margin+(i%cols)*(FW+gap),y=margin+Math.floor(i/cols)*(FH+gap);
-    ctx.drawImage(photo,x,y);
-    if(border>0){ctx.strokeStyle="#111827";ctx.lineWidth=border;
-      ctx.strokeRect(x+border/2,y+border/2,FW-border,FH-border);}
+const sheet=makeEditor($("sheetCanvas"),$("sheetZoom"),{onChange:()=>previewSheet()});
+wireEditor("sheet",sheet,$("sheetInfo"),()=>previewSheet());
+$("sheetGuides").onchange=e=>{sheet.st.guides=e.target.checked;sheet.draw();};
+$("sheetFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{await sheet.load(f);
+    ["sheetJpg","sheetPng","sheetPdf","sheetPrint"].forEach(id=>$(id).disabled=false);
+    previewSheet();
+  }catch(err){$("sheetInfo").innerHTML='<span class="err">❌ '+err.message+"</span>";}};
+const extraPhotos=[]; // {canvas,name,copies}
+$("sheetExtraFiles").onchange=async e=>{
+  for(const f of e.target.files){
+    try{const bmp=await loadImageFile(f);
+      extraPhotos.push({canvas:imgToCanvas(bmp,1400),name:f.name,copies:4});}
+    catch(err){$("sheetInfo").textContent="❌ "+f.name+": "+err.message;}
   }
-  return{canvas:c,copies,cols,rows,pw,ph};
+  renderExtraList();previewSheet();
+};
+function renderExtraList(){
+  $("sheetExtraList").innerHTML=extraPhotos.map((p,i)=>
+    "🖼️ "+p.name+' — कॉपी <input type="number" min="0" max="200" value="'+p.copies+
+    '" data-extra="'+i+'" style="width:80px;display:inline-block"> '+
+    '<button type="button" class="chipbtn" data-del="'+i+'">हटाएँ</button>').join("<br>");
+  $("sheetExtraList").querySelectorAll("[data-extra]").forEach(inp=>
+    inp.oninput=()=>{extraPhotos[+inp.dataset.extra].copies=Math.max(0,+inp.value||0);previewSheet();});
+  $("sheetExtraList").querySelectorAll("[data-del]").forEach(b=>
+    b.onclick=()=>{extraPhotos.splice(+b.dataset.del,1);renderExtraList();previewSheet();});
 }
+/* pure layout math (unit-tested) */
+function sheetLayout(pw,ph,fw,fh,margin,gap,rowsReq,colsReq){
+  const colsFit=Math.max(1,Math.floor((pw-2*margin+gap)/(fw+gap)));
+  const rowsFit=Math.max(1,Math.floor((ph-2*margin+gap)/(fh+gap)));
+  const cols=colsReq>0?Math.min(colsReq,colsFit):colsFit;
+  const rows=rowsReq>0?Math.min(rowsReq,rowsFit):rowsFit;
+  return{cols,rows,capacity:cols*rows};
+}
+function sheetDims(){
+  let[pw,ph]=$("sheetPage").value==="custom"
+    ?[+$("sheetPW").value||210,+$("sheetPH").value||297]
+    :$("sheetPage").value.split("x").map(Number);
+  if($("sheetOrient").value==="landscape"&&pw<ph)[pw,ph]=[ph,pw];
+  if($("sheetOrient").value==="portrait"&&pw>ph)[pw,ph]=[ph,pw];
+  const[fw,fh]=$("sheetPhotoSize").value==="custom"
+    ?[+$("sheetFW").value||35,+$("sheetFH").value||45]
+    :$("sheetPhotoSize").value.split("x").map(Number);
+  return{pw,ph,fw,fh};
+}
+function buildSheetPages(){
+  const dpi=+$("sheetDpi").value,mm=v=>Math.round(v/25.4*dpi);
+  const{pw,ph,fw,fh}=sheetDims();
+  const margin=+$("sheetMargin").value||0,gap=+$("sheetGap").value||0;
+  const name=$("sheetName").value.trim(),date=$("sheetDate").value.trim();
+  const textH=(name||date)?Math.max(4,fh*0.14):0;
+  const{cols,rows,capacity}=sheetLayout(pw,ph,fw,fh+textH,margin,gap,
+    +$("sheetRows").value||0,+$("sheetCols").value||0);
+  const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh),TH=mm(textH);
+  const items=[];
+  const mainCopies=+$("sheetCopies").value||0;
+  items.push({render:()=>sheet.render(FW,FH),copies:mainCopies>0?mainCopies:capacity});
+  extraPhotos.forEach(p=>{if(p.copies>0)items.push({render:()=>{
+    const c=document.createElement("canvas");c.width=FW;c.height=FH;
+    const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,FW,FH);
+    const sc=Math.max(FW/p.canvas.width,FH/p.canvas.height);
+    x.drawImage(p.canvas,(FW-p.canvas.width*sc)/2,(FH-p.canvas.height*sc)/2,
+      p.canvas.width*sc,p.canvas.height*sc);return c;},copies:p.copies});});
+  const total=items.reduce((s,i)=>s+i.copies,0);
+  const pageCount=Math.max(1,Math.ceil(total/capacity));
+  const pages=[];
+  let queue=[];items.forEach(it=>{const img=it.render();
+    for(let i=0;i<it.copies;i++)queue.push(img);});
+  for(let pg=0;pg<pageCount;pg++){
+    const c=document.createElement("canvas");c.width=W;c.height=H;
+    const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+    const slice=queue.slice(pg*capacity,(pg+1)*capacity);
+    slice.forEach((img,i)=>{
+      const x=mm(margin)+(i%cols)*(FW+mm(gap));
+      const y=mm(margin)+Math.floor(i/cols)*(FH+TH+mm(gap));
+      ctx.drawImage(img,x,y);
+      const style=$("sheetBorder").value;
+      ctx.strokeStyle="#111827";
+      if(style==="border"||style==="thick"){
+        ctx.lineWidth=style==="thick"?Math.max(2,dpi/75):Math.max(1,dpi/150);
+        ctx.strokeRect(x+ctx.lineWidth/2,y+ctx.lineWidth/2,FW-ctx.lineWidth,FH+TH-ctx.lineWidth);
+      }else if(style==="dashed"){
+        ctx.lineWidth=Math.max(1,dpi/200);ctx.setLineDash([dpi/25,dpi/25]);
+        ctx.strokeRect(x,y,FW,FH+TH);ctx.setLineDash([]);
+      }else if(style==="crop"){
+        ctx.lineWidth=Math.max(1,dpi/200);const L=mm(4);
+        [[x,y,1,1],[x+FW,y,-1,1],[x,y+FH+TH,1,-1],[x+FW,y+FH+TH,-1,-1]].forEach(([cx,cy,dx,dy])=>{
+          ctx.beginPath();ctx.moveTo(cx+dx*2,cy);ctx.lineTo(cx+dx*(2+L),cy);
+          ctx.moveTo(cx,cy+dy*2);ctx.lineTo(cx,cy+dy*(2+L));ctx.stroke();});
+      }
+      if(textH>0){ctx.fillStyle="#111827";ctx.textAlign="center";
+        ctx.font="700 "+Math.round(TH*0.42)+"px system-ui";
+        const lines=[name,date].filter(Boolean);
+        lines.forEach((ln,li)=>ctx.fillText(ln,x+FW/2,y+FH+TH*(lines.length>1?0.42+li*0.45:0.68),FW-4));}
+    });
+    pages.push(c);
+  }
+  return{pages,total,capacity,cols,rows,pw,ph,fw,fh,dpi};
+}
+let sheetTimer=null;
 function previewSheet(){
   if(!sheet.st.img)return;
-  const{canvas,copies,pw,ph}=buildSheet();
-  const pv=$("sheetPreview");pv.style.display="";
-  const scale=Math.min(1,460/canvas.width);
-  pv.width=Math.round(canvas.width*scale);pv.height=Math.round(canvas.height*scale);
-  pv.getContext("2d").drawImage(canvas,0,0,pv.width,pv.height);
-  $("sheetInfo").textContent="✅ Sheet taiyaar: "+pw+"×"+ph+" mm page par "+copies+
-    " passport photo, har photo par border. Print ke time 'actual size / 100%' rakhein.";
+  clearTimeout(sheetTimer);
+  sheetTimer=setTimeout(()=>{
+    const{pages,total,capacity,cols,rows,pw,ph,fw,fh,dpi}=buildSheetPages();
+    const pv=$("sheetPreview");pv.style.display="";
+    const scale=Math.min(1,520/pages[0].width);
+    pv.width=Math.round(pages[0].width*scale);pv.height=Math.round(pages[0].height*scale);
+    pv.getContext("2d").drawImage(pages[0],0,0,pv.width,pv.height);
+    $("sheetInfo").textContent="✅ शीट तैयार: "+pw+"×"+ph+" mm पेज, फ़ोटो "+fw+"×"+fh+" mm, "+
+      cols+"×"+rows+" = एक पेज में "+capacity+" फ़ोटो, कुल "+total+" फ़ोटो, "+pages.length+" पेज, "+dpi+" DPI।\n"+
+      "🖨️ प्रिंट के समय Actual Size / 100% रखें, Fit to Page बिल्कुल नहीं।";
+  },120);
 }
-$("sheetJpg").onclick=async()=>{
-  const{canvas,copies}=buildSheet();
-  download(await blobAt(canvas,0.92),"passport-photo-sheet-"+copies+"-copy.jpg");
-};
+["sheetPage","sheetOrient","sheetDpi","sheetPhotoSize","sheetBorder","sheetCopies",
+ "sheetRows","sheetCols","sheetMargin","sheetGap","sheetName","sheetDate"].forEach(id=>{
+  $(id).addEventListener("input",()=>{
+    $("sheetCustomRow").style.display=$("sheetPage").value==="custom"?"grid":"none";
+    $("sheetPhotoCustomRow").style.display=$("sheetPhotoSize").value==="custom"?"grid":"none";
+    previewSheet();});});
+["sheetPW","sheetPH","sheetFW","sheetFH"].forEach(id=>$(id).addEventListener("input",previewSheet));
+async function exportSheetImages(format){
+  const{pages,total,dpi}=buildSheetPages();
+  if(pages.length===1){
+    let blob=await blobOf(pages[0],format==="png"?"image/png":"image/jpeg",0.95);
+    if(format==="jpg")blob=await setJpegDpi(blob,dpi);
+    download(blob,"passport-photo-sheet-"+total+"-copy."+format);
+  }else{
+    const zip=new JSZip();
+    for(let i=0;i<pages.length;i++){
+      let blob=await blobOf(pages[i],format==="png"?"image/png":"image/jpeg",0.95);
+      if(format==="jpg")blob=await setJpegDpi(blob,dpi);
+      zip.file("passport-sheet-page-"+(i+1)+"."+format,blob);
+    }
+    download(await zip.generateAsync({type:"blob"}),"passport-photo-sheets.zip");
+  }
+}
+$("sheetJpg").onclick=()=>exportSheetImages("jpg");
+$("sheetPng").onclick=()=>exportSheetImages("png");
 $("sheetPdf").onclick=async()=>{
-  const{canvas,copies,pw,ph}=buildSheet();
-  if(!window.PDFLib){alert("PDF library load nahi hui — JPG download karke print karein.");return;}
-  const jpg=await blobAt(canvas,0.92);
+  if(!window.PDFLib){$("sheetInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई — JPG डाउनलोड करें।";return;}
+  const{pages,total,pw,ph}=buildSheetPages();
   const doc=await PDFLib.PDFDocument.create();
-  const img=await doc.embedJpg(await jpg.arrayBuffer());
-  const page=doc.addPage([pw/25.4*72,ph/25.4*72]);
-  page.drawImage(img,{x:0,y:0,width:pw/25.4*72,height:ph/25.4*72});
+  for(const pg of pages){
+    const jpg=await blobOf(pg,"image/jpeg",0.95);
+    const img=await doc.embedJpg(await jpg.arrayBuffer());
+    const page=doc.addPage([pw/25.4*72,ph/25.4*72]); // exact physical size
+    page.drawImage(img,{x:0,y:0,width:pw/25.4*72,height:ph/25.4*72});
+  }
   download(new Blob([await doc.save()],{type:"application/pdf"}),
-    "passport-photo-sheet-"+copies+"-copy.pdf");
+    "passport-photo-sheet-"+total+"-copy.pdf");
+  $("sheetInfo").textContent="✅ PDF तैयार ("+pages.length+" पेज, exact "+pw+"×"+ph+" mm)। प्रिंट: Actual Size / 100%।";
 };
-/* ---------- PDF compress ---------- */
-let pdfFile=null;
-$("pdfFile").onchange=e=>{pdfFile=e.target.files[0]||null;
-  $("pdfGo").disabled=!pdfFile;$("pdfSplit").disabled=!pdfFile;
-  if(pdfFile)$("pdfInfo").textContent="PDF: "+pdfFile.name+" ("+
-    Math.round(pdfFile.size/1024)+" KB). Target chunein aur compress karein.";};
+$("sheetPrint").onclick=async()=>{
+  const{pages,pw,ph}=buildSheetPages();
+  const area=$("printArea");area.innerHTML="";
+  const style=document.createElement("style");
+  style.textContent="@page{size:"+pw+"mm "+ph+"mm;margin:0}";
+  area.appendChild(style);
+  for(const pg of pages){
+    const img=document.createElement("img");
+    img.src=pg.toDataURL("image/jpeg",0.95);
+    img.style.width=pw+"mm";img.style.height=ph+"mm";
+    area.appendChild(img);
+  }
+  setTimeout(()=>window.print(),350);
+};
+
+/* ---------- PDF tools ---------- */
+let pdfFiles=[];
+function pdfReady(){return window.PDFLib;}
+function parseRange(str,total){
+  str=(str||"").trim();if(!str)return null;
+  const out=new Set();
+  str.split(",").forEach(part=>{part=part.trim();if(!part)return;
+    if(part.includes("-")){let[a,b]=part.split("-").map(x=>parseInt(x));
+      a=clamp(a||1,1,total);b=clamp(b||a,1,total);
+      for(let i=Math.min(a,b);i<=Math.max(a,b);i++)out.add(i-1);}
+    else{const n=parseInt(part);if(n>=1&&n<=total)out.add(n-1);}});
+  return[...out].sort((a,b)=>a-b);
+}
+$("pdfFile").onchange=async e=>{
+  pdfFiles=[...e.target.files];
+  const on=pdfFiles.length>0;
+  ["pdfGo","pdfSplit","pdfDelete","pdfRotate","pdfReorder","pdfMerge","pdfToImg","pdfStamp"]
+    .forEach(id=>$(id).disabled=!on);
+  if(on){
+    let pages="?";
+    try{const d=await PDFLib.PDFDocument.load(await pdfFiles[0].arrayBuffer());
+      pages=d.getPageCount();}catch(err){pages="password/खराब?";}
+    $("pdfInfo").textContent="📄 "+pdfFiles.map(f=>f.name+" ("+kb(f.size)+" KB)").join(", ")+
+      " · पहली PDF में "+pages+" पेज।";
+  }
+};
+async function loadFirstPdf(){
+  return PDFLib.PDFDocument.load(await pdfFiles[0].arrayBuffer());
+}
 $("pdfGo").onclick=async()=>{
-  if(!pdfFile)return;
+  if(!pdfFiles.length)return;
   if(!window.pdfjsLib||!window.PDFLib){
-    $("pdfInfo").textContent="❌ PDF library load nahi hui — internet check karke page refresh karein.";return;}
+    $("pdfInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके पेज refresh करें।";return;}
   $("pdfGo").disabled=true;
   try{
     pdfjsLib.GlobalWorkerOptions.workerSrc=
       "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    const minB=(+$("pdfMinKB").value||1)*1024,target=(+$("pdfMaxKB").value||200)*1024;
-    const data=await pdfFile.arrayBuffer();
-    const src=await pdfjsLib.getDocument({data}).promise;
-    let scale=1.6,quality=parseFloat($("pdfQ").value),out=null;
-    for(let attempt=0;attempt<5;attempt++){
+    const minB=(+$("pdfMinKB").value||0)*1024,target=(+$("pdfMaxKB").value||200)*1024;
+    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
+    let scale=1.7,quality=parseFloat($("pdfQ").value),out=null;
+    for(let attempt=0;attempt<6;attempt++){
       const doc=await PDFLib.PDFDocument.create();
       for(let i=1;i<=src.numPages;i++){
-        $("pdfInfo").textContent="⏳ Compress ho raha hai… page "+i+"/"+src.numPages;
+        $("pdfInfo").textContent="⏳ कंप्रेस हो रहा है… पेज "+i+"/"+src.numPages;
         const page=await src.getPage(i);
+        const vp1=page.getViewport({scale:1});
         const vp=page.getViewport({scale});
         const c=document.createElement("canvas");
         c.width=Math.round(vp.width);c.height=Math.round(vp.height);
-        const ctx=c.getContext("2d");
-        ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+        const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
         await page.render({canvasContext:ctx,viewport:vp}).promise;
-        const jpg=await blobAt(c,quality);
+        const jpg=await blobOf(c,"image/jpeg",quality);
         const img=await doc.embedJpg(await jpg.arrayBuffer());
-        const p=doc.addPage([vp.width/scale*72/96*1.333,vp.height/scale*72/96*1.333]);
-        p.drawImage(img,{x:0,y:0,width:p.getWidth(),height:p.getHeight()});
+        const p=doc.addPage([vp1.width,vp1.height]); // exact original page size (points)
+        p.drawImage(img,{x:0,y:0,width:vp1.width,height:vp1.height});
       }
       out=await doc.save();
       if(out.length<=target)break;
-      scale*=0.75;quality=Math.max(0.35,quality-0.15);
+      scale*=0.72;quality=Math.max(0.3,quality-0.13);
     }
-    if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(minB-out.length-2)+"\n");
+    if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(Math.max(0,minB-out.length-2))+"\n");
       const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
     download(new Blob([out],{type:"application/pdf"}),
-      pdfFile.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
-    $("pdfInfo").textContent="✅ Ho gaya: "+Math.round(pdfFile.size/1024)+" KB → "+
-      Math.max(1,Math.round(out.length/1024))+" KB"+
-      (out.length>target?" (target se thoda bada hai — quality aur kam karke dobara try karein)":"")+".";
-  }catch(err){
-    $("pdfInfo").textContent="❌ PDF compress nahi hua: "+err.message+
-      " — password wali PDF pehle unlock karein.";
-  }
+      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-compressed.pdf");
+    $("pdfInfo").textContent="✅ हो गया: "+kb(pdfFiles[0].size)+" KB → "+kb(out.length)+" KB"+
+      (out.length>target?"\n⚠️ लक्ष्य से बड़ा रहा — क्वालिटी और कम करके फिर कोशिश करें।":"")+
+      "\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
+  }catch(err){$("pdfInfo").textContent="❌ कंप्रेस नहीं हुआ: "+err.message+" — password वाली PDF पहले unlock करें।";}
   $("pdfGo").disabled=false;
 };
 $("pdfSplit").onclick=async()=>{
-  if(!pdfFile)return;
-  if(!window.PDFLib){$("pdfInfo").textContent="❌ PDF library load nahi hui — page refresh karein.";return;}
-  $("pdfSplit").disabled=true;
+  if(!pdfReady())return;
   try{
-    const src=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
-    const total=src.getPageCount(),range=$("pdfRange").value.trim();
-    const base=pdfFile.name.replace(/\.pdf$/i,"");
-    if(range){
-      let a,b;
-      if(range.includes("-")){[a,b]=range.split("-").map(x=>parseInt(x));}
-      else{a=b=parseInt(range);}
-      a=Math.max(1,a||1);b=Math.min(total,b||a);
+    const src=await loadFirstPdf(),total=src.getPageCount();
+    const base=pdfFiles[0].name.replace(/\.pdf$/i,"");
+    const range=parseRange($("pdfRange").value,total);
+    if(range&&range.length){
       const doc=await PDFLib.PDFDocument.create();
-      const pages=await doc.copyPages(src,Array.from({length:b-a+1},(_,i)=>a-1+i));
-      pages.forEach(pg=>doc.addPage(pg));
-      download(new Blob([await doc.save()],{type:"application/pdf"}),base+"-page-"+a+"-"+b+".pdf");
-      $("pdfInfo").textContent="✅ Page "+a+"–"+b+" alag PDF bankar download ho gaya (kul "+total+" page).";
+      (await doc.copyPages(src,range)).forEach(p=>doc.addPage(p));
+      download(new Blob([await doc.save()],{type:"application/pdf"}),base+"-selected-pages.pdf");
+      $("pdfInfo").textContent="✅ चुने हुए "+range.length+" पेज अलग PDF में डाउनलोड हो गए।";
     }else{
-      if(!window.JSZip){$("pdfInfo").textContent="❌ ZIP library load nahi hui — page refresh karein.";return;}
       const zip=new JSZip();
       for(let i=0;i<total;i++){
-        $("pdfInfo").textContent="⏳ Split ho raha hai… page "+(i+1)+"/"+total;
+        $("pdfInfo").textContent="⏳ स्प्लिट हो रहा है… पेज "+(i+1)+"/"+total;
         const doc=await PDFLib.PDFDocument.create();
         const[pg]=await doc.copyPages(src,[i]);doc.addPage(pg);
         zip.file(base+"-page-"+(i+1)+".pdf",await doc.save());
       }
       download(await zip.generateAsync({type:"blob"}),base+"-split-pages.zip");
-      $("pdfInfo").textContent="✅ Ho gaya: "+total+" page alag-alag PDF bankar ZIP me download ho gaye.";
+      $("pdfInfo").textContent="✅ "+total+" पेज अलग-अलग PDF बनकर ZIP में डाउनलोड हो गए।";
     }
-  }catch(err){$("pdfInfo").textContent="❌ Split nahi hua: "+err.message;}
-  $("pdfSplit").disabled=false;
+  }catch(err){$("pdfInfo").textContent="❌ स्प्लिट नहीं हुआ: "+err.message;}
+};
+$("pdfDelete").onclick=async()=>{
+  try{
+    const src=await loadFirstPdf(),total=src.getPageCount();
+    const del=parseRange($("pdfRange").value,total);
+    if(!del||!del.length){$("pdfInfo").textContent="पहले हटाने वाले पेज की रेंज लिखें (जैसे 2-3)।";return;}
+    const keep=[...Array(total).keys()].filter(i=>!del.includes(i));
+    if(!keep.length){$("pdfInfo").textContent="❌ सारे पेज नहीं हटाए जा सकते।";return;}
+    const doc=await PDFLib.PDFDocument.create();
+    (await doc.copyPages(src,keep)).forEach(p=>doc.addPage(p));
+    download(new Blob([await doc.save()],{type:"application/pdf"}),
+      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-pages-removed.pdf");
+    $("pdfInfo").textContent="✅ "+del.length+" पेज हट गए, "+keep.length+" पेज बचे।";
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+};
+$("pdfRotate").onclick=async()=>{
+  try{
+    const src=await loadFirstPdf(),total=src.getPageCount();
+    const sel=parseRange($("pdfRange").value,total)||[...Array(total).keys()];
+    const deg=+$("pdfRotateDeg").value;
+    sel.forEach(i=>{const p=src.getPage(i);
+      p.setRotation(PDFLib.degrees(((p.getRotation().angle+deg)%360+360)%360));});
+    download(new Blob([await src.save()],{type:"application/pdf"}),
+      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-rotated.pdf");
+    $("pdfInfo").textContent="✅ "+sel.length+" पेज "+deg+"° घूम गए।";
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+};
+$("pdfReorder").onclick=async()=>{
+  try{
+    const src=await loadFirstPdf(),total=src.getPageCount();
+    const order=$("pdfOrder").value.split(",").map(x=>parseInt(x)-1)
+      .filter(i=>i>=0&&i<total);
+    if(!order.length){$("pdfInfo").textContent="पेज क्रम लिखें, जैसे 3,1,2";return;}
+    const rest=[...Array(total).keys()].filter(i=>!order.includes(i));
+    const doc=await PDFLib.PDFDocument.create();
+    (await doc.copyPages(src,[...order,...rest])).forEach(p=>doc.addPage(p));
+    download(new Blob([await doc.save()],{type:"application/pdf"}),
+      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-reordered.pdf");
+    $("pdfInfo").textContent="✅ क्रम बदल गया: "+[...order,...rest].map(i=>i+1).join(", ");
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+};
+$("pdfMerge").onclick=async()=>{
+  if(pdfFiles.length<2){$("pdfInfo").textContent="मर्ज के लिए कम से कम 2 PDF चुनें।";return;}
+  try{
+    const doc=await PDFLib.PDFDocument.create();let total=0;
+    for(const f of pdfFiles){
+      const src=await PDFLib.PDFDocument.load(await f.arrayBuffer());
+      (await doc.copyPages(src,src.getPageIndices())).forEach(p=>{doc.addPage(p);total++;});
+    }
+    download(new Blob([await doc.save()],{type:"application/pdf"}),"merged-"+total+"-pages.pdf");
+    $("pdfInfo").textContent="✅ "+pdfFiles.length+" PDF मर्ज हो गईं — कुल "+total+" पेज।";
+  }catch(err){$("pdfInfo").textContent="❌ मर्ज नहीं हुआ: "+err.message;}
+};
+$("pdfToImg").onclick=async()=>{
+  if(!window.pdfjsLib){$("pdfInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई।";return;}
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc=
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
+    const zip=new JSZip(),base=pdfFiles[0].name.replace(/\.pdf$/i,"");
+    for(let i=1;i<=src.numPages;i++){
+      $("pdfInfo").textContent="⏳ इमेज बन रही है… पेज "+i+"/"+src.numPages;
+      const page=await src.getPage(i),vp=page.getViewport({scale:2});
+      const c=document.createElement("canvas");
+      c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      zip.file(base+"-page-"+i+".jpg",await blobOf(c,"image/jpeg",0.92));
+    }
+    download(await zip.generateAsync({type:"blob"}),base+"-images.zip");
+    $("pdfInfo").textContent="✅ "+src.numPages+" पेज JPG बनकर ZIP में डाउनलोड हो गए।";
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+};
+$("pdfStamp").onclick=async()=>{
+  try{
+    const src=await loadFirstPdf();
+    const font=await src.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    const wm=$("pdfWatermark").value.trim(),num=$("pdfPageNum").checked;
+    if(!wm&&!num){$("pdfInfo").textContent="वॉटरमार्क टेक्स्ट लिखें या पेज नंबर चुनें।";return;}
+    src.getPages().forEach((p,i)=>{
+      const{w,h}={w:p.getWidth(),h:p.getHeight()};
+      if(wm)p.drawText(wm,{x:w/2-font.widthOfTextAtSize(wm,28)/2,y:h/2,size:28,font,
+        color:PDFLib.rgb(0.6,0.6,0.6),opacity:0.35,rotate:PDFLib.degrees(35)});
+      if(num){const t=(i+1)+" / "+src.getPageCount();
+        p.drawText(t,{x:w-font.widthOfTextAtSize(t,11)-24,y:18,size:11,font,
+          color:PDFLib.rgb(0.2,0.2,0.2)});}
+    });
+    download(new Blob([await src.save()],{type:"application/pdf"}),
+      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-stamped.pdf");
+    $("pdfInfo").textContent="✅ वॉटरमार्क/पेज नंबर लग गया।";
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message+" (हिंदी वॉटरमार्क PDF font में नहीं चलता — English लिखें)";}
+};
+let imgPdfFiles=[];
+$("imgToPdfFiles").onchange=e=>{imgPdfFiles=[...e.target.files];
+  $("imgToPdfGo").disabled=!imgPdfFiles.length;};
+$("imgToPdfGo").onclick=async()=>{
+  try{
+    const doc=await PDFLib.PDFDocument.create();
+    for(const f of imgPdfFiles){
+      const bmp=await loadImageFile(f),c=imgToCanvas(bmp,2000);
+      const jpg=await blobOf(c,"image/jpeg",0.92);
+      const img=await doc.embedJpg(await jpg.arrayBuffer());
+      const page=doc.addPage([595.28,841.89]); // A4
+      const sc=Math.min((595.28-48)/img.width,(841.89-48)/img.height);
+      page.drawImage(img,{x:(595.28-img.width*sc)/2,y:(841.89-img.height*sc)/2,
+        width:img.width*sc,height:img.height*sc});
+    }
+    download(new Blob([await doc.save()],{type:"application/pdf"}),"images-to-pdf.pdf");
+    $("pdfInfo").textContent="✅ "+imgPdfFiles.length+" इमेज से PDF बन गई (A4)।";
+  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+};
+/* ---------- batch ---------- */
+let batchFiles=[];
+$("batchFiles").onchange=e=>{batchFiles=[...e.target.files];
+  $("batchGo").disabled=!batchFiles.length;
+  $("batchInfo").textContent=batchFiles.length+" फ़ोटो चुनी गईं।";};
+$("batchGo").onclick=async()=>{
+  const zip=new JSZip();let done=0,failed=[];
+  const W=+$("batchW").value||0,H=+$("batchH").value||0,fmt=$("batchFormat").value;
+  const minKB=+$("batchMinKB").value||0,maxKB=+$("batchMaxKB").value||0;
+  for(const f of batchFiles){
+    try{
+      const bmp=await loadImageFile(f);
+      let w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+      if(W&&H){w=W;h=H;}else if(W){h=Math.round(h*W/w);w=W;}
+      else if(H){w=Math.round(w*H/h);h=H;}
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+      ctx.drawImage(bmp,0,0,w,h);
+      const r=await compressToRange(c,minKB,maxKB,fmt);
+      zip.file(f.name.replace(/\.[^.]+$/,"")+"-"+w+"x"+h+"."+fmt,r.blob);
+      done++;$("batchInfo").textContent="⏳ "+done+"/"+batchFiles.length+" हो गईं…";
+    }catch(e){failed.push(f.name);}
+  }
+  download(await zip.generateAsync({type:"blob"}),"batch-photos.zip");
+  $("batchInfo").textContent="✅ "+done+" फ़ोटो ZIP में डाउनलोड हो गईं।"+
+    (failed.length?"\n❌ नहीं हुईं: "+failed.join(", "):"");
+};
+/* ---------- utilities ---------- */
+let utilImg=null,utilFile=null;
+$("utilFile").onchange=async e=>{
+  utilFile=e.target.files[0];if(!utilFile)return;
+  try{const bmp=await loadImageFile(utilFile);
+    utilImg=imgToCanvas(bmp,2400);
+    const pv=$("utilCanvas");pv.style.display="";
+    const sc=Math.min(1,460/utilImg.width);
+    pv.width=Math.round(utilImg.width*sc);pv.height=Math.round(utilImg.height*sc);
+    pv.getContext("2d").drawImage(utilImg,0,0,pv.width,pv.height);
+    $("utilInfo").textContent="📄 "+utilFile.name+"\nसाइज़: "+kb(utilFile.size)+" KB · "+
+      utilImg.width+"×"+utilImg.height+" px · Type: "+(utilFile.type||"unknown")+
+      "\nEXIF हटाने के लिए नीचे वाला बटन दबाएँ (re-encode से metadata साफ़ हो जाता है)।";
+  }catch(err){$("utilInfo").innerHTML='<span class="err">❌ '+err.message+"</span>";}
+};
+function needUtil(){if(!utilImg){$("utilInfo").textContent="पहले फ़ोटो चुनें।";return false;}return true;}
+$("utilConvert").onclick=async()=>{if(!needUtil())return;
+  const fmt=$("utilFormat").value;
+  if(fmt==="gif"){
+    if(!window.gifshot){$("utilInfo").textContent="❌ GIF लाइब्रेरी लोड नहीं हुई।";return;}
+    const blob=await new Promise((res,rej)=>gifshot.createGIF(
+      {images:[utilImg.toDataURL("image/png")],gifWidth:utilImg.width,gifHeight:utilImg.height,numFrames:1},
+      o=>o.error?rej(new Error(o.error)):fetch(o.image).then(r=>r.blob()).then(res)));
+    download(blob,"converted.gif");
+  }else{
+    const r=await compressToRange(utilImg,0,0,fmt==="jpeg"?"jpg":fmt);
+    download(r.blob,"converted."+fmt);
+  }
+  $("utilInfo").textContent="✅ "+fmt.toUpperCase()+" में कन्वर्ट होकर डाउनलोड हो गई।";};
+$("utilDpiGo").onclick=async()=>{if(!needUtil())return;
+  const dpi=+$("utilDpi").value;
+  let blob=await blobOf(utilImg,"image/jpeg",0.95);
+  blob=await setJpegDpi(blob,dpi);
+  download(blob,"photo-"+dpi+"dpi.jpg");
+  $("utilInfo").textContent="✅ DPI "+dpi+" सेट हो गया (JFIF metadata)। px साइज़ वही रहा: "+
+    utilImg.width+"×"+utilImg.height;};
+$("utilBase64").onclick=async()=>{if(!needUtil())return;
+  const out=$("utilBase64Out");out.style.display="";
+  out.value=utilImg.toDataURL("image/png");
+  try{await navigator.clipboard.writeText(out.value);
+    $("utilInfo").textContent="✅ Base64 कॉपी हो गया ("+out.value.length+" characters)।";}
+  catch(e){out.select();$("utilInfo").textContent="Base64 नीचे है — सेलेक्ट करके कॉपी करें।";}};
+$("utilExif").onclick=async()=>{if(!needUtil())return;
+  download(await blobOf(utilImg,"image/jpeg",0.95),"photo-exif-removed.jpg");
+  $("utilInfo").textContent="✅ EXIF/metadata हटाकर डाउनलोड हो गई।";};
+$("utilWmGo").onclick=async()=>{if(!needUtil())return;
+  const c=imgToCanvas(utilImg),ctx=c.getContext("2d");
+  const text=$("utilWatermark").value.trim()||"The Technical Server";
+  ctx.save();ctx.translate(c.width/2,c.height/2);ctx.rotate(-0.5);
+  ctx.font="900 "+Math.max(20,Math.round(c.width/14))+"px system-ui";
+  ctx.textAlign="center";ctx.fillStyle="rgba(255,255,255,0.45)";
+  ctx.strokeStyle="rgba(0,0,0,0.35)";ctx.lineWidth=2;
+  ctx.strokeText(text,0,0);ctx.fillText(text,0,0);ctx.restore();
+  download(await blobOf(c,"image/jpeg",0.95),"photo-watermark.jpg");
+  $("utilInfo").textContent="✅ वॉटरमार्क लग गया।";};
+$("utilDoc").onclick=async()=>{if(!needUtil())return;
+  const c=imgToCanvas(utilImg,2000),ctx=c.getContext("2d");
+  const id=ctx.getImageData(0,0,c.width,c.height),d=id.data;
+  // adaptive-ish threshold using local mean approximation via global percentile
+  const hist=new Uint32Array(256);
+  for(let i=0;i<d.length;i+=4)hist[Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])]++;
+  let acc=0,th=180;const total=c.width*c.height;
+  for(let v=0;v<256;v++){acc+=hist[v];if(acc>total*0.72){th=v;break;}}
+  for(let i=0;i<d.length;i+=4){
+    const l=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+    const v=l<th?clamp(l*0.55,0,255):255;
+    d[i]=d[i+1]=d[i+2]=v;}
+  ctx.putImageData(id,0,0);
+  download(await blobOf(c,"image/jpeg",0.92),"document-clean.jpg");
+  $("utilInfo").textContent="✅ डॉक्यूमेंट B/W साफ़ हो गया।";};
+let collageFiles=[];
+$("collageFiles").onchange=e=>{collageFiles=[...e.target.files];
+  $("collageGo").disabled=collageFiles.length<2;};
+$("collageGo").onclick=async()=>{
+  const cols=clamp(+$("collageCols").value||2,1,6);
+  const rows=Math.ceil(collageFiles.length/cols),cell=600,gap=12;
+  const c=document.createElement("canvas");
+  c.width=cols*cell+(cols+1)*gap;c.height=rows*cell+(rows+1)*gap;
+  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<collageFiles.length;i++){
+    const bmp=await loadImageFile(collageFiles[i]);
+    const x=gap+(i%cols)*(cell+gap),y=gap+Math.floor(i/cols)*(cell+gap);
+    const sc=Math.max(cell/bmp.width,cell/bmp.height);
+    ctx.save();ctx.beginPath();ctx.rect(x,y,cell,cell);ctx.clip();
+    ctx.drawImage(bmp,x+(cell-bmp.width*sc)/2,y+(cell-bmp.height*sc)/2,bmp.width*sc,bmp.height*sc);
+    ctx.restore();
+  }
+  download(await blobOf(c,"image/jpeg",0.92),"collage.jpg");
 };
 
+/* ---------- AI background removal (transformers.js / ONNX) ----------
+   Diagnosis of old failure: briaai/RMBG-1.4 is non-commercial-licensed and
+   its custom architecture is unreliable via the generic pipeline; the old
+   code also never wired the new handlers, so flood-fill ran silently and
+   looked broken on multi-colour backgrounds. Fix: ungated Xenova/modnet
+   (Apache-2.0, portrait matting) pinned to WASM (WebGPU masks reported
+   blotchy for MODNet), real download progress, errors shown to the user. */
+let bgPipePromise=null;
+async function getBgPipe(progressEl,infoEl){
+  if(bgPipePromise)return bgPipePromise;
+  bgPipePromise=(async()=>{
+    const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
+    if(T.env){T.env.allowLocalModels=false;}
+    const onProgress=p=>{
+      if(progressEl&&p&&p.status==="progress"&&p.total){
+        progressEl.style.display="";progressEl.value=Math.round(p.loaded/p.total*100);
+        infoEl.textContent="🤖 AI मॉडल डाउनलोड हो रहा है… "+Math.round(p.loaded/p.total*100)+
+          "% (पहली बार ही, बाद में cache से चलेगा)";
+      }};
+    // WASM pinned: MODNet WebGPU masks reported blotchy/holed; WASM is clean.
+    const attempts=[{device:"wasm",dtype:"q8"},{device:"wasm",dtype:"fp32"}];
+    let lastErr=null;
+    for(const opt of attempts){
+      try{
+        const pipe=await T.pipeline("background-removal","Xenova/modnet",
+          {...opt,progress_callback:onProgress});
+        return{pipe,device:opt.device};
+      }catch(e){lastErr=e;}
+    }
+    throw new Error("AI मॉडल लोड नहीं हुआ ("+(lastErr?lastErr.message:lastErr)+
+      ") — इंटरनेट चेक करके फिर कोशिश करें।");
+  })();
+  bgPipePromise.catch(()=>{bgPipePromise=null;});
+  return bgPipePromise;
+}
+function floodFillCutout(srcCanvas){
+  // Last-resort fallback for plain backgrounds only; labelled honestly.
+  const c=imgToCanvas(srcCanvas,1000),ctx=c.getContext("2d");
+  const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,W=c.width,H=c.height;
+  const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]];
+  let br=0,bgc=0,bb=0;
+  corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=d[i];bgc+=d[i+1];bb+=d[i+2];});
+  br/=4;bgc/=4;bb/=4;
+  const tol=70,seen=new Uint8Array(W*H),stack=[];
+  for(let x=0;x<W;x++){stack.push(x);stack.push((H-1)*W+x);}
+  for(let y=0;y<H;y++){stack.push(y*W);stack.push(y*W+W-1);}
+  while(stack.length){const idx=stack.pop();if(seen[idx])continue;seen[idx]=1;
+    const i=idx*4;
+    if(Math.hypot(d[i]-br,d[i+1]-bgc,d[i+2]-bb)>tol)continue;
+    d[i+3]=0;const x=idx%W,y=(idx/W)|0;
+    if(x>0)stack.push(idx-1);if(x<W-1)stack.push(idx+1);
+    if(y>0)stack.push(idx-W);if(y<H-1)stack.push(idx+W);}
+  ctx.putImageData(id,0,0);return c;
+}
+function featherAlpha(canvas,amount){
+  if(!amount)return canvas;
+  const ctx=canvas.getContext("2d");
+  const blur=document.createElement("canvas");
+  blur.width=canvas.width;blur.height=canvas.height;
+  const bx=blur.getContext("2d");bx.filter="blur("+amount+"px)";bx.drawImage(canvas,0,0);
+  // use blurred alpha, original colours
+  const orig=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const bl=bx.getImageData(0,0,canvas.width,canvas.height);
+  for(let i=3;i<orig.data.length;i+=4)orig.data[i]=bl.data[i];
+  ctx.putImageData(orig,0,0);return canvas;
+}
+async function removeBackground(ed,prefix,infoEl,extra){
+  if(!ed.st.img){infoEl.textContent="पहले फ़ोटो चुनें।";return;}
+  const progressEl=$(prefix+"BgProgress")||$("bgProgress");
+  const btn=$(prefix+"BgRemove");btn.disabled=true;
+  try{
+    infoEl.textContent="🤖 AI मॉडल तैयार हो रहा है…";
+    const{pipe,device}=await getBgPipe(progressEl,infoEl);
+    infoEl.textContent="🤖 AI बैकग्राउंड हटा रहा है… चेहरा/बाल पहचानकर अलग कर रहा है (कुछ सेकंड लग सकते हैं)।";
+    const src=imgToCanvas(ed.st.img,1280);
+    const blob=await blobOf(src,"image/png");
+    const url=URL.createObjectURL(blob);
+    let out;
+    try{out=await pipe([url]);}finally{URL.revokeObjectURL(url);}
+    const raw=Array.isArray(out)?out[0]:out;
+    if(!raw||!raw.data)throw new Error("AI से कोई result नहीं आया।");
+    const c=document.createElement("canvas");c.width=raw.width;c.height=raw.height;
+    const ctx=c.getContext("2d");
+    if(raw.channels===4){
+      ctx.putImageData(new ImageData(new Uint8ClampedArray(raw.data),raw.width,raw.height),0,0);
+    }else{ // single-channel matte: apply as alpha over original
+      ctx.drawImage(src,0,0,raw.width,raw.height);
+      const id=ctx.getImageData(0,0,raw.width,raw.height);
+      for(let i=0,p=0;i<id.data.length;i+=4,p++)id.data[i+3]=raw.data[p];
+      ctx.putImageData(id,0,0);
+    }
+    ed.pushHistory();
+    ed.st.cutout=featherAlpha(c,prefix==="crop"?+$("featherRange").value:2);
+    ed.st.cutoutOrig=imgToCanvas(ed.st.cutout);
+    ed.st.bg=bgValue(prefix);ed.st.showOriginal=false;
+    ed.fit();ed.draw();
+    if(prefix==="crop"){$("brushBox").style.display="";
+      $("cropCanvas").classList.add("brush");$("cropBeforeAfter").style.display="";}
+    infoEl.textContent="✅ AI बैकग्राउंड हट गया — रंग ऊपर से बदल सकते हैं, किनारा ब्रश से ठीक करें, Before/After से तुलना करें।";
+  }catch(err){
+    // honest fallback, clearly labelled
+    try{
+      ed.pushHistory();
+      ed.st.cutout=floodFillCutout(ed.st.img);
+      ed.st.cutoutOrig=imgToCanvas(ed.st.cutout);
+      ed.st.bg=bgValue(prefix);ed.fit();ed.draw();
+      if(prefix==="crop"){$("brushBox").style.display="";
+        $("cropCanvas").classList.add("brush");$("cropBeforeAfter").style.display="";}
+      infoEl.innerHTML='<span class="err">⚠️ AI मॉडल नहीं चला: '+err.message+
+        "</span>\nसादा बैकग्राउंड वाला ऑटो तरीका लगाया गया है — कई रंग वाले बैकग्राउंड पर यह सही नहीं होगा। इंटरनेट ठीक करके AI फिर चलाएँ।";
+    }catch(e2){infoEl.innerHTML='<span class="err">❌ बैकग्राउंड नहीं हटा: '+err.message+"</span>";}
+  }finally{
+    btn.disabled=false;
+    if(progressEl)progressEl.style.display="none";
+    if(extra)extra();
+  }
+}
+$("featherRange").oninput=()=>{
+  if(crop.st.cutoutOrig){
+    crop.st.cutout=featherAlpha(imgToCanvas(crop.st.cutoutOrig),+$("featherRange").value);
+    crop.draw();}
+};
 </script>
 </body></html>

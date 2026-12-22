@@ -82,7 +82,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
 <div><label>बैकग्राउंड रंग चुनें</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs"><button type="button" id="cropRotate90">⟳ 90° घुमाएँ</button><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
 <p class="info" id="cropInfo">फ़ोटो चुनें, phir download karein.</p>
 <button class="btn" id="cropDownload" disabled>⬇️ फ़ोटो डाउनलोड करें (JPG)</button>
@@ -137,7 +137,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
 <div><label>बैकग्राउंड रंग चुनें</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs"><button type="button" id="sheetRotate90">⟳ 90° घुमाएँ</button><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
 <p class="info" id="sheetInfo">फ़ोटो चुनें — sheet auto ban jayegi, har photo par border lagega.</p>
 <canvas class="prev" id="sheetPreview" style="display:none"></canvas>
@@ -277,7 +277,7 @@ function makeCrop(canvas,zoomEl){
     let br=0,bgc=0,bb=0;
     corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=d[i];bgc+=d[i+1];bb+=d[i+2];});
     br/=4;bgc/=4;bb/=4;
-    const tol=52,seen=new Uint8Array(W*H),stack=[];
+    const tol=78,seen=new Uint8Array(W*H),stack=[];
     for(let x=0;x<W;x++){stack.push(x);stack.push((H-1)*W+x);}
     for(let y=0;y<H;y++){stack.push(y*W);stack.push(y*W+W-1);}
     while(stack.length){const idx=stack.pop();
@@ -294,7 +294,92 @@ function makeCrop(canvas,zoomEl){
     img.src=c.toDataURL("image/png");
     return true;
   }
-  return{st,draw,load,setZoom,removeBg,
+
+  function toCanvas(img,maxSide){
+    const sc=Math.min(1,(maxSide||1400)/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");
+    c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);return c;
+  }
+  function setFromCanvas(c,keepBg){
+    return new Promise(res=>{const img=new Image();
+      img.onload=()=>{st.img=img;st.src=img;
+        const base=Math.max(canvas.width/img.width,canvas.height/img.height);
+        st.zoom=1;zoomEl.value=1;
+        st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
+        if(!keepBg)st.bg=null;
+        draw();res(true);};
+      img.src=c.toDataURL("image/png");});
+  }
+  async function rotate90(){
+    if(!st.src)return false;
+    const c=document.createElement("canvas");
+    c.width=st.src.height;c.height=st.src.width;
+    const ctx=c.getContext("2d");
+    ctx.translate(c.width/2,c.height/2);ctx.rotate(Math.PI/2);
+    ctx.drawImage(st.src,-st.src.width/2,-st.src.height/2);
+    await setFromCanvas(c,true);return true;
+  }
+  async function enhanceStrong(){
+    if(!st.src)return false;
+    const c=toCanvas(st.src,1400),ctx=c.getContext("2d");
+    const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,n=c.width*c.height;
+    // gray-world white balance + auto levels (1%-99% percentile)
+    let sr=0,sg=0,sb=0;const hist=new Uint32Array(256);
+    for(let i=0;i<d.length;i+=4){sr+=d[i];sg+=d[i+1];sb+=d[i+2];
+      hist[Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])]++;}
+    const avg=(sr+sg+sb)/(3*n)||1;
+    const kr=Math.min(1.25,Math.max(0.8,avg/(sr/n||1))),
+          kg=Math.min(1.25,Math.max(0.8,avg/(sg/n||1))),
+          kb=Math.min(1.25,Math.max(0.8,avg/(sb/n||1)));
+    let lo=0,hi=255,acc=0;
+    for(let v=0;v<256;v++){acc+=hist[v];if(acc>n*0.01){lo=v;break;}}
+    acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>n*0.01){hi=v;break;}}
+    const range=Math.max(40,hi-lo);
+    for(let i=0;i<d.length;i+=4){
+      let r=(d[i]*kr-lo)*255/range,g=(d[i+1]*kg-lo)*255/range,b=(d[i+2]*kb-lo)*255/range;
+      const gray=0.299*r+0.587*g+0.114*b,sat=1.22;
+      r=gray+(r-gray)*sat;g=gray+(g-gray)*sat;b=gray+(b-gray)*sat;
+      const con=1.08;
+      d[i]=Math.max(0,Math.min(255,(r-128)*con+128+4));
+      d[i+1]=Math.max(0,Math.min(255,(g-128)*con+128+4));
+      d[i+2]=Math.max(0,Math.min(255,(b-128)*con+128+4));
+    }
+    ctx.putImageData(id,0,0);
+    // unsharp mask: original + (original - blurred) * amount
+    const blur=document.createElement("canvas");blur.width=c.width;blur.height=c.height;
+    const bctx=blur.getContext("2d");bctx.filter="blur(2px)";bctx.drawImage(c,0,0);
+    const bd=bctx.getImageData(0,0,c.width,c.height).data;
+    const id2=ctx.getImageData(0,0,c.width,c.height),d2=id2.data;
+    for(let i=0;i<d2.length;i+=4)for(let k=0;k<3;k++)
+      d2[i+k]=Math.max(0,Math.min(255,d2[i+k]+(d2[i+k]-bd[i+k])*0.85));
+    ctx.putImageData(id2,0,0);
+    await setFromCanvas(c,true);return true;
+  }
+  async function removeBgAI(color,progress){
+    if(!st.src)return false;
+    try{
+      if(progress)progress("🤖 AI मॉडल लोड हो रहा है… पहली बार थोड़ा समय लगेगा (इंटरनेट चाहिए)।");
+      if(!window.__bgPipe){
+        const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
+        window.__bgPipe=await T.pipeline("background-removal","Xenova/modnet");
+      }
+      if(progress)progress("🤖 AI बैकग्राउंड हटा रहा है… चेहरा/आदमी पहचानकर अलग कर रहा है।");
+      const src=toCanvas(st.src,1024);
+      const blob=await new Promise(r=>src.toBlob(r,"image/png"));
+      const out=await window.__bgPipe(URL.createObjectURL(blob));
+      const raw=Array.isArray(out)?out[0]:out;
+      const c=document.createElement("canvas");c.width=raw.width;c.height=raw.height;
+      const ctx=c.getContext("2d");
+      ctx.putImageData(new ImageData(new Uint8ClampedArray(raw.data),raw.width,raw.height),0,0);
+      st.bg=color;await setFromCanvas(c,true);
+      return true;
+    }catch(err){
+      if(progress)progress("AI मॉडल नहीं चला, मज़बूत ऑटो तरीका इस्तेमाल हो रहा है…");
+      return removeBg(color);
+    }
+  }
+  return{st,draw,load,setZoom,removeBg,rotate90,enhanceStrong,removeBgAI,
     render(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;
       drawInto(c.getContext("2d"),w,h);return c;}};
 }

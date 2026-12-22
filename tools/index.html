@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi"><head><meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Tools — Photo, Sign, PDF Compress, Passport Photo Sheet | The Technical Server</title>
 <meta name="description" content="Free student tools: photo compress fix size crop, signature compress, PDF compress, A4 sheet par passport size photo auto border ke saath. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
@@ -43,7 +44,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
-<h1>🛠️ 🛠️ स्टूडेंट टूल्स — फ़ॉर्म भरने के सारे टूल एक जगह</h1>
+<h1>🛠️ 🛠️ स्टूडेंट टूल्स PRO — फ़ॉर्म भरने के सारे टूल एक जगह</h1>
 <div class="note">Photo, signature aur PDF <b>kahi upload nahi hota</b> — sab kaam aapke phone/computer ke browser me hi hota hai. Isliye bilkul safe hai. Neeche tool chunein 👇</div>
 <div class="tabs">
 <button data-tab="photo" class="on">📷 फ़ोटो क्रॉप + कंप्रेस</button>
@@ -82,10 +83,13 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
 <div><label>बैकग्राउंड रंग चुनें</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="cropRotate90">⟳ 90° घुमाएँ</button><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs"><button type="button" id="cropRotateCCW">⟲ 90° बाएँ (Anti-Clockwise)</button><button type="button" id="cropRotate90">⟳ 90° दाएँ (Clockwise)</button><button type="button" id="cropReset">↺ रीसेट (Reset)</button><button type="button" id="cropEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="cropBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
 <p class="info" id="cropInfo">फ़ोटो चुनें, phir download karein.</p>
-<button class="btn" id="cropDownload" disabled>⬇️ फ़ोटो डाउनलोड करें (JPG)</button>
+<div class="row"><div><label>सेव फ़ॉर्मेट चुनें (Required File Format)</label>
+<select id="cropFormat"><option value="jpg" selected>JPG (फ़ॉर्म के लिए सबसे सही)</option><option value="jpeg">JPEG</option><option value="png">PNG (सबसे साफ़ क्वालिटी)</option><option value="gif">GIF</option></select></div>
+<div><label>क्वालिटी</label><select id="cropQuality"><option value="best" selected>सबसे बेस्ट (High Quality)</option><option value="balanced">संतुलित (Balanced)</option></select></div></div>
+<button class="btn" id="cropDownload" disabled>⬇️ सेव / डाउनलोड करें</button>
 </section>
 
 <!-- SHEET -->
@@ -137,7 +141,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>टेढ़ी फ़ोटो सीधी करें (Rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
 <div><label>बैकग्राउंड रंग चुनें</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
 </div>
-<div class="tabs"><button type="button" id="sheetRotate90">⟳ 90° घुमाएँ</button><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
+<div class="tabs"><button type="button" id="sheetRotateCCW">⟲ 90° बाएँ (Anti-Clockwise)</button><button type="button" id="sheetRotate90">⟳ 90° दाएँ (Clockwise)</button><button type="button" id="sheetReset">↺ रीसेट (Reset)</button><button type="button" id="sheetEnhance">✨ AI एन्हांस (फ़ोटो साफ़ करें)</button><button type="button" id="sheetBgRemove">🎨 ऑटो बैकग्राउंड हटाकर रंग लगाएँ</button></div>
 <canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
 <p class="info" id="sheetInfo">फ़ोटो चुनें — sheet auto ban jayegi, har photo par border lagega.</p>
 <canvas class="prev" id="sheetPreview" style="display:none"></canvas>
@@ -184,6 +188,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -201,14 +206,14 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
     $("cropTitle").textContent=t==="sign"?"✍️ Signature Compress + Fix Size Crop":"📷 फ़ोटो — फ़िक्स साइज़ क्रॉप + कंप्रेस";
     $("cropPreset").value=t==="sign"?"140x60":"200x230";
     $("cropMinKB").value=t==="sign"?"10":"30";$("cropMaxKB").value=t==="sign"?"20":"50";
-    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ फ़ोटो डाउनलोड करें (JPG)";
+    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ सेव / डाउनलोड करें";
     wirePro("crop",crop,$("cropInfo"));
 sizeCropCanvas(); drawCrop();
   }
 });
 /* ---------- shared crop engine ---------- */
 function makeCrop(canvas,zoomEl){
-  const st={img:null,src:null,zoom:1,ox:0,oy:0,rot:0,enh:false,bg:null,pointers:new Map(),pinch:0};
+  const st={img:null,src:null,orig:null,zoom:1,ox:0,oy:0,rot:0,enh:false,bg:null,pointers:new Map(),pinch:0};
   function filter(){return st.enh?"brightness(1.07) contrast(1.14) saturate(1.18)":"none";}
   function drawInto(ctx,W,H){
     ctx.fillStyle=st.bg||"#fff";ctx.fillRect(0,0,W,H);
@@ -230,7 +235,7 @@ function makeCrop(canvas,zoomEl){
   }
   function load(file,cb){
     const img=new Image();
-    img.onload=()=>{st.img=img;st.src=img;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
+    img.onload=()=>{st.img=img;st.src=img;st.orig=img;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
       const base=Math.max(canvas.width/img.width,canvas.height/img.height);
       st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
       draw();cb&&cb();};
@@ -311,12 +316,12 @@ function makeCrop(canvas,zoomEl){
         draw();res(true);};
       img.src=c.toDataURL("image/png");});
   }
-  async function rotate90(){
+  async function rotate90(dir){
     if(!st.src)return false;
     const c=document.createElement("canvas");
     c.width=st.src.height;c.height=st.src.width;
     const ctx=c.getContext("2d");
-    ctx.translate(c.width/2,c.height/2);ctx.rotate(Math.PI/2);
+    ctx.translate(c.width/2,c.height/2);ctx.rotate((dir||1)*Math.PI/2);
     ctx.drawImage(st.src,-st.src.width/2,-st.src.height/2);
     await setFromCanvas(c,true);return true;
   }
@@ -362,10 +367,11 @@ function makeCrop(canvas,zoomEl){
       if(progress)progress("🤖 AI मॉडल लोड हो रहा है… पहली बार थोड़ा समय लगेगा (इंटरनेट चाहिए)।");
       if(!window.__bgPipe){
         const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
-        window.__bgPipe=await T.pipeline("background-removal","Xenova/modnet");
+        try{window.__bgPipe=await T.pipeline("background-removal","briaai/RMBG-1.4");}
+        catch(e1){window.__bgPipe=await T.pipeline("background-removal","Xenova/modnet");}
       }
       if(progress)progress("🤖 AI बैकग्राउंड हटा रहा है… चेहरा/आदमी पहचानकर अलग कर रहा है।");
-      const src=toCanvas(st.src,1024);
+      const src=toCanvas(st.src,1400);
       const blob=await new Promise(r=>src.toBlob(r,"image/png"));
       const out=await window.__bgPipe(URL.createObjectURL(blob));
       const raw=Array.isArray(out)?out[0]:out;
@@ -379,9 +385,20 @@ function makeCrop(canvas,zoomEl){
       return removeBg(color);
     }
   }
-  return{st,draw,load,setZoom,removeBg,rotate90,enhanceStrong,removeBgAI,
-    render(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;
-      drawInto(c.getContext("2d"),w,h);return c;}};
+  async function resetAll(){
+    if(!st.orig)return false;
+    st.img=st.orig;st.src=st.orig;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
+    const base=Math.max(canvas.width/st.orig.width,canvas.height/st.orig.height);
+    st.ox=(canvas.width-st.orig.width*base)/2;st.oy=(canvas.height-st.orig.height*base)/2;
+    draw();return true;
+  }
+  return{st,draw,load,setZoom,removeBg,rotate90,resetAll,enhanceStrong,removeBgAI,
+    render(w,h){const SS=3,big=document.createElement("canvas");
+      big.width=w*SS;big.height=h*SS;
+      drawInto(big.getContext("2d"),w*SS,h*SS);
+      const c=document.createElement("canvas");c.width=w;c.height=h;
+      const ctx=c.getContext("2d");ctx.imageSmoothingEnabled=true;
+      ctx.imageSmoothingQuality="high";ctx.drawImage(big,0,0,w,h);return c;}};
 }
 function wirePro(prefix,obj,infoEl){
   $(prefix+"Rot").oninput=e=>{obj.st.rot=parseFloat(e.target.value);obj.draw();};
@@ -437,10 +454,23 @@ $("cropFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
     $("cropInfo").textContent="Photo taiyaar hai — zoom aur ghaseet kar sahi jagah rakhein, phir download karein.";});};
 $("cropDownload").onclick=async()=>{
   const[w,h]=cropSize(),minKB=+$("cropMinKB").value||1,maxKB=+$("cropMaxKB").value||50;
-  const blob=await compressToRange(crop.render(w,h),minKB,maxKB);
-  download(blob,(mode==="sign"?"signature":"photo")+"-"+w+"x"+h+".jpg");
-  $("cropInfo").textContent="✅ Download ho gaya: "+w+"×"+h+" px, "+
-    Math.max(1,Math.round(blob.size/1024))+" KB ("+minKB+"–"+maxKB+" KB ke beech, best quality).";
+  const fmt=$("cropFormat").value,canvas=crop.render(w,h);
+  const name=(mode==="sign"?"signature":"photo")+"-"+w+"x"+h;
+  let blob;
+  if(fmt==="png"){
+    blob=await new Promise(r=>canvas.toBlob(r,"image/png"));
+    if(blob.size>maxKB*1024)blob=await compressToRange(canvas,minKB,maxKB);
+  }else if(fmt==="gif"&&window.gifshot){
+    blob=await new Promise((res,rej)=>gifshot.createGIF(
+      {images:[canvas.toDataURL("image/png")],gifWidth:w,gifHeight:h,numFrames:1},
+      o=>o.error?rej(new Error(o.error)):fetch(o.image).then(r=>r.blob()).then(res)));
+  }else{
+    blob=await compressToRange(canvas,minKB,maxKB);
+  }
+  const ext=fmt==="jpeg"?"jpeg":fmt;
+  download(blob,name+"."+ext);
+  $("cropInfo").textContent="✅ सेव हो गया: "+w+"×"+h+" px, "+ext.toUpperCase()+", "+
+    Math.max(1,Math.round(blob.size/1024))+" KB ("+minKB+"–"+maxKB+" KB के बीच, सबसे बेस्ट क्वालिटी)।";
 };
 sizeCropCanvas();
 /* ---------- passport sheet ---------- */

@@ -80,6 +80,11 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </div>
 <label>Zoom (photo bada/chhota karein) — photo ko ungli/mouse se ghaseet kar sahi jagah rakhein</label>
 <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+<div class="row">
+<div><label>Tedha photo sidha karo (rotate)</label><input type="range" id="cropRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label>Background colour</label><select id="cropBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+</div>
+<div class="tabs"><button type="button" id="cropEnhance">✨ AI Enhance</button><button type="button" id="cropBgRemove">🎨 Auto Background Remove + Colour Lagao</button></div>
 <canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
 <p class="info" id="cropInfo">Photo chunein, phir download karein.</p>
 <button class="btn" id="cropDownload" disabled>⬇️ Photo Download Karo (JPG)</button>
@@ -98,6 +103,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <option value="216x279">Letter (216 × 279 mm)</option>
 <option value="102x152">4 × 6 inch Photo Paper</option>
 <option value="127x178">5 × 7 inch Photo Paper</option>
+<option value="custom">Custom page size…</option>
 </select></div>
 <div><label>Kitni photo (copy)</label>
 <select id="sheetCopies">
@@ -107,10 +113,15 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <option value="20">20 photo</option><option value="32">32 photo</option>
 </select></div>
 </div>
+<div class="row" id="sheetCustomRow" style="display:none">
+<div><label>Page width (mm)</label><input type="number" id="sheetPW" value="210" min="50" max="1000"></div>
+<div><label>Page height (mm)</label><input type="number" id="sheetPH" value="297" min="50" max="1000"></div>
+</div>
 <div class="row">
 <div><label>Photo size</label>
 <select id="sheetPhotoSize">
-<option value="35x45" selected>35 × 45 mm (Passport standard)</option>
+<option value="30.48x38.1" selected>1.2 × 1.5 inch (A4 me ek line me 6 photo)</option>
+<option value="35x45">35 × 45 mm (Passport standard)</option>
 <option value="33x48">33 × 48 mm</option>
 <option value="30x40">30 × 40 mm</option>
 <option value="25x35">25 × 35 mm (Stamp)</option>
@@ -124,6 +135,11 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </div>
 <label>Zoom — photo ko ghaseet kar chehra sahi jagah rakhein</label>
 <input type="range" id="sheetZoom" min="1" max="3" step="0.01" value="1">
+<div class="row">
+<div><label>Tedha photo sidha karo (rotate)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
+<div><label>Background colour</label><select id="sheetBg"><option value="#ffffff">Safed (White)</option><option value="#2563eb">Neela (Blue)</option><option value="#dc2626">Laal (Red)</option><option value="#facc15">Peela (Yellow)</option></select></div>
+</div>
+<div class="tabs"><button type="button" id="sheetEnhance">✨ AI Enhance</button><button type="button" id="sheetBgRemove">🎨 Auto Background Remove + Colour Lagao</button></div>
 <canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
 <p class="info" id="sheetInfo">Photo chunein — sheet auto ban jayegi, har photo par border lagega.</p>
 <canvas class="prev" id="sheetPreview" style="display:none"></canvas>
@@ -152,6 +168,10 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </div>
 <p class="info" id="pdfInfo">PDF chunein. Dhyaan dein: scanned/photo wali PDF sabse zyada compress hoti hai; text wali PDF me size kam ghat sakta hai.</p>
 <button class="btn blue" id="pdfGo" disabled>⬇️ PDF Compress Karke Download Karo</button>
+<label style="margin-top:22px">✂️ PDF Split — har page alag PDF</label>
+<p class="info">Ek PDF ke saare page alag-alag PDF bankar ek ZIP file me download honge. Ya page range likhkar sirf wahi page nikalein (jaise 2-5).</p>
+<div class="row"><div><label>Page range (khaali = saare page alag)</label><input type="text" id="pdfRange" placeholder="jaise 2-5 ya 3"></div></div>
+<button class="btn" id="pdfSplit" disabled>✂️ PDF Split Karke Download Karo</button>
 </section>
 </div>
 
@@ -168,6 +188,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -186,50 +207,112 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
     $("cropPreset").value=t==="sign"?"140x60":"200x230";
     $("cropKB").value=t==="sign"?"20":"50";
     $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ Photo Download Karo (JPG)";
-    sizeCropCanvas(); drawCrop();
+    wirePro("crop",crop,$("cropInfo"));
+sizeCropCanvas(); drawCrop();
   }
 });
 /* ---------- shared crop engine ---------- */
 function makeCrop(canvas,zoomEl){
-  const st={img:null,zoom:1,ox:0,oy:0,drag:null};
+  const st={img:null,src:null,zoom:1,ox:0,oy:0,rot:0,enh:false,bg:null,pointers:new Map(),pinch:0};
+  function filter(){return st.enh?"brightness(1.07) contrast(1.14) saturate(1.18)":"none";}
+  function drawInto(ctx,W,H){
+    ctx.fillStyle=st.bg||"#fff";ctx.fillRect(0,0,W,H);
+    if(!st.img)return;
+    const sx=W/canvas.width,sy=H/canvas.height;
+    const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
+    const sc=base*st.zoom;
+    ctx.save();ctx.filter=filter();
+    ctx.translate(W/2,H/2);ctx.rotate(st.rot*Math.PI/180);ctx.translate(-W/2,-H/2);
+    ctx.drawImage(st.img,st.ox*sx,st.oy*sy,st.img.width*sc*sx,st.img.height*sc*sy);
+    ctx.restore();
+  }
   function draw(){
     const ctx=canvas.getContext("2d");
-    ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
-    if(!st.img){ctx.fillStyle="#6b7280";ctx.font="700 18px system-ui";ctx.textAlign="center";
+    if(!st.img){ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle="#6b7280";ctx.font="700 18px system-ui";ctx.textAlign="center";
       ctx.fillText("Photo yahan dikhegi",canvas.width/2,canvas.height/2);return;}
-    const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
-    const sc=base*st.zoom,w=st.img.width*sc,h=st.img.height*sc;
-    st.ox=Math.min(0,Math.max(canvas.width-w,st.ox));
-    st.oy=Math.min(0,Math.max(canvas.height-h,st.oy));
-    ctx.drawImage(st.img,st.ox,st.oy,w,h);
+    drawInto(ctx,canvas.width,canvas.height);
   }
   function load(file,cb){
     const img=new Image();
-    img.onload=()=>{st.img=img;st.zoom=1;zoomEl.value=1;
+    img.onload=()=>{st.img=img;st.src=img;st.zoom=1;st.rot=0;st.enh=false;st.bg=null;zoomEl.value=1;
       const base=Math.max(canvas.width/img.width,canvas.height/img.height);
       st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
       draw();cb&&cb();};
     img.src=URL.createObjectURL(file);
   }
-  zoomEl.oninput=()=>{const old=st.zoom;st.zoom=parseFloat(zoomEl.value);
-    const cx=canvas.width/2,cy=canvas.height/2;
-    st.ox=cx-(cx-st.ox)*(st.zoom/old);st.oy=cy-(cy-st.oy)*(st.zoom/old);draw();};
+  function setZoom(z,cx,cy){
+    z=Math.min(4,Math.max(0.5,z));const old=st.zoom;st.zoom=z;zoomEl.value=Math.min(3,z);
+    cx=cx==null?canvas.width/2:cx;cy=cy==null?canvas.height/2:cy;
+    st.ox=cx-(cx-st.ox)*(z/old);st.oy=cy-(cy-st.oy)*(z/old);draw();
+  }
+  zoomEl.oninput=()=>setZoom(parseFloat(zoomEl.value));
+  canvas.addEventListener("wheel",e=>{e.preventDefault();
+    const r=canvas.getBoundingClientRect();
+    setZoom(st.zoom*(e.deltaY<0?1.1:0.9),
+      (e.clientX-r.left)*canvas.width/r.width,(e.clientY-r.top)*canvas.height/r.height);
+  },{passive:false});
   const pos=e=>{const r=canvas.getBoundingClientRect();
-    const p=e.touches?e.touches[0]:e;
-    return{x:(p.clientX-r.left)*canvas.width/r.width,y:(p.clientY-r.top)*canvas.height/r.height};};
-  canvas.addEventListener("pointerdown",e=>{st.drag=pos(e);canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener("pointermove",e=>{if(!st.drag)return;const p=pos(e);
-    st.ox+=p.x-st.drag.x;st.oy+=p.y-st.drag.y;st.drag=p;draw();});
-  canvas.addEventListener("pointerup",()=>st.drag=null);
-  return{st,draw,load,
+    return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
+  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);
+    st.pointers.set(e.pointerId,pos(e));
+    if(st.pointers.size===2){const[a,b]=[...st.pointers.values()];
+      st.pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
+  canvas.addEventListener("pointermove",e=>{
+    if(!st.pointers.has(e.pointerId))return;
+    const prev=st.pointers.get(e.pointerId),cur=pos(e);
+    st.pointers.set(e.pointerId,cur);
+    if(st.pointers.size===2){const[a,b]=[...st.pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(st.pinch>0)setZoom(st.zoom*d/st.pinch,(a.x+b.x)/2,(a.y+b.y)/2);
+      st.pinch=d;}
+    else{st.ox+=cur.x-prev.x;st.oy+=cur.y-prev.y;draw();}
+  });
+  const up=e=>{st.pointers.delete(e.pointerId);st.pinch=0;};
+  canvas.addEventListener("pointerup",up);
+  canvas.addEventListener("pointercancel",up);
+  function removeBg(color){
+    if(!st.src)return false;
+    const maxSide=900,sc=Math.min(1,maxSide/Math.max(st.src.width,st.src.height));
+    const c=document.createElement("canvas");
+    c.width=Math.round(st.src.width*sc);c.height=Math.round(st.src.height*sc);
+    const ctx=c.getContext("2d");ctx.drawImage(st.src,0,0,c.width,c.height);
+    const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,W=c.width,H=c.height;
+    const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]];
+    let br=0,bgc=0,bb=0;
+    corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=d[i];bgc+=d[i+1];bb+=d[i+2];});
+    br/=4;bgc/=4;bb/=4;
+    const tol=52,seen=new Uint8Array(W*H),stack=[];
+    for(let x=0;x<W;x++){stack.push(x);stack.push((H-1)*W+x);}
+    for(let y=0;y<H;y++){stack.push(y*W);stack.push(y*W+W-1);}
+    while(stack.length){const idx=stack.pop();
+      if(seen[idx])continue;seen[idx]=1;
+      const i=idx*4,dist=Math.hypot(d[i]-br,d[i+1]-bgc,d[i+2]-bb);
+      if(dist>tol)continue;
+      d[i+3]=0;
+      const x=idx%W,y=(idx/W)|0;
+      if(x>0)stack.push(idx-1);if(x<W-1)stack.push(idx+1);
+      if(y>0)stack.push(idx-W);if(y<H-1)stack.push(idx+W);}
+    ctx.putImageData(id,0,0);
+    const img=new Image();
+    img.onload=()=>{st.img=img;st.bg=color;draw();};
+    img.src=c.toDataURL("image/png");
+    return true;
+  }
+  return{st,draw,load,setZoom,removeBg,
     render(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;
-      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
-      if(st.img){const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
-        const sc=base*st.zoom*(w/canvas.width);
-        ctx.drawImage(st.img,st.ox*(w/canvas.width),st.oy*(h/canvas.height),
-          st.img.width*sc,st.img.height*sc);}
-      return c;}};
+      drawInto(c.getContext("2d"),w,h);return c;}};
 }
+function wirePro(prefix,obj,infoEl){
+  $(prefix+"Rot").oninput=e=>{obj.st.rot=parseFloat(e.target.value);obj.draw();};
+  $(prefix+"Enhance").onclick=()=>{obj.st.enh=!obj.st.enh;obj.draw();
+    if(infoEl)infoEl.textContent=obj.st.enh?"✨ AI Enhance ON — brightness, contrast aur colour sudhar gaya.":"Enhance OFF.";};
+  $(prefix+"BgRemove").onclick=()=>{
+    if(obj.removeBg($(prefix+"Bg").value)&&infoEl)
+      infoEl.textContent="🎨 Background auto remove karke chuna hua colour lag gaya. Saaf/plain background wali photo par sabse achha result aata hai.";};
+  $(prefix+"Bg").onchange=e=>{if(obj.st.bg){obj.st.bg=e.target.value;obj.draw();}};
+}
+
 function blobAt(canvas,q){return new Promise(r=>canvas.toBlob(r,"image/jpeg",q));}
 async function compressToKB(canvas,targetKB){
   let lo=0.05,hi=0.95,best=await blobAt(canvas,hi);
@@ -268,16 +351,19 @@ $("cropDownload").onclick=async()=>{
 sizeCropCanvas();
 /* ---------- passport sheet ---------- */
 const sheet=makeCrop($("sheetCanvas"),$("sheetZoom"));
+wirePro("sheet",sheet,$("sheetInfo"));
 $("sheetFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
   sheet.load(f,()=>{$("sheetJpg").disabled=false;$("sheetPdf").disabled=false;previewSheet();});};
-["sheetPage","sheetCopies","sheetPhotoSize","sheetBorder"].forEach(id=>$(id).onchange=previewSheet);
+["sheetPage","sheetCopies","sheetPhotoSize","sheetBorder"].forEach(id=>$(id).onchange=()=>{
+  $("sheetCustomRow").style.display=$("sheetPage").value==="custom"?"grid":"none";previewSheet();});
+$("sheetPW").oninput=previewSheet;$("sheetPH").oninput=previewSheet;
 $("sheetZoom").addEventListener("input",previewSheet);
 $("sheetCanvas").addEventListener("pointermove",()=>setTimeout(previewSheet,60));
 function buildSheet(){
   const DPI=300,mm=v=>Math.round(v/25.4*DPI);
-  const[pw,ph]=$("sheetPage").value.split("x").map(Number);
+  const[pw,ph]=$("sheetPage").value==="custom"?[+$("sheetPW").value||210,+$("sheetPH").value||297]:$("sheetPage").value.split("x").map(Number);
   const[fw,fh]=$("sheetPhotoSize").value.split("x").map(Number);
-  const border=+$("sheetBorder").value,gap=mm(3),margin=mm(8);
+  const border=+$("sheetBorder").value,gap=mm(2),margin=mm(6);
   const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh);
   const cols=Math.max(1,Math.floor((W-2*margin+gap)/(FW+gap)));
   const rows=Math.max(1,Math.floor((H-2*margin+gap)/(FH+gap)));
@@ -322,7 +408,7 @@ $("sheetPdf").onclick=async()=>{
 /* ---------- PDF compress ---------- */
 let pdfFile=null;
 $("pdfFile").onchange=e=>{pdfFile=e.target.files[0]||null;
-  $("pdfGo").disabled=!pdfFile;
+  $("pdfGo").disabled=!pdfFile;$("pdfSplit").disabled=!pdfFile;
   if(pdfFile)$("pdfInfo").textContent="PDF: "+pdfFile.name+" ("+
     Math.round(pdfFile.size/1024)+" KB). Target chunein aur compress karein.";};
 $("pdfGo").onclick=async()=>{
@@ -368,5 +454,39 @@ $("pdfGo").onclick=async()=>{
   }
   $("pdfGo").disabled=false;
 };
+$("pdfSplit").onclick=async()=>{
+  if(!pdfFile)return;
+  if(!window.PDFLib){$("pdfInfo").textContent="❌ PDF library load nahi hui — page refresh karein.";return;}
+  $("pdfSplit").disabled=true;
+  try{
+    const src=await PDFLib.PDFDocument.load(await pdfFile.arrayBuffer());
+    const total=src.getPageCount(),range=$("pdfRange").value.trim();
+    const base=pdfFile.name.replace(/\.pdf$/i,"");
+    if(range){
+      let a,b;
+      if(range.includes("-")){[a,b]=range.split("-").map(x=>parseInt(x));}
+      else{a=b=parseInt(range);}
+      a=Math.max(1,a||1);b=Math.min(total,b||a);
+      const doc=await PDFLib.PDFDocument.create();
+      const pages=await doc.copyPages(src,Array.from({length:b-a+1},(_,i)=>a-1+i));
+      pages.forEach(pg=>doc.addPage(pg));
+      download(new Blob([await doc.save()],{type:"application/pdf"}),base+"-page-"+a+"-"+b+".pdf");
+      $("pdfInfo").textContent="✅ Page "+a+"–"+b+" alag PDF bankar download ho gaya (kul "+total+" page).";
+    }else{
+      if(!window.JSZip){$("pdfInfo").textContent="❌ ZIP library load nahi hui — page refresh karein.";return;}
+      const zip=new JSZip();
+      for(let i=0;i<total;i++){
+        $("pdfInfo").textContent="⏳ Split ho raha hai… page "+(i+1)+"/"+total;
+        const doc=await PDFLib.PDFDocument.create();
+        const[pg]=await doc.copyPages(src,[i]);doc.addPage(pg);
+        zip.file(base+"-page-"+(i+1)+".pdf",await doc.save());
+      }
+      download(await zip.generateAsync({type:"blob"}),base+"-split-pages.zip");
+      $("pdfInfo").textContent="✅ Ho gaya: "+total+" page alag-alag PDF bankar ZIP me download ho gaye.";
+    }
+  }catch(err){$("pdfInfo").textContent="❌ Split nahi hua: "+err.message;}
+  $("pdfSplit").disabled=false;
+};
+
 </script>
 </body></html>

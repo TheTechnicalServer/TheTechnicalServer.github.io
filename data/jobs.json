@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-21",
+  "last_updated": "2026-12-22",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1814,6 +1814,26 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "SSC MTS & Havaldar 2025 FRTA Result — 8,553 Shortlisted"
+    },
+    {
+      "id": "rpsc-ras-pre-2026-result",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "RPSC ne Rajasthan State and Subordinate Services Combined Competitive (Prelims) Examination 2026 ka result 21 Dec 2026 ko rpsc.rajasthan.gov.in par jaari kiya. Pre exam 6 Dec 2026 ko hua tha, 607 posts (Advt. 02/2026-27) ke liye 12,744 candidates purely provisional roop se Mains ke liye qualified hue. Cut-off GEN (UR) 70.69, OBC 70.69, EWS 70.69, SC 60.85, ST 63.53 (200 me se). Apna roll number official result PDF me search karein; Mains ki date official site par check karte rahein.",
+      "official_url": "https://rpsc.rajasthan.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "RPSC RAS Pre 2026 Result — 12,744 Qualified for Mains, Cut-off 70.69"
+    },
+    {
+      "id": "aiims-cre5-group3-2026-result",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "AIIMS New Delhi ne CRE-5 (Notice No. 93/2026) Group Code 3 - Data Entry Operator Grade A / Junior Administrative Assistant / LDC / UDC - ka CBT result 21 Dec 2026 ko aiimsexams.ac.in par jaari kiya (Result Notification No. 340-3/2026). CBT 31 Aug aur 7 Sep 2026 ko hua tha, 14,233 candidates provisionally qualified hue. Skill Test list alag se No. 341-3/2026 me aayi hai; Stage-II Skill Test tentative 13 Jan 2027 ko Delhi/NCR me hoga, admit card candidate dashboard se milega. Ye provisional result hai, final selection nahi - apna roll number official PDF me check karein.",
+      "official_url": "https://www.aiimsexams.ac.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027"
     }
   ],
   "answer_keys": [

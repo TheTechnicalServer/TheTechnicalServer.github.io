@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Tools — Photo, Sign, PDF Compress, Passport Photo Sheet | The Technical Server</title>
+<meta name="description" content="Free student tools: photo compress fix size crop, signature compress, PDF compress, A4 sheet par passport size photo auto border ke saath. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
+<link rel="canonical" href="https://thetechnicalserver.github.io/tools/">
+<link rel="icon" href="../assets/logo.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;background:#f3f4f6;color:#111827}
+a{color:#0b4fbf;text-decoration:none}
+.topbar{background:#111827;color:#fde68a;text-align:center;font-size:13px;padding:7px 10px;font-weight:600}
+header{background:linear-gradient(135deg,#7f1d1d,#b91c1c 55%,#991b1b);color:#fff;padding:14px}
+.head{max-width:980px;margin:auto;display:flex;gap:14px;align-items:center}
+.head img{width:58px;height:58px;border-radius:50%;border:3px solid #fbbf24;background:#fff}
+.head .t{font-size:clamp(22px,4.5vw,34px);font-weight:900;text-transform:uppercase;line-height:1.05}
+.head .s{color:#fee2e2;font-weight:700;margin-top:4px}
+nav{background:#0b2a5b}nav .n{max-width:980px;margin:auto;display:flex;overflow-x:auto}
+nav a{color:#fff;font-weight:800;padding:12px 15px;white-space:nowrap}
+.wrap{max-width:980px;margin:auto;padding:16px 12px 34px}
+.card{background:#fff;border:1px solid #d1d5db;border-radius:12px;padding:20px;box-shadow:0 2px 12px #0001;margin-bottom:18px}
+h1{font-size:clamp(24px,4.5vw,36px);margin:6px 0}
+h2.sec{background:#b91c1c;color:#fff;padding:10px 14px;border-radius:8px;font-size:20px;margin:0 0 14px}
+h2.sec.green{background:#047857}h2.sec.blue{background:#1d4ed8}h2.sec.dark{background:#111827;color:#fbbf24}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button{border:2px solid #b91c1c;background:#fff;color:#b91c1c;font-weight:900;padding:11px 16px;border-radius:10px;cursor:pointer;font-size:15px}
+.tabs button.on{background:#b91c1c;color:#fff}
+label{font-weight:800;display:block;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1.5px solid #9ca3af;border-radius:9px;font-size:16px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.btn{display:block;width:100%;text-align:center;background:#059669;color:#fff;border:0;font-size:18px;font-weight:900;padding:15px;border-radius:10px;margin-top:16px;cursor:pointer}
+.btn.blue{background:#1d4ed8}.btn:disabled{background:#9ca3af}
+canvas.prev{max-width:100%;border:2px dashed #9ca3af;border-radius:10px;background:#fff;touch-action:none;cursor:grab}
+.note{background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0}
+.info{font-weight:700;color:#374151;line-height:1.7}
+footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{max-width:980px;margin:auto;line-height:1.7}
+.foot a{color:#fbbf24;font-weight:700}
+</style></head>
+<body>
+<div class="topbar">✅ Free Student Tools &nbsp;|&nbsp; Photo/Sign kahi upload nahi hota — sab aapke phone me hi banta hai</div>
+<header><div class="head"><img src="../assets/logo.svg" alt="The Technical Server logo">
+<div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools</div></div></div></header>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<main class="wrap">
+<div class="card">
+<h1>🛠️ Student Tools — Form Bharne Ke Saare Tool Ek Jagah</h1>
+<div class="note">Photo, signature aur PDF <b>kahi upload nahi hota</b> — sab kaam aapke phone/computer ke browser me hi hota hai. Isliye bilkul safe hai. Neeche tool chunein 👇</div>
+<div class="tabs">
+<button data-tab="photo" class="on">📷 Photo Compress + Crop</button>
+<button data-tab="sign">✍️ Signature Compress + Crop</button>
+<button data-tab="sheet">🖨️ Passport Photo Sheet (A4)</button>
+<button data-tab="pdf">📄 PDF Compress</button>
+</div>
+
+<!-- PHOTO / SIGN shared -->
+<section id="tab-photo">
+<h2 class="sec" id="cropTitle">📷 Photo Compress + Fix Size Crop</h2>
+<label>Photo chunein</label>
+<input type="file" id="cropFile" accept="image/*">
+<div class="row">
+<div><label>Size preset</label>
+<select id="cropPreset">
+<option value="200x230">200 × 230 px (SSC / aam form)</option>
+<option value="413x531">413 × 531 px (3.5 × 4.5 cm, 300 DPI)</option>
+<option value="350x450">350 × 450 px (Passport)</option>
+<option value="240x320">240 × 320 px</option>
+<option value="140x60">140 × 60 px (Signature)</option>
+<option value="256x64">256 × 64 px (Signature bada)</option>
+<option value="custom">Custom size…</option>
+</select></div>
+<div><label>Target size (KB ke andar)</label>
+<select id="cropKB">
+<option value="20">20 KB</option><option value="30">30 KB</option>
+<option value="50" selected>50 KB</option><option value="100">100 KB</option>
+<option value="200">200 KB</option><option value="500">500 KB</option>
+</select></div>
+</div>
+<div class="row" id="customRow" style="display:none">
+<div><label>Width (px)</label><input type="number" id="cropW" value="200" min="20" max="4000"></div>
+<div><label>Height (px)</label><input type="number" id="cropH" value="230" min="20" max="4000"></div>
+</div>
+<label>Zoom (photo bada/chhota karein) — photo ko ungli/mouse se ghaseet kar sahi jagah rakhein</label>
+<input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1">
+<canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
+<p class="info" id="cropInfo">Photo chunein, phir download karein.</p>
+<button class="btn" id="cropDownload" disabled>⬇️ Photo Download Karo (JPG)</button>
+</section>
+
+<!-- SHEET -->
+<section id="tab-sheet" style="display:none">
+<h2 class="sec green">🖨️ Passport Size Photo Sheet — Auto Border Ke Saath</h2>
+<label>Passport photo chunein</label>
+<input type="file" id="sheetFile" accept="image/*">
+<div class="row">
+<div><label>Page size</label>
+<select id="sheetPage">
+<option value="210x297" selected>A4 (210 × 297 mm)</option>
+<option value="148x210">A5 (148 × 210 mm)</option>
+<option value="216x279">Letter (216 × 279 mm)</option>
+<option value="102x152">4 × 6 inch Photo Paper</option>
+<option value="127x178">5 × 7 inch Photo Paper</option>
+</select></div>
+<div><label>Kitni photo (copy)</label>
+<select id="sheetCopies">
+<option value="0" selected>Auto — page bhar kar</option>
+<option value="4">4 photo</option><option value="8">8 photo</option>
+<option value="12">12 photo</option><option value="16">16 photo</option>
+<option value="20">20 photo</option><option value="32">32 photo</option>
+</select></div>
+</div>
+<div class="row">
+<div><label>Photo size</label>
+<select id="sheetPhotoSize">
+<option value="35x45" selected>35 × 45 mm (Passport standard)</option>
+<option value="33x48">33 × 48 mm</option>
+<option value="30x40">30 × 40 mm</option>
+<option value="25x35">25 × 35 mm (Stamp)</option>
+</select></div>
+<div><label>Border</label>
+<select id="sheetBorder">
+<option value="2" selected>Border lagega (patla)</option>
+<option value="4">Border lagega (mota)</option>
+<option value="0">Border nahi</option>
+</select></div>
+</div>
+<label>Zoom — photo ko ghaseet kar chehra sahi jagah rakhein</label>
+<input type="range" id="sheetZoom" min="1" max="3" step="0.01" value="1">
+<canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
+<p class="info" id="sheetInfo">Photo chunein — sheet auto ban jayegi, har photo par border lagega.</p>
+<canvas class="prev" id="sheetPreview" style="display:none"></canvas>
+<button class="btn" id="sheetJpg" disabled>⬇️ Sheet Download Karo (JPG — Print Ke Liye)</button>
+<button class="btn blue" id="sheetPdf" disabled>⬇️ Sheet Download Karo (PDF — Print Ke Liye)</button>
+</section>
+
+<!-- PDF -->
+<section id="tab-pdf" style="display:none">
+<h2 class="sec blue">📄 PDF Compress — Fix KB Ke Andar</h2>
+<label>PDF chunein</label>
+<input type="file" id="pdfFile" accept="application/pdf">
+<div class="row">
+<div><label>Target size</label>
+<select id="pdfKB">
+<option value="100">100 KB</option><option value="200" selected>200 KB</option>
+<option value="300">300 KB</option><option value="500">500 KB</option>
+<option value="1024">1 MB</option><option value="2048">2 MB</option>
+</select></div>
+<div><label>Quality</label>
+<select id="pdfQ">
+<option value="0.85">Achhi quality</option>
+<option value="0.7" selected>Normal (form ke liye sahi)</option>
+<option value="0.5">Chhoti size (quality kam)</option>
+</select></div>
+</div>
+<p class="info" id="pdfInfo">PDF chunein. Dhyaan dein: scanned/photo wali PDF sabse zyada compress hoti hai; text wali PDF me size kam ghat sakta hai.</p>
+<button class="btn blue" id="pdfGo" disabled>⬇️ PDF Compress Karke Download Karo</button>
+</section>
+</div>
+
+<div class="card">
+<h2 class="sec dark">❓ Aksar Puche Jane Wale Sawal</h2>
+<p class="info"><b>Photo kitne KB ki honi chahiye?</b> Har form me alag hota hai — notification me jo size/KB likha ho wahi chunein. Aam taur par photo 20–50 KB aur sign 10–20 KB manga jata hai.<br>
+<b>Kya meri photo kahi upload hoti hai?</b> Nahi. Sab kuchh aapke phone ke browser me banta hai.<br>
+<b>A4 sheet print kaise karun?</b> Sheet JPG/PDF download karke print shop par dein aur kahein "actual size / 100% par print karo" — tabhi photo sahi passport size ki kategi.</p>
+</div>
+</main>
+<footer><div class="foot"><b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./">Student Tools</a>
+<p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+/* ---------- tabs ---------- */
+let mode="photo";
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  const t=b.dataset.tab;
+  $("tab-photo").style.display=(t==="photo"||t==="sign")?"":"none";
+  $("tab-sheet").style.display=t==="sheet"?"":"none";
+  $("tab-pdf").style.display=t==="pdf"?"":"none";
+  if(t==="sign"||t==="photo"){
+    mode=t;
+    $("cropTitle").textContent=t==="sign"?"✍️ Signature Compress + Fix Size Crop":"📷 Photo Compress + Fix Size Crop";
+    $("cropPreset").value=t==="sign"?"140x60":"200x230";
+    $("cropKB").value=t==="sign"?"20":"50";
+    $("cropDownload").textContent=t==="sign"?"⬇️ Signature Download Karo (JPG)":"⬇️ Photo Download Karo (JPG)";
+    sizeCropCanvas(); drawCrop();
+  }
+});
+/* ---------- shared crop engine ---------- */
+function makeCrop(canvas,zoomEl){
+  const st={img:null,zoom:1,ox:0,oy:0,drag:null};
+  function draw(){
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+    if(!st.img){ctx.fillStyle="#6b7280";ctx.font="700 18px system-ui";ctx.textAlign="center";
+      ctx.fillText("Photo yahan dikhegi",canvas.width/2,canvas.height/2);return;}
+    const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
+    const sc=base*st.zoom,w=st.img.width*sc,h=st.img.height*sc;
+    st.ox=Math.min(0,Math.max(canvas.width-w,st.ox));
+    st.oy=Math.min(0,Math.max(canvas.height-h,st.oy));
+    ctx.drawImage(st.img,st.ox,st.oy,w,h);
+  }
+  function load(file,cb){
+    const img=new Image();
+    img.onload=()=>{st.img=img;st.zoom=1;zoomEl.value=1;
+      const base=Math.max(canvas.width/img.width,canvas.height/img.height);
+      st.ox=(canvas.width-img.width*base)/2;st.oy=(canvas.height-img.height*base)/2;
+      draw();cb&&cb();};
+    img.src=URL.createObjectURL(file);
+  }
+  zoomEl.oninput=()=>{const old=st.zoom;st.zoom=parseFloat(zoomEl.value);
+    const cx=canvas.width/2,cy=canvas.height/2;
+    st.ox=cx-(cx-st.ox)*(st.zoom/old);st.oy=cy-(cy-st.oy)*(st.zoom/old);draw();};
+  const pos=e=>{const r=canvas.getBoundingClientRect();
+    const p=e.touches?e.touches[0]:e;
+    return{x:(p.clientX-r.left)*canvas.width/r.width,y:(p.clientY-r.top)*canvas.height/r.height};};
+  canvas.addEventListener("pointerdown",e=>{st.drag=pos(e);canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(!st.drag)return;const p=pos(e);
+    st.ox+=p.x-st.drag.x;st.oy+=p.y-st.drag.y;st.drag=p;draw();});
+  canvas.addEventListener("pointerup",()=>st.drag=null);
+  return{st,draw,load,
+    render(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+      if(st.img){const base=Math.max(canvas.width/st.img.width,canvas.height/st.img.height);
+        const sc=base*st.zoom*(w/canvas.width);
+        ctx.drawImage(st.img,st.ox*(w/canvas.width),st.oy*(h/canvas.height),
+          st.img.width*sc,st.img.height*sc);}
+      return c;}};
+}
+function blobAt(canvas,q){return new Promise(r=>canvas.toBlob(r,"image/jpeg",q));}
+async function compressToKB(canvas,targetKB){
+  let lo=0.05,hi=0.95,best=await blobAt(canvas,hi);
+  if(best.size<=targetKB*1024)return best;
+  for(let i=0;i<9;i++){const mid=(lo+hi)/2;const b=await blobAt(canvas,mid);
+    if(b.size<=targetKB*1024){best=b;lo=mid;}else hi=mid;}
+  return best;
+}
+function download(blob,name){const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+/* ---------- photo/sign ---------- */
+const crop=makeCrop($("cropCanvas"),$("cropZoom"));
+function cropSize(){
+  if($("cropPreset").value==="custom")
+    return[Math.max(20,+$("cropW").value||200),Math.max(20,+$("cropH").value||230)];
+  return $("cropPreset").value.split("x").map(Number);
+}
+function sizeCropCanvas(){const[w,h]=cropSize();
+  const scale=Math.min(1,420/w);$("cropCanvas").width=Math.round(w*scale*2);
+  $("cropCanvas").height=Math.round(h*scale*2);crop.draw();}
+function drawCrop(){crop.draw();}
+$("cropPreset").onchange=()=>{$("customRow").style.display=
+  $("cropPreset").value==="custom"?"grid":"none";sizeCropCanvas();};
+$("cropW").oninput=sizeCropCanvas;$("cropH").oninput=sizeCropCanvas;
+$("cropFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  crop.load(f,()=>{$("cropDownload").disabled=false;
+    $("cropInfo").textContent="Photo taiyaar hai — zoom aur ghaseet kar sahi jagah rakhein, phir download karein.";});};
+$("cropDownload").onclick=async()=>{
+  const[w,h]=cropSize(),kb=+$("cropKB").value;
+  const blob=await compressToKB(crop.render(w,h),kb);
+  download(blob,(mode==="sign"?"signature":"photo")+"-"+w+"x"+h+".jpg");
+  $("cropInfo").textContent="✅ Download ho gaya: "+w+"×"+h+" px, "+
+    Math.max(1,Math.round(blob.size/1024))+" KB (target "+kb+" KB ke andar).";
+};
+sizeCropCanvas();
+/* ---------- passport sheet ---------- */
+const sheet=makeCrop($("sheetCanvas"),$("sheetZoom"));
+$("sheetFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  sheet.load(f,()=>{$("sheetJpg").disabled=false;$("sheetPdf").disabled=false;previewSheet();});};
+["sheetPage","sheetCopies","sheetPhotoSize","sheetBorder"].forEach(id=>$(id).onchange=previewSheet);
+$("sheetZoom").addEventListener("input",previewSheet);
+$("sheetCanvas").addEventListener("pointermove",()=>setTimeout(previewSheet,60));
+function buildSheet(){
+  const DPI=300,mm=v=>Math.round(v/25.4*DPI);
+  const[pw,ph]=$("sheetPage").value.split("x").map(Number);
+  const[fw,fh]=$("sheetPhotoSize").value.split("x").map(Number);
+  const border=+$("sheetBorder").value,gap=mm(3),margin=mm(8);
+  const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh);
+  const cols=Math.max(1,Math.floor((W-2*margin+gap)/(FW+gap)));
+  const rows=Math.max(1,Math.floor((H-2*margin+gap)/(FH+gap)));
+  let copies=+$("sheetCopies").value||cols*rows;
+  copies=Math.min(copies,cols*rows);
+  const c=document.createElement("canvas");c.width=W;c.height=H;
+  const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+  const photo=sheet.render(FW,FH);
+  for(let i=0;i<copies;i++){
+    const x=margin+(i%cols)*(FW+gap),y=margin+Math.floor(i/cols)*(FH+gap);
+    ctx.drawImage(photo,x,y);
+    if(border>0){ctx.strokeStyle="#111827";ctx.lineWidth=border;
+      ctx.strokeRect(x+border/2,y+border/2,FW-border,FH-border);}
+  }
+  return{canvas:c,copies,cols,rows,pw,ph};
+}
+function previewSheet(){
+  if(!sheet.st.img)return;
+  const{canvas,copies,pw,ph}=buildSheet();
+  const pv=$("sheetPreview");pv.style.display="";
+  const scale=Math.min(1,460/canvas.width);
+  pv.width=Math.round(canvas.width*scale);pv.height=Math.round(canvas.height*scale);
+  pv.getContext("2d").drawImage(canvas,0,0,pv.width,pv.height);
+  $("sheetInfo").textContent="✅ Sheet taiyaar: "+pw+"×"+ph+" mm page par "+copies+
+    " passport photo, har photo par border. Print ke time 'actual size / 100%' rakhein.";
+}
+$("sheetJpg").onclick=async()=>{
+  const{canvas,copies}=buildSheet();
+  download(await blobAt(canvas,0.92),"passport-photo-sheet-"+copies+"-copy.jpg");
+};
+$("sheetPdf").onclick=async()=>{
+  const{canvas,copies,pw,ph}=buildSheet();
+  if(!window.PDFLib){alert("PDF library load nahi hui — JPG download karke print karein.");return;}
+  const jpg=await blobAt(canvas,0.92);
+  const doc=await PDFLib.PDFDocument.create();
+  const img=await doc.embedJpg(await jpg.arrayBuffer());
+  const page=doc.addPage([pw/25.4*72,ph/25.4*72]);
+  page.drawImage(img,{x:0,y:0,width:pw/25.4*72,height:ph/25.4*72});
+  download(new Blob([await doc.save()],{type:"application/pdf"}),
+    "passport-photo-sheet-"+copies+"-copy.pdf");
+};
+/* ---------- PDF compress ---------- */
+let pdfFile=null;
+$("pdfFile").onchange=e=>{pdfFile=e.target.files[0]||null;
+  $("pdfGo").disabled=!pdfFile;
+  if(pdfFile)$("pdfInfo").textContent="PDF: "+pdfFile.name+" ("+
+    Math.round(pdfFile.size/1024)+" KB). Target chunein aur compress karein.";};
+$("pdfGo").onclick=async()=>{
+  if(!pdfFile)return;
+  if(!window.pdfjsLib||!window.PDFLib){
+    $("pdfInfo").textContent="❌ PDF library load nahi hui — internet check karke page refresh karein.";return;}
+  $("pdfGo").disabled=true;
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc=
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const target=+$("pdfKB").value*1024;
+    const data=await pdfFile.arrayBuffer();
+    const src=await pdfjsLib.getDocument({data}).promise;
+    let scale=1.6,quality=parseFloat($("pdfQ").value),out=null;
+    for(let attempt=0;attempt<5;attempt++){
+      const doc=await PDFLib.PDFDocument.create();
+      for(let i=1;i<=src.numPages;i++){
+        $("pdfInfo").textContent="⏳ Compress ho raha hai… page "+i+"/"+src.numPages;
+        const page=await src.getPage(i);
+        const vp=page.getViewport({scale});
+        const c=document.createElement("canvas");
+        c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+        const ctx=c.getContext("2d");
+        ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+        await page.render({canvasContext:ctx,viewport:vp}).promise;
+        const jpg=await blobAt(c,quality);
+        const img=await doc.embedJpg(await jpg.arrayBuffer());
+        const p=doc.addPage([vp.width/scale*72/96*1.333,vp.height/scale*72/96*1.333]);
+        p.drawImage(img,{x:0,y:0,width:p.getWidth(),height:p.getHeight()});
+      }
+      out=await doc.save();
+      if(out.length<=target)break;
+      scale*=0.75;quality=Math.max(0.35,quality-0.15);
+    }
+    download(new Blob([out],{type:"application/pdf"}),
+      pdfFile.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
+    $("pdfInfo").textContent="✅ Ho gaya: "+Math.round(pdfFile.size/1024)+" KB → "+
+      Math.max(1,Math.round(out.length/1024))+" KB"+
+      (out.length>target?" (target se thoda bada hai — quality aur kam karke dobara try karein)":"")+".";
+  }catch(err){
+    $("pdfInfo").textContent="❌ PDF compress nahi hua: "+err.message+
+      " — password wali PDF pehle unlock karein.";
+  }
+  $("pdfGo").disabled=false;
+};
+</script>
+</body></html>

@@ -63,8 +63,8 @@
       "fee": "₹100 for General/OBC/EWS male candidates. SC/ST/Female candidates: No fee.",
       "id": "upsc-nda-na-1-2027",
       "instagram_post": "https://www.instagram.com/p/DgmzTZEif8v/",
-      "last_date": "2026-12-22",
-      "last_date_time": "22 Dec 2026, 6:00 PM",
+      "last_date": "2026-12-24",
+      "last_date_time": "24 Dec 2026, 6:00 PM (EXTENDED, pehle 22 Dec thi)",
       "notification_date": "2026-12-02",
       "notification_no": "Examination Notice No. 3/2027 NDA-I",
       "organisation": "Union Public Service Commission (UPSC)",
@@ -87,8 +87,8 @@
       "fee": "₹200 for General/OBC/EWS. Female, SC and ST candidates: No fee.",
       "id": "upsc-cds-1-2027",
       "instagram_post": "https://www.instagram.com/p/DgmzXlbCX8L/",
-      "last_date": "2026-12-22",
-      "last_date_time": "22 Dec 2026, 6:00 PM",
+      "last_date": "2026-12-24",
+      "last_date_time": "24 Dec 2026, 6:00 PM (EXTENDED, pehle 22 Dec thi)",
       "notification_date": "2026-12-02",
       "notification_no": "Examination Notice No. 4/2027-CDS-I",
       "organisation": "Union Public Service Commission (UPSC)",
@@ -1813,6 +1813,28 @@
     }
   ],
   "results": [
+    {
+      "id": "allahabad-hc-private-secretary-grade1-stage1-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "Private Secretary Grade-I Recruitment Examination-2026 (Advt. No. 01/Private Secretary Grade-I/2026, 12 Mar 2026) ka Stage-I result 22 Dec 2026 ko allahabadhighcourt.in par declared ho gaya hai. Stage-I exam 17 Nov 2026 ko hua tha, result kul 234 vacancies (UR 95, OBC 63, SC 49, EWS 23, ST 4) ke against taiyar hai. Selected candidates Stage-II Examinations me jayenge; Stage-II ki date notice me nahi di gayi hai — official website par updates dekhte rahein. Apna roll number official result list me search karein.",
+      "official_url": "https://www.allahabadhighcourt.in/event/event_27982_22-12-2026.pdf",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "Allahabad High Court Private Secretary Grade-I Stage-I Result 2026 — 234 Posts",
+      "official_website": "https://www.allahabadhighcourt.in/"
+    },
+    {
+      "id": "mppsc-adpo-written-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "Assistant District Public Prosecution Officer (ADPO) Exam 2026 (Advt. No. 03/2026) ka written exam result 22 Dec 2026 ko mppsc.mp.gov.in par jaari ho gaya hai. Written exam 1 Nov 2026 ko hua tha; revised kul 107 posts ke against 343 candidates interview ke liye provisionally shortlisted hain. Shortlisted candidates ko self-attested documents MPPSC office me 12 Jan 2027 tak bhejne hain; 13-19 Jan 2027 tak Rs. 3,000 late fee ke saath bhej sakte hain. Interview programme alag se official website par aayega. Apna roll number official PDF me search karein.",
+      "official_url": "https://mppsc.mp.gov.in/uploads/files/Written_Exam_Result_ADPPO_Exam_2026_Dated_22_12_2026.pdf",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "MPPSC ADPO Written Result 2026 — 343 Shortlisted, 107 Posts",
+      "official_website": "https://mppsc.mp.gov.in/"
+    },
     {
       "id": "canara-bank-graduate-apprentice-dv-shortlist-2026",
       "instagram_post": null,

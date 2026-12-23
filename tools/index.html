@@ -73,7 +73,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223c">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223d">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -268,7 +268,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 
 <!-- PDF -->
 <section id="tab-pdf" style="display:none">
-<h2 class="sec blue">📄 PDF टूल्स — कंप्रेस, मर्ज, स्प्लिट, रोटेट</h2>
+<h2 class="sec blue">📄 PDF टूल्स — कंप्रेस, JPG→PDF, मर्ज, स्प्लिट, रोटेट</h2>
 <label>PDF चुनें (कंप्रेस/मर्ज के लिए एक साथ कई चुन सकते हैं)</label>
 <input type="file" id="pdfFile" accept="application/pdf" multiple>
 <p class="info" id="pdfInfo">PDF चुनें। नोट: कंप्रेस करने पर स्कैन/फ़ोटो वाली PDF सबसे ज़्यादा छोटी होती है; टेक्स्ट वाली PDF इमेज में बदल जाएगी (searchable text नहीं रहेगा) — इसलिए पहले Merge/Split/Rotate जैसे टूल बिना क्वालिटी खोए काम करते हैं।</p>
@@ -300,14 +300,15 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>PDF → इमेज फ़ॉर्मेट</label><select id="pdfImgFormat"><option value="jpg" selected>JPG (सबसे बेस्ट)</option><option value="png">PNG (सबसे साफ़)</option><option value="webp">WebP</option></select></div>
 <div><label>इमेज क्वालिटी (DPI)</label><select id="pdfImgDpi"><option value="150">150 DPI</option><option value="300" selected>300 DPI (HD — क्वालिटी लो नहीं होगी)</option><option value="600">600 DPI (सबसे HD)</option></select></div>
 <button class="btn blue" id="pdfToImg" disabled>🖼️ पूरी PDF → इमेज बदलें (1 पेज = सीधे इमेज, ज़्यादा पेज = ZIP)</button>
-<div><label>इमेज चुनें (Image → PDF)</label><input type="file" id="imgToPdfFiles" accept="image/*" multiple></div>
 </div>
 <div class="row3">
 <div><label>वॉटरमार्क टेक्स्ट</label><input type="text" id="pdfWatermark" placeholder="जैसे: The Technical Server"></div>
 <div><label><input type="checkbox" id="pdfPageNum"> पेज नंबर लगाएँ</label></div>
 <button class="btn blue" id="pdfStamp" disabled>💧 वॉटरमार्क/नंबर लगाएँ</button>
 </div>
-<h3 class="sub">🖼️ JPG / फ़ोटो → PDF (Fix Size KB नियम के साथ)</h3>
+<h3 class="sub" id="jpgPdfHead">🖼️ JPG / फ़ोटो → PDF (Fix Size KB नियम के साथ) — यहीं से बनाएँ</h3>
+<label>📂 JPG / फ़ोटो चुनें (एक साथ कई भी — सब एक PDF में आएँगी)</label>
+<input type="file" id="imgToPdfFiles" accept="image/*" multiple>
 <p class="info">ऊपर चुनी इमेज यहाँ क्रम से दिखेंगी — ⬆️⬇️ से क्रम बदलें, ⟳ से घुमाएँ, 🗑️ से हटाएँ। Min–Max KB देने पर PDF उसी साइज़ के अंदर ऑटो बेस्ट क्वालिटी में बनेगी (0 = कोई सीमा नहीं)।</p>
 <div id="imgPdfList" class="filelist"></div>
 <div class="row3">
@@ -395,7 +396,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223c">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223d">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="printArea"></div>
 

@@ -73,7 +73,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223b">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223c">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -269,7 +269,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <!-- PDF -->
 <section id="tab-pdf" style="display:none">
 <h2 class="sec blue">📄 PDF टूल्स — कंप्रेस, मर्ज, स्प्लिट, रोटेट</h2>
-<label>PDF चुनें (मर्ज के लिए कई चुन सकते हैं)</label>
+<label>PDF चुनें (कंप्रेस/मर्ज के लिए एक साथ कई चुन सकते हैं)</label>
 <input type="file" id="pdfFile" accept="application/pdf" multiple>
 <p class="info" id="pdfInfo">PDF चुनें। नोट: कंप्रेस करने पर स्कैन/फ़ोटो वाली PDF सबसे ज़्यादा छोटी होती है; टेक्स्ट वाली PDF इमेज में बदल जाएगी (searchable text नहीं रहेगा) — इसलिए पहले Merge/Split/Rotate जैसे टूल बिना क्वालिटी खोए काम करते हैं।</p>
 <h3 class="sub">🗜️ PDF कंप्रेस (Min–Max KB ऑटो बेस्ट)</h3>
@@ -278,7 +278,10 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>अधिकतम (Max KB)</label><input type="number" id="pdfMaxKB" value="200" min="2"></div>
 <div><label>क्वालिटी</label><select id="pdfQ"><option value="0.85">अच्छी</option><option value="0.7" selected>सामान्य</option><option value="0.5">छोटा साइज़</option></select></div>
 </div>
-<button class="btn blue" id="pdfGo" disabled>⬇️ PDF कंप्रेस करके डाउनलोड करें</button>
+<p class="info">एक साथ <b>कई PDF</b> भी चुन सकते हैं (ऊपर PDF चुनें में 5 या उससे ज़्यादा भी) — सब एक-एक करके कंप्रेस होंगी, हर फ़ाइल का <b>अलग डाउनलोड लिंक</b> नीचे बनेगा और चाहें तो सब एक ZIP में भी मिलेंगी।</p>
+<button class="btn blue" id="pdfGo" disabled>🗜️ PDF कंप्रेस करें (एक या कई एक साथ)</button>
+<div id="pdfCompressResults" class="filelist"></div>
+<button class="btn" id="pdfZipAll" disabled>⬇️ सब कंप्रेस PDF एक ZIP में डाउनलोड करें</button>
 <h3 class="sub">✂️ स्प्लिट / पेज निकालें / हटाएँ / रोटेट / क्रम बदलें</h3>
 <div class="row">
 <div><label>पेज रेंज (जैसे 2-5 या 1,3,5 — खाली = सारे पेज अलग)</label><input type="text" id="pdfRange" placeholder="जैसे 2-5"></div>
@@ -392,7 +395,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223b">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223c">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="printArea"></div>
 
@@ -1142,6 +1145,7 @@ function parseRange(str,total){
 }
 $("pdfFile").onchange=async e=>{
   pdfFiles=[...e.target.files];
+  pdfCompressResults=[];$("pdfCompressResults").innerHTML="";$("pdfZipAll").disabled=true;
   const on=pdfFiles.length>0;
   ["pdfGo","pdfSplit","pdfDelete","pdfRotate","pdfReorder","pdfMerge","pdfToImg","pdfStamp"]
     .forEach(id=>$(id).disabled=!on);
@@ -1190,33 +1194,52 @@ async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
     const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
   return{blob:new Blob([out],{type:"application/pdf"}),note,pages:src.numPages};
 }
+let pdfCompressResults=[];
 $("pdfGo").onclick=async()=>{
   if(!pdfFiles.length)return;
-  $("pdfGo").disabled=true;
-  try{
-    const minKB=+$("pdfMinKB").value||0,maxKB=+$("pdfMaxKB").value||0;
-    const quality=parseFloat($("pdfQ").value);
-    if(pdfFiles.length===1){
-      const r=await compressPdfFile(pdfFiles[0],minKB,maxKB,quality,
-        (i,n)=>{$("pdfInfo").textContent="⏳ कंप्रेस हो रहा है… पेज "+i+"/"+n;});
-      download(r.blob,pdfFiles[0].name.replace(/\.pdf$/i,"")+"-compressed.pdf");
-      $("pdfInfo").textContent="✅ हो गया: "+kb(pdfFiles[0].size)+" KB → "+kb(r.blob.size)+" KB"+
-        (r.note?"\n"+r.note:"")+"\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
-    }else{
-      const zip=new JSZip();let done=0;const lines=[];
-      for(const f of pdfFiles){
-        try{
-          const r=await compressPdfFile(f,minKB,maxKB,quality,
-            (i,n)=>{$("pdfInfo").textContent="⏳ "+f.name+" — पेज "+i+"/"+n;});
-          zip.file(f.name.replace(/\.pdf$/i,"")+"-compressed.pdf",r.blob);
-          done++;lines.push("✅ "+f.name+": "+kb(f.size)+" KB → "+kb(r.blob.size)+" KB"+(r.note?" "+r.note:""));
-        }catch(e){lines.push("❌ "+f.name+": "+e.message);}
-      }
-      if(done)download(await zip.generateAsync({type:"blob"}),"bulk-pdf-compressed.zip");
-      $("pdfInfo").textContent=lines.join("\n")+"\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
-    }
-  }catch(err){$("pdfInfo").textContent="❌ कंप्रेस नहीं हुआ: "+err.message+" — password वाली PDF पहले unlock करें।";}
+  $("pdfGo").disabled=true;$("pdfZipAll").disabled=true;
+  pdfCompressResults=[];$("pdfCompressResults").innerHTML="";
+  const minKB=+$("pdfMinKB").value||0,maxKB=+$("pdfMaxKB").value||0;
+  const quality=parseFloat($("pdfQ").value);
+  const usedNames=new Set();
+  const uniq=name=>{let n=name,i=2;while(usedNames.has(n.toLowerCase())){
+    n=name.replace(/(\.[^.]+)$/,"-"+(i++)+"$1");}usedNames.add(n.toLowerCase());return n;};
+  let done=0,failed=0;
+  for(const f of pdfFiles){
+    const row=document.createElement("div");row.className="filerow";
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=f.name;
+    const sz=document.createElement("div");sz.className="sz";sz.textContent="⏳ हो रहा है…";
+    row.append(nm,sz);$("pdfCompressResults").appendChild(row);
+    try{
+      const r=await compressPdfFile(f,minKB,maxKB,quality,
+        (i,n)=>{sz.textContent="⏳ पेज "+i+"/"+n+" कंप्रेस हो रहा है…";});
+      const outName=uniq(f.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
+      pdfCompressResults.push({name:outName,blob:r.blob});
+      sz.textContent=kb(f.size)+" KB → "+kb(r.blob.size)+" KB ✅"+(r.note?" "+r.note:"");
+      const dl=document.createElement("button");dl.type="button";
+      dl.textContent="⬇️ डाउनलोड: "+outName;
+      dl.onclick=()=>download(r.blob,outName);
+      row.appendChild(dl);
+      done++;
+      if(pdfFiles.length===1)download(r.blob,outName);
+    }catch(e){failed++;sz.textContent="❌ नहीं हुई: "+e.message+" — password वाली PDF पहले unlock करें।";}
+    $("pdfInfo").textContent="⏳ "+(done+failed)+"/"+pdfFiles.length+" PDF हो गईं…";
+  }
+  $("pdfZipAll").disabled=pdfCompressResults.length<2;
+  const totIn=pdfFiles.reduce((a,f)=>a+f.size,0);
+  const totOut=pdfCompressResults.reduce((a,r)=>a+r.blob.size,0);
+  $("pdfInfo").textContent="✅ PDF कंप्रेस पूरा: "+done+" फ़ाइल तैयार"+
+    (failed?", "+failed+" नहीं हुईं":"")+" · कुल "+kb(totIn)+" KB → "+kb(totOut)+" KB।"+
+    "\nहर फ़ाइल का अलग डाउनलोड लिंक नीचे है"+(done>1?" — या सब एक ZIP में लें 👇":"")+
+    "\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
   $("pdfGo").disabled=false;
+};
+$("pdfZipAll").onclick=async()=>{
+  if(pdfCompressResults.length<2)return;
+  const zip=new JSZip();
+  pdfCompressResults.forEach(r=>zip.file(r.name,r.blob));
+  download(await zip.generateAsync({type:"blob"}),"bulk-pdf-compressed.zip");
+  $("pdfInfo").textContent="✅ "+pdfCompressResults.length+" कंप्रेस PDF ZIP में डाउनलोड हो गईं। अलग-अलग लिंक भी नीचे बने हुए हैं।";
 };
 $("pdfSplit").onclick=async()=>{
   if(!pdfReady())return;

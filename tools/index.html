@@ -87,7 +87,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223e">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223f">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -431,7 +431,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223e">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223f">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="camModal"><div class="box"><h3 style="margin-top:0">📸 कैमरा — फ़ोटो खींचें</h3><video id="camVideo" playsinline muted></video><p class="info" id="camInfo"></p><div class="row"><button type="button" class="btn" id="camShot">📸 फ़ोटो खींचें</button><button type="button" class="btn red" id="camClose">✖️ बंद करें</button></div><div class="row"><button type="button" class="chipbtn" id="camFlip">🔄 कैमरा बदलें (आगे/पीछे)</button></div></div></div>
 <div id="printArea"></div>
@@ -448,8 +448,27 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const kb=b=>Math.max(1,Math.round(b/1024));
 function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);
-  a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),5000);}
+  a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();
+  setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},120000);}
+/* Real <a download> link: user ka seedha tap = browser download pakka chalta hai.
+   (Async JS click kuch mobile/in-app browser me chup-chaap block ho jata tha.) */
+function downloadLink(blob,name,label){
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  a.rel="noopener";a.textContent=label||("⬇️ डाउनलोड: "+name);
+  a.style.cssText="display:inline-block;border:2px solid var(--accent);background:var(--green,#047857);color:#fff;font-weight:900;padding:9px 13px;border-radius:9px;text-decoration:none";
+  return a;}
+async function ensureJSZip(){
+  if(window.JSZip)return window.JSZip;
+  await new Promise((res,rej)=>{const sc=document.createElement("script");
+    sc.src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+    sc.onload=res;sc.onerror=()=>rej(new Error("ZIP लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके फिर कोशिश करें।"));
+    document.head.appendChild(sc);});
+  if(!window.JSZip)throw new Error("ZIP लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके फिर कोशिश करें।");
+  return window.JSZip;}
+async function makeZipBlob(results){
+  const Z=await ensureJSZip();const zip=new Z();
+  results.forEach(r=>zip.file(r.name,r.blob));
+  return zip.generateAsync({type:"blob",compression:"STORE"});}
 function blobOf(canvas,type,q){return new Promise((res,rej)=>canvas.toBlob(
   b=>b?res(b):rej(new Error("encode fail")),type,q));}
 async function loadImageFile(file){
@@ -534,6 +553,22 @@ async function compressToRange(canvas,minKB,maxKB,format){
   }
   if(best.size<minB)best=await padJpeg(best,minB);
   return{blob:best,ok:true,note:""};
+}
+
+/* Bulk ke liye: quality se KB na aaye to px bhi auto chhota karo (phone photo 12MP
+   sirf quality se 50KB me kabhi nahi aati thi — yahi bulk "nahi ho raha" ki ek wajah). */
+async function compressImageSmart(canvas,minKB,maxKB,fmt){
+  let c=canvas,r=await compressToRange(c,minKB,maxKB,fmt);
+  for(let i=0;i<6&&!r.ok&&maxKB;i++){
+    const nw=Math.max(80,Math.round(c.width*0.72)),nh=Math.max(80,Math.round(c.height*0.72));
+    if(nw===c.width)break;
+    const nc=document.createElement("canvas");nc.width=nw;nc.height=nh;
+    const x=nc.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,nw,nh);
+    x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";
+    x.drawImage(c,0,0,nw,nh);c=nc;
+    r=await compressToRange(c,minKB,maxKB,fmt);
+  }
+  r.width=c.width;r.height=c.height;return r;
 }
 
 /* ---------- i18n + theme ---------- */
@@ -784,37 +819,70 @@ function makeEditor(canvas,zoomEl,opts){
     fit();draw();if(opts.onChange)opts.onChange();return true;}
   async function enhance(){
     if(!st.img)return false;pushHistory();
+    st.showOriginal=false;
     const work=st.cutout||st.img;
-    const c=imgToCanvas(work),ctx=c.getContext("2d");
-    const id=ctx.getImageData(0,0,c.width,c.height),d=id.data,n=c.width*c.height;
+    // chhoti photo ko 1.6x bada karo (upscale) taaki saaf dikhe, badi ko 2400 tak rakho
+    let c=imgToCanvas(work,2400);
+    const maxSide=Math.max(c.width,c.height);
+    if(maxSide<900){
+      const sc=Math.min(1.6,1600/maxSide);
+      const up=document.createElement("canvas");
+      up.width=Math.round(c.width*sc);up.height=Math.round(c.height*sc);
+      const ux=up.getContext("2d");ux.imageSmoothingEnabled=true;ux.imageSmoothingQuality="high";
+      ux.drawImage(c,0,0,up.width,up.height);c=up;
+    }
+    const ctx=c.getContext("2d",{willReadFrequently:true});
+    const W=c.width,H=c.height;
+    const id=ctx.getImageData(0,0,W,H),d=id.data;
     let sr=0,sg=0,sb=0,cnt=0;const hist=new Uint32Array(256);
     for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;cnt++;
       sr+=d[i];sg+=d[i+1];sb+=d[i+2];
       hist[Math.round(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2])]++;}
     if(!cnt)return false;
     const avg=(sr+sg+sb)/(3*cnt);
-    const kr=clamp(avg/(sr/cnt||1),0.85,1.2),kg=clamp(avg/(sg/cnt||1),0.85,1.2),kb=clamp(avg/(sb/cnt||1),0.85,1.2);
+    const kr=clamp(avg/(sr/cnt||1),0.8,1.25),kg=clamp(avg/(sg/cnt||1),0.8,1.25),kbl=clamp(avg/(sb/cnt||1),0.8,1.25);
     let lo=0,hi=255,acc=0;
-    for(let v=0;v<256;v++){acc+=hist[v];if(acc>cnt*0.01){lo=v;break;}}
-    acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>cnt*0.01){hi=v;break;}}
-    const range=Math.max(50,hi-lo);
-    for(let i=0;i<d.length;i+=4){if(d[i+3]<10)continue;
-      let r=(d[i]*kr-lo)*255/range,g=(d[i+1]*kg-lo)*255/range,b=(d[i+2]*kb-lo)*255/range;
-      const gray=0.299*r+0.587*g+0.114*b,sat=1.15;
-      r=gray+(r-gray)*sat;g=gray+(g-gray)*sat;b=gray+(b-gray)*sat;
-      d[i]=clamp((r-128)*1.05+132,0,255);
-      d[i+1]=clamp((g-128)*1.05+132,0,255);
-      d[i+2]=clamp((b-128)*1.05+132,0,255);}
+    for(let v=0;v<256;v++){acc+=hist[v];if(acc>cnt*0.005){lo=v;break;}}
+    acc=0;for(let v=255;v>=0;v--){acc+=hist[v];if(acc>cnt*0.005){hi=v;break;}}
+    const range=Math.max(40,hi-lo);
+    // gamma table: andheri photo roshan, safedi bani rahe
+    const gamma=new Uint8ClampedArray(256);
+    for(let v=0;v<256;v++)gamma[v]=clamp(255*Math.pow(v/255,0.88),0,255);
+    for(let y=0;y<H;y++){
+      for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<10)continue;
+        let r=(d[i]*kr-lo)*255/range,g=(d[i+1]*kg-lo)*255/range,b=(d[i+2]*kbl-lo)*255/range;
+        const gray=0.299*r+0.587*g+0.114*b;
+        const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+        const vib=1.28-0.35*((mx-mn)/255); // vibrance: feeke rang zyada, tez rang kam
+        r=gray+(r-gray)*vib;g=gray+(g-gray)*vib;b=gray+(b-gray)*vib;
+        d[i]=gamma[Math.round(clamp((r-128)*1.08+130,0,255))];
+        d[i+1]=gamma[Math.round(clamp((g-128)*1.08+130,0,255))];
+        d[i+2]=gamma[Math.round(clamp((b-128)*1.08+130,0,255))];}
+      if(y%160===159)await new Promise(r=>setTimeout(r,0)); // UI freeze na ho
+    }
     ctx.putImageData(id,0,0);
-    const blur=document.createElement("canvas");blur.width=c.width;blur.height=c.height;
-    const bx=blur.getContext("2d");bx.filter="blur(2px)";bx.drawImage(c,0,0);
-    const bd=bx.getImageData(0,0,c.width,c.height).data;
-    const id2=ctx.getImageData(0,0,c.width,c.height),d2=id2.data;
-    for(let i=0;i<d2.length;i+=4){if(d2[i+3]<10)continue;
-      for(let k=0;k<3;k++)d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*0.7,0,255);}
+    // manual blur (ctx.filter har browser me nahi chalta tha — sharpen chup-chaap fail hota tha)
+    const blurOf=(src,div)=>{
+      const small=document.createElement("canvas");
+      small.width=Math.max(1,Math.round(src.width/div));small.height=Math.max(1,Math.round(src.height/div));
+      const sx=small.getContext("2d");sx.imageSmoothingEnabled=true;sx.imageSmoothingQuality="high";
+      sx.drawImage(src,0,0,small.width,small.height);
+      const out=document.createElement("canvas");out.width=src.width;out.height=src.height;
+      const ox=out.getContext("2d");ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality="high";
+      ox.drawImage(small,0,0,out.width,out.height);return out;};
+    // halka denoise: blur ke saath 18% milao
+    ctx.save();ctx.globalAlpha=0.18;ctx.drawImage(blurOf(c,3),0,0);ctx.restore();
+    // unsharp mask: kinare saaf/sharp
+    const bd=blurOf(c,4).getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data;
+    const id2=ctx.getImageData(0,0,W,H),d2=id2.data;
+    for(let y=0;y<H;y++){
+      for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d2[i+3]<10)continue;
+        for(let k=0;k<3;k++)d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*1.05,0,255);}
+      if(y%160===159)await new Promise(r=>setTimeout(r,0));
+    }
     ctx.putImageData(id2,0,0);
-    if(st.cutout)st.cutout=c;else st.img=c;
-    draw();if(opts.onChange)opts.onChange();return true;
+    if(st.cutout){st.cutout=c;st.cutoutOrig=imgToCanvas(c);}else st.img=c;
+    fit();draw();if(opts.onChange)opts.onChange();return true;
   }
   async function faceCenter(){
     if(!st.img)return{ok:false,msg:"पहले फ़ोटो चुनें।"};
@@ -893,9 +961,15 @@ function wireEditor(prefix,ed,infoEl,extra){
   $(prefix+"RotateCCW").onclick=()=>{ed.rotate90(-1);infoEl.textContent="⟲ 90° बाएँ घूम गई।";};
   $(prefix+"Reset").onclick=()=>{if(ed.resetAll()){$(prefix+"Rot").value=0;
     infoEl.textContent="↺ रीसेट हो गया — असली फ़ोटो वापस आ गई।";}};
-  $(prefix+"Enhance").onclick=async()=>{infoEl.textContent="✨ एन्हांस चल रहा है…";
-    if(await ed.enhance())infoEl.textContent="✨ एन्हांस हो गया — रोशनी, रंग, सफ़ेदी और शार्पनेस ठीक हो गई, चेहरा नहीं बदला।";
-    else infoEl.textContent="पहले फ़ोटो चुनें।";};
+  $(prefix+"Enhance").onclick=async()=>{
+    if(!ed.st.img){infoEl.textContent="पहले फ़ोटो चुनें।";return;}
+    infoEl.textContent="✨ एन्हांस चल रहा है… रोशनी, रंग, सफ़ेदी, शार्पनेस ठीक हो रही है।";
+    try{
+      if(await ed.enhance()){
+        infoEl.textContent="✨ एन्हांस हो गया — रोशनी, रंग, सफ़ेदी और शार्पनेस बढ़ गई, चेहरा नहीं बदला। 👁 असली फ़ोटो बटन से पहले/बाद तुलना करें।";
+        const ba=$(prefix+"BeforeAfter");if(ba)ba.style.display="";
+      }else infoEl.textContent="पहले फ़ोटो चुनें।";
+    }catch(e){infoEl.innerHTML='<span class="err">❌ एन्हांस नहीं हुआ: '+e.message+"</span>";}};
   $(prefix+"Bg").onchange=()=>{$(prefix+"BgCustom").style.display=
     $(prefix+"Bg").value==="custom"?"":"none";ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
   $(prefix+"BgCustom").oninput=()=>{ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
@@ -1206,8 +1280,16 @@ async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
   if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
   const minB=(minKB||0)*1024,target=maxKB?maxKB*1024:Infinity;
   const src=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  // smart start: target chhota/pages zyada to seedha chhote scale se shuru —
+  // pehle 7 full render phone par hang jaisa lagta tha.
   let scale=1.7,q=quality||0.7,out=null;
-  for(let attempt=0;attempt<7;attempt++){
+  if(isFinite(target)){
+    const perPageKB=target/1024/Math.max(1,src.numPages);
+    if(perPageKB<25){scale=0.85;q=Math.min(q,0.5);}
+    else if(perPageKB<60){scale=1.15;q=Math.min(q,0.62);}
+    else if(perPageKB<140){scale=1.45;}
+  }
+  for(let attempt=0;attempt<4;attempt++){
     const doc=await PDFLib.PDFDocument.create();
     for(let i=1;i<=src.numPages;i++){
       if(onProgress)onProgress(i,src.numPages);
@@ -1225,7 +1307,8 @@ async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
     }
     out=await doc.save();
     if(out.length<=target)break;
-    scale*=0.7;q=Math.max(0.25,q-0.13);
+    const ratio=Math.sqrt(target/out.length);
+    scale*=clamp(ratio*0.92,0.45,0.85);q=Math.max(0.25,q-0.13);
   }
   let note="";
   if(out.length>target)note="⚠️ "+maxKB+" KB के अंदर नहीं आया ("+kb(out.length)+" KB बना) — पेज ज़्यादा/बड़े हैं, Max KB बढ़ाकर फिर कोशिश करें। सबसे छोटी संभव फ़ाइल दी गई है।";
@@ -1233,7 +1316,7 @@ async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
     const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
   return{blob:new Blob([out],{type:"application/pdf"}),note,pages:src.numPages};
 }
-let pdfCompressResults=[];
+let pdfCompressResults=[],pdfZipBlob=null;
 $("pdfGo").onclick=async()=>{
   if(!pdfFiles.length)return;
   $("pdfGo").disabled=true;$("pdfZipAll").disabled=true;
@@ -1255,16 +1338,18 @@ $("pdfGo").onclick=async()=>{
       const outName=uniq(f.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
       pdfCompressResults.push({name:outName,blob:r.blob});
       sz.textContent=kb(f.size)+" KB → "+kb(r.blob.size)+" KB ✅"+(r.note?" "+r.note:"");
-      const dl=document.createElement("button");dl.type="button";
-      dl.textContent="⬇️ डाउनलोड: "+outName;
-      dl.onclick=()=>download(r.blob,outName);
-      row.appendChild(dl);
+      row.appendChild(downloadLink(r.blob,outName));
       done++;
       if(pdfFiles.length===1)download(r.blob,outName);
     }catch(e){failed++;sz.textContent="❌ नहीं हुई: "+e.message+" — password वाली PDF पहले unlock करें।";}
     $("pdfInfo").textContent="⏳ "+(done+failed)+"/"+pdfFiles.length+" PDF हो गईं…";
   }
   $("pdfZipAll").disabled=pdfCompressResults.length<2;
+  if(pdfCompressResults.length>=2){ // ZIP pehle se bana kar rakho — tap par seedha download
+    try{pdfZipBlob=await makeZipBlob(pdfCompressResults);
+      $("pdfZipAll").textContent="⬇️ सब "+pdfCompressResults.length+" PDF एक ZIP में डाउनलोड करें (तैयार है)";
+    }catch(e){pdfZipBlob=null;$("pdfInfo").textContent="⚠️ ZIP नहीं बना: "+e.message+" — अलग-अलग डाउनलोड लिंक नीचे हैं।";}
+  }
   const totIn=pdfFiles.reduce((a,f)=>a+f.size,0);
   const totOut=pdfCompressResults.reduce((a,r)=>a+r.blob.size,0);
   $("pdfInfo").textContent="✅ PDF कंप्रेस पूरा: "+done+" फ़ाइल तैयार"+
@@ -1275,10 +1360,11 @@ $("pdfGo").onclick=async()=>{
 };
 $("pdfZipAll").onclick=async()=>{
   if(pdfCompressResults.length<2)return;
-  const zip=new JSZip();
-  pdfCompressResults.forEach(r=>zip.file(r.name,r.blob));
-  download(await zip.generateAsync({type:"blob"}),"bulk-pdf-compressed.zip");
-  $("pdfInfo").textContent="✅ "+pdfCompressResults.length+" कंप्रेस PDF ZIP में डाउनलोड हो गईं। अलग-अलग लिंक भी नीचे बने हुए हैं।";
+  try{
+    if(!pdfZipBlob)pdfZipBlob=await makeZipBlob(pdfCompressResults);
+    download(pdfZipBlob,"bulk-pdf-compressed.zip");
+    $("pdfInfo").textContent="✅ "+pdfCompressResults.length+" कंप्रेस PDF ZIP में डाउनलोड हो गईं। अलग-अलग लिंक भी नीचे बने हुए हैं।";
+  }catch(e){$("pdfInfo").textContent="❌ ZIP नहीं हुआ: "+e.message+" — अलग-अलग डाउनलोड लिंक नीचे हैं, वहाँ से ले लें।";}
 };
 $("pdfSplit").onclick=async()=>{
   if(!pdfReady())return;
@@ -1515,7 +1601,7 @@ $("imgToPdfGo").onclick=async()=>{
   btn.disabled=false;
 };
 /* ---------- batch / bulk compress (PDF + photo mix) ---------- */
-let batchFiles=[],batchResults=[];
+let batchFiles=[],batchResults=[],batchZipBlob=null;
 $("batchPreset").onchange=e=>{
   if(e.target.value==="custom")return;
   const[a,b]=e.target.value.split("-").map(Number);
@@ -1532,7 +1618,7 @@ $("batchFiles").onchange=e=>{
 $("batchGo").onclick=async()=>{
   if(!batchFiles.length)return;
   const go=$("batchGo");go.disabled=true;$("batchZip").disabled=true;
-  batchResults=[];$("batchResults").innerHTML="";
+  batchResults=[];batchZipBlob=null;$("batchResults").innerHTML="";
   const W=+$("batchW").value||0,H=+$("batchH").value||0,fmt=$("batchFormat").value;
   let minKB=+$("batchMinKB").value||0,maxKB=+$("batchMaxKB").value||0;
   if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
@@ -1557,24 +1643,28 @@ $("batchGo").onclick=async()=>{
         let w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
         if(W&&H){w=W;h=H;}else if(W){h=Math.round(h*W/w);w=W;}
         else if(H){w=Math.round(w*H/h);h=H;}
+        else if(Math.max(w,h)>2000){const sc=2000/Math.max(w,h);w=Math.round(w*sc);h=Math.round(h*sc);}
         const c=document.createElement("canvas");c.width=w;c.height=h;
         const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
         ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
         ctx.drawImage(bmp,0,0,w,h);
-        const r=await compressToRange(c,minKB,maxKB,fmt);
+        const r=await compressImageSmart(c,minKB,maxKB,fmt);
         blob=r.blob;note=r.note;
-        outName=uniq(f.name.replace(/\.[^.]+$/,"")+"-"+w+"x"+h+"."+fmt);
+        outName=uniq(f.name.replace(/\.[^.]+$/,"")+"-"+r.width+"x"+r.height+"."+fmt);
       }
       batchResults.push({name:outName,blob});
       sz.textContent=kb(f.size)+" KB → "+kb(blob.size)+" KB ✅"+(note?" "+note:"");
-      const dl=document.createElement("button");dl.type="button";dl.textContent="⬇️ डाउनलोड";
-      dl.onclick=()=>download(blob,outName);
-      row.appendChild(dl);
+      row.appendChild(downloadLink(blob,outName,"⬇️ डाउनलोड: "+outName));
       done++;
     }catch(e){failed++;sz.textContent="❌ नहीं हुई: "+e.message;}
     $("batchInfo").textContent="⏳ "+(done+failed)+"/"+batchFiles.length+" फ़ाइल हो गईं…";
   }
   $("batchZip").disabled=!batchResults.length;
+  if(batchResults.length){ // ZIP pehle se taiyaar — tap par seedha download, async block nahi
+    try{batchZipBlob=await makeZipBlob(batchResults);
+      $("batchZip").textContent="⬇️ सब "+batchResults.length+" फ़ाइल एक ZIP में डाउनलोड करें (तैयार है)";
+    }catch(e){batchZipBlob=null;}
+  }
   const totIn=batchFiles.reduce((a,f)=>a+f.size,0);
   const totOut=batchResults.reduce((a,r)=>a+r.blob.size,0);
   $("batchInfo").textContent="✅ Bulk कंप्रेस पूरा: "+done+" फ़ाइल तैयार"+
@@ -1584,10 +1674,13 @@ $("batchGo").onclick=async()=>{
 };
 $("batchZip").onclick=async()=>{
   if(!batchResults.length)return;
-  const zip=new JSZip();
-  batchResults.forEach(r=>zip.file(r.name,r.blob));
-  download(await zip.generateAsync({type:"blob"}),"bulk-compressed.zip");
-  $("batchInfo").textContent="✅ "+batchResults.length+" फ़ाइल ZIP में डाउनलोड हो गईं।";
+  try{
+    if(!batchZipBlob)batchZipBlob=await makeZipBlob(batchResults);
+    download(batchZipBlob,"bulk-compressed.zip");
+    $("batchInfo").textContent="✅ "+batchResults.length+" फ़ाइल ZIP में डाउनलोड हो गईं। अलग-अलग लिंक भी नीचे हैं।";
+  }catch(e){
+    $("batchInfo").textContent="❌ ZIP नहीं हुआ: "+e.message+" — हर फ़ाइल का अलग डाउनलोड लिंक नीचे है, वहाँ से ले लें।";
+  }
 };
 /* ---------- utilities ---------- */
 let utilImg=null,utilFile=null;
@@ -1691,7 +1784,16 @@ async function getBgPipe(progressEl,infoEl){
   if(bgPipePromise)return bgPipePromise;
   bgPipePromise=(async()=>{
     const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
-    if(T.env){T.env.allowLocalModels=false;}
+    if(T.env){
+      T.env.allowLocalModels=false;
+      // GitHub Pages par COOP/COEP header nahi milta — multithread WASM wahan
+      // fail/hang hota hai. Single-thread pakka chalega (thoda slow, lekin chalega).
+      try{
+        const wasm=T.env.backends&&T.env.backends.onnx&&T.env.backends.onnx.wasm;
+        if(wasm){wasm.numThreads=1;wasm.proxy=false;
+          wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";}
+      }catch(e){}
+    }
     const onProgress=p=>{
       if(progressEl&&p&&p.status==="progress"&&p.total){
         progressEl.style.display="";progressEl.value=Math.round(p.loaded/p.total*100);
@@ -1703,9 +1805,13 @@ async function getBgPipe(progressEl,infoEl){
     let lastErr=null;
     for(const opt of attempts){
       try{
-        const pipe=await T.pipeline("background-removal","Xenova/modnet",
-          {...opt,progress_callback:onProgress});
-        return{pipe,device:opt.device};
+        const pipe=await Promise.race([
+          T.pipeline("background-removal","Xenova/modnet",
+            {...opt,progress_callback:onProgress}),
+          new Promise((_,rej)=>setTimeout(()=>rej(new Error(
+            "AI मॉडल लोड में बहुत समय लग रहा है — इंटरनेट धीमा हो सकता है, Wi-Fi पर फिर कोशिश करें।")),180000))
+        ]);
+        return{pipe,RawImage:T.RawImage,device:opt.device};
       }catch(e){lastErr=e;}
     }
     throw new Error("AI मॉडल लोड नहीं हुआ ("+(lastErr?lastErr.message:lastErr)+
@@ -1751,13 +1857,17 @@ async function removeBackground(ed,prefix,infoEl,extra){
   const btn=$(prefix+"BgRemove");btn.disabled=true;
   try{
     infoEl.textContent="🤖 AI मॉडल तैयार हो रहा है…";
-    const{pipe,device}=await getBgPipe(progressEl,infoEl);
+    const{pipe,RawImage,device}=await getBgPipe(progressEl,infoEl);
     infoEl.textContent="🤖 AI बैकग्राउंड हटा रहा है… चेहरा/बाल पहचानकर अलग कर रहा है (कुछ सेकंड लग सकते हैं)।";
-    const src=imgToCanvas(ed.st.img,1280);
+    const src=imgToCanvas(ed.st.img,1024);
     const blob=await blobOf(src,"image/png");
-    const url=URL.createObjectURL(blob);
     let out;
-    try{out=await pipe([url]);}finally{URL.revokeObjectURL(url);}
+    if(RawImage&&RawImage.fromBlob){
+      out=await pipe(await RawImage.fromBlob(blob));
+    }else{
+      const url=URL.createObjectURL(blob);
+      try{out=await pipe(url);}finally{URL.revokeObjectURL(url);}
+    }
     const raw=Array.isArray(out)?out[0]:out;
     if(!raw||!raw.data)throw new Error("AI से कोई result नहीं आया।");
     const c=document.createElement("canvas");c.width=raw.width;c.height=raw.height;

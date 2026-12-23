@@ -67,13 +67,27 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 .filerow .sz{font-size:14px;opacity:.85}
 .filerow button{border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:900;padding:7px 11px;border-radius:9px;cursor:pointer}
 .filerow button:disabled{opacity:.45;cursor:default}
+.toolgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.toolcard{border:2px solid var(--border);border-radius:14px;padding:20px 16px;background:var(--card);cursor:pointer;text-align:left;font-family:inherit;color:var(--text)}
+.toolcard:hover,.toolcard:focus{border-color:var(--accent);box-shadow:0 4px 16px #0002}
+.toolcard .ic{font-size:38px;line-height:1}
+.toolcard .tt{font-size:19px;font-weight:900;margin:10px 0 4px}
+.toolcard .dd{color:var(--muted);font-weight:600;line-height:1.5;font-size:14px}
+.backbtn{border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:900;padding:10px 16px;border-radius:10px;cursor:pointer;font-size:15px;margin-bottom:12px}
+.subbar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.subbar a{flex:1;min-width:200px;text-align:center;color:#fff;font-weight:900;font-size:16px;padding:14px;border-radius:10px}
+.subbar .yt{background:#c00}.subbar .ig{background:linear-gradient(45deg,#833ab4,#fd1d1d,#fcb045)}
+#camModal{display:none;position:fixed;inset:0;background:#000d;z-index:99;padding:16px}
+#camModal .box{max-width:560px;margin:auto;background:var(--card);border-radius:14px;padding:16px}
+#camVideo,#qrVideo{width:100%;border-radius:10px;background:#000}
+.qrresult{word-break:break-all;background:var(--note);border:1.5px solid var(--noteb);border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0;font-weight:700}
 </style></head>
 <body>
 <div class="topbar">✅ Free Student Tools PRO &nbsp;|&nbsp; <span data-i18n="privacy">फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है</span></div>
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223d">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223e">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -83,21 +97,24 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
 <div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
-<div class="tabs" id="mainTabs">
+<div class="subbar"><a class="yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe करें</a><a class="ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow करें</a></div>
+<div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="toolgrid"><button type="button" class="toolcard" data-open="photo"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, AI बैकग्राउंड हटाएँ, Fix Size KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="sign"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, क्रॉप और Fix Size कंप्रेस</div></button><button type="button" class="toolcard" data-open="sheet"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर 42 फ़ोटो तक, प्रिंट के लिए तैयार</div></button><button type="button" class="toolcard" data-open="pdf"><div class="ic">📄</div><div class="tt">PDF टूल्स + JPG→PDF</div><div class="dd">PDF कंप्रेस/मर्ज/स्प्लिट और JPG फ़ोटो से PDF</div></button><button type="button" class="toolcard" data-open="batch"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">एक साथ कई PDF + फ़ोटो, हर फ़ाइल अलग डाउनलोड</div></button><button type="button" class="toolcard" data-open="qr"><div class="ic">🔳</div><div class="tt">QR स्कैन / QR बनाएँ</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें, अपना QR भी बनाएँ</div></button><button type="button" class="toolcard" data-open="utils"><div class="ic">🧰</div><div class="tt">अन्य टूल्स</div><div class="dd">कन्वर्टर, DPI, वॉटरमार्क, कोलाज, डॉक्यूमेंट</div></button></div></div>
+<button type="button" class="backbtn" id="backHome" style="display:none">⬅️ सभी टूल्स पर वापस</button>
+<div class="tabs" id="mainTabs" style="display:none">
 <button data-tab="photo" class="on">📷 <span data-i18n="tabPhoto">फ़ोटो एडिटर</span></button>
 <button data-tab="sign">✍️ <span data-i18n="tabSign">हस्ताक्षर एडिटर</span></button>
 <button data-tab="sheet">🖨️ <span data-i18n="tabSheet">पासपोर्ट फ़ोटो शीट</span></button>
 <button data-tab="pdf">📄 <span data-i18n="tabPdf">PDF टूल्स</span></button>
-<button data-tab="batch">🗂️ <span data-i18n="tabBatch">Batch (एक साथ कई)</span></button>
-<button data-tab="utils">🧰 <span data-i18n="tabUtils">अन्य टूल्स</span></button>
+<button data-tab="batch">🗂️ <span data-i18n="tabBatch">Bulk कंप्रेस (एक साथ कई)</span></button>
+<button data-tab="qr">🔳 QR</button><button data-tab="utils">🧰 <span data-i18n="tabUtils">अन्य टूल्स</span></button>
 </div>
 <!-- PHOTO / SIGN EDITOR -->
-<section id="tab-photo">
+<section id="tab-photo" style="display:none">
 <h2 class="sec" id="cropTitle">📷 फ़ोटो एडिटर — क्रॉप, AI बैकग्राउंड, कंप्रेस</h2>
 <div class="drop" id="cropDrop">📂 <span data-i18n="drop">फ़ोटो यहाँ खींचकर छोड़ें, पेस्ट करें (Ctrl+V), या नीचे से चुनें</span></div>
 <label data-i18n="choosePhoto">फ़ोटो चुनें</label>
 <input type="file" id="cropFile" accept="image/*,.heic,.heif">
-<div class="row"><div><label data-i18n="camera">कैमरा से फ़ोटो लें</label><input type="file" id="cropCamera" accept="image/*" capture="environment"></div>
+<div class="row"><div><label data-i18n="camera">कैमरा से फ़ोटो लें</label><button type="button" class="btn red" id="camOpen" style="margin-top:0">📸 कैमरा खोलकर फ़ोटो खींचें</button><input type="file" id="cropCamera" accept="image/*" capture="environment" style="margin-top:8px"></div>
 <div><label data-i18n="examPreset">सरकारी परीक्षा प्रीसेट (फ़ोटो + हस्ताक्षर साइज़)</label><select id="examPreset"></select></div></div>
 <p class="info" id="examInfo"></p>
 <div class="row">
@@ -357,6 +374,24 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div id="batchResults" class="filelist"></div>
 </section>
 
+<!-- QR -->
+<section id="tab-qr" style="display:none">
+<h2 class="sec blue">🔳 QR स्कैन करें / QR बनाएँ</h2>
+<h3 class="sub">📷 कैमरा से QR स्कैन</h3>
+<video id="qrVideo" playsinline muted style="display:none"></video>
+<div class="row"><button type="button" class="btn" id="qrCamStart">📷 कैमरा चालू करके स्कैन करें</button><button type="button" class="btn red" id="qrCamStop" disabled>⏹️ कैमरा बंद करें</button></div>
+<h3 class="sub">🖼️ फ़ोटो / स्क्रीनशॉट से QR पढ़ें</h3>
+<input type="file" id="qrFile" accept="image/*">
+<div class="qrresult" id="qrResult" style="display:none"></div>
+<h3 class="sub">✍️ अपना QR बनाएँ (लिंक / टेक्स्ट / UPI)</h3>
+<label>लिंक या टेक्स्ट लिखें</label>
+<input type="text" id="qrText" placeholder="जैसे: https://thetechnicalserver.github.io/tools/">
+<button type="button" class="btn blue" id="qrMake">🔳 QR बनाएँ</button>
+<div id="qrOut" style="text-align:center;margin-top:14px"></div>
+<button type="button" class="btn" id="qrDownload" disabled>⬇️ QR फ़ोटो डाउनलोड करें</button>
+<p class="info">QR स्कैन आपके फ़ोन में ही होता है — कैमरा/फ़ोटो कहीं अपलोड नहीं होता। कैमरा अनुमति (permission) माँगे तो Allow करें।</p>
+</section>
+
 <!-- UTILS -->
 <section id="tab-utils" style="display:none">
 <h2 class="sec dark">🧰 अन्य टूल्स — कन्वर्टर, DPI, Base64, वॉटरमार्क, कोलाज, डॉक्यूमेंट</h2>
@@ -396,14 +431,17 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223d">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223e">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
+<div id="camModal"><div class="box"><h3 style="margin-top:0">📸 कैमरा — फ़ोटो खींचें</h3><video id="camVideo" playsinline muted></video><p class="info" id="camInfo"></p><div class="row"><button type="button" class="btn" id="camShot">📸 फ़ोटो खींचें</button><button type="button" class="btn red" id="camClose">✖️ बंद करें</button></div><div class="row"><button type="button" class="chipbtn" id="camFlip">🔄 कैमरा बदलें (आगे/पीछे)</button></div></div></div>
 <div id="printArea"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -553,7 +591,7 @@ $("mainTabs").querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{
   $("mainTabs").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
   const t=b.dataset.tab;
-  ["photo","sheet","pdf","batch","utils"].forEach(k=>{
+  ["photo","sheet","pdf","batch","qr","utils"].forEach(k=>{
     $("tab-"+k).style.display=(t===k||(t==="sign"&&k==="photo"))?"":"none";});
   if(t==="sign"||t==="photo"){
     mode=t;
@@ -1763,5 +1801,78 @@ $("featherRange").oninput=()=>{
     crop.st.cutout=featherAlpha(imgToCanvas(crop.st.cutoutOrig),+$("featherRange").value);
     crop.draw();}
 };
+
+/* ---------- tool home / alag page routing ---------- */
+function openTool(t){const b=document.querySelector('#mainTabs button[data-tab="'+t+'"]');if(!b)return;
+  $("toolHome").style.display="none";$("backHome").style.display="";b.click();
+  try{history.replaceState(null,"","#"+t);}catch(e){}
+  window.scrollTo({top:0,behavior:"smooth"});}
+document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>openTool(c.dataset.open));
+$("backHome").onclick=()=>{["photo","sheet","pdf","batch","qr","utils"].forEach(k=>$("tab-"+k).style.display="none");
+  $("toolHome").style.display="";$("backHome").style.display="none";stopQrCam();
+  try{history.replaceState(null,"","#");}catch(e){}window.scrollTo({top:0,behavior:"smooth"});};
+(function(){const h=(location.hash||"").replace("#","");if(["photo","sign","sheet","pdf","batch","qr","utils"].includes(h))openTool(h);})();
+
+/* ---------- camera direct photo ---------- */
+let camStream=null,camFacing="environment";
+async function startCam(){stopCam();$("camInfo").textContent="कैमरा खुल रहा है… अनुमति माँगे तो Allow करें।";
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false});
+    $("camVideo").srcObject=camStream;await $("camVideo").play();$("camInfo").textContent="✅ कैमरा चालू है — फ़ोटो खींचें दबाएँ।";}
+  catch(e){$("camInfo").innerHTML="❌ कैमरा नहीं खुला ("+e.name+")। ब्राउज़र में कैमरा अनुमति Allow करें, या नीचे वाले कैमरा बटन से फ़ोटो चुनें।";}}
+function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}}
+$("camOpen").onclick=()=>{$("camModal").style.display="block";startCam();};
+$("camClose").onclick=()=>{stopCam();$("camModal").style.display="none";};
+$("camFlip").onclick=()=>{camFacing=camFacing==="environment"?"user":"environment";startCam();};
+$("camShot").onclick=()=>{const v=$("camVideo");if(!v.videoWidth){$("camInfo").textContent="कैमरा अभी तैयार नहीं — एक पल रुकें।";return;}
+  const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext("2d").drawImage(v,0,0);
+  c.toBlob(b=>{if(!b)return;const f=new File([b],"camera-photo.jpg",{type:"image/jpeg"});
+    stopCam();$("camModal").style.display="none";loadCropFile(f);},"image/jpeg",0.95);};
+
+/* ---------- QR scan + make ---------- */
+let qrStream=null,qrTimer=null;
+function showQr(text){const r=$("qrResult");r.style.display="";
+  const isUrl=/^https?:\/\//i.test(text);
+  r.innerHTML="✅ QR में मिला:<br><b></b>"+(isUrl?'<br><a target="_blank" rel="noopener">🔗 लिंक खोलें</a>':"")+'<br><button type="button" class="chipbtn" id="qrCopy">📋 कॉपी करें</button>';
+  r.querySelector("b").textContent=text;
+  if(isUrl)r.querySelector("a").href=text;
+  $("qrCopy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>$("qrCopy").textContent="✅ कॉपी हो गया");}
+function decodeQrCanvas(c){if(typeof jsQR==="undefined")return null;
+  const d=c.getContext("2d").getImageData(0,0,c.width,c.height);
+  const res=jsQR(d.data,c.width,c.height);return res?res.data:null;}
+function stopQrCam(){if(qrTimer){clearInterval(qrTimer);qrTimer=null;}
+  if(qrStream){qrStream.getTracks().forEach(t=>t.stop());qrStream=null;}
+  $("qrVideo").style.display="none";$("qrCamStop").disabled=true;$("qrCamStart").disabled=false;}
+$("qrCamStop").onclick=stopQrCam;
+$("qrCamStart").onclick=async()=>{try{
+  qrStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
+  const v=$("qrVideo");v.srcObject=qrStream;v.style.display="";await v.play();
+  $("qrCamStop").disabled=false;$("qrCamStart").disabled=true;
+  const c=document.createElement("canvas");
+  qrTimer=setInterval(()=>{if(!v.videoWidth)return;
+    c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);
+    const t=decodeQrCanvas(c);if(t){stopQrCam();showQr(t);}},350);
+ }catch(e){alert("कैमरा नहीं खुला ("+e.name+") — अनुमति Allow करें या फ़ोटो से QR पढ़ें।");}};
+$("qrFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");
+    const sc=Math.min(1,1600/Math.max(img.width,img.height));
+    c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    const t=decodeQrCanvas(c);
+    if(t)showQr(t);else{$("qrResult").style.display="";$("qrResult").textContent="❌ इस फ़ोटो में QR नहीं मिला — साफ़/बड़ी फ़ोटो से फिर कोशिश करें।";}
+    URL.revokeObjectURL(img.src);};
+  img.src=URL.createObjectURL(f);};
+$("qrMake").onclick=()=>{const t=$("qrText").value.trim();if(!t){alert("पहले लिंक/टेक्स्ट लिखें।");return;}
+  if(typeof QRCode==="undefined"){alert("QR लाइब्रेरी लोड नहीं हुई — इंटरनेट जाँचकर पेज फिर खोलें।");return;}
+  $("qrOut").innerHTML="";new QRCode($("qrOut"),{text:t,width:280,height:280,correctLevel:QRCode.CorrectLevel.M});
+  $("qrDownload").disabled=false;};
+$("qrDownload").onclick=()=>{const img=$("qrOut").querySelector("img"),cv=$("qrOut").querySelector("canvas");
+  const a=document.createElement("a");a.download="my-qr.png";
+  a.href=cv?cv.toDataURL("image/png"):(img?img.src:"");if(a.href)a.click();};
+
+/* ---------- mazbooti: error dikhao, chup mat raho ---------- */
+addEventListener("error",e=>{console.error(e.message);});
+if("serviceWorker" in navigator){let reloaded=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload();}});}
 </script>
 </body></html>

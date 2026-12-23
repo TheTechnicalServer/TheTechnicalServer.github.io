@@ -15,8 +15,11 @@
       "instagram_post": "https://www.instagram.com/p/DgydGYXD4La/",
       "last_date": "2027-01-10",
       "last_date_time": "10 Jan 2027",
+      "login_url": "https://apply.upprpb.in/",
       "notification_date": "2026-12-10",
       "notification_no": "Adv. PRPB-B (Constable Cadre)-18/2026",
+      "notification_url": "https://uppbpb.gov.in/Home/Notice",
+      "official_website": "https://uppbpb.gov.in/",
       "organisation": "Uttar Pradesh Police Recruitment & Promotion Board (UPPRPB)",
       "posts": 2954,
       "qualification": "Class 12 (Intermediate) pass from a recognised board.",
@@ -24,10 +27,7 @@
       "selection": "Written exam (300 marks, 150 objective questions) + Document verification + PST / PET",
       "source": "uppbpb.gov.in",
       "title": "UP Police Constable 2026-27",
-      "title_hi": "यूपी पुलिस कांस्टेबल 2026-27",
-      "official_website": "https://uppbpb.gov.in/",
-      "notification_url": "https://uppbpb.gov.in/Home/Notice",
-      "login_url": "https://apply.upprpb.in/"
+      "title_hi": "यूपी पुलिस कांस्टेबल 2026-27"
     },
     {
       "added_date": "2026-12-06",
@@ -40,8 +40,11 @@
       "instagram_post": "https://www.instagram.com/p/DgmwADUjxVq/",
       "last_date": "2026-12-24",
       "last_date_time": "24 Dec 2026, 6:00 PM",
+      "login_url": "https://ibpsreg.ibps.in/rbiocsgaug26/",
       "notification_date": "2026-12-04",
       "notification_no": "RBISB/DA/03/2026-27",
+      "notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DARODR04122026A37D848FD2444868BB31132061902C99.PDF",
+      "official_website": "https://www.rbi.org.in/",
       "organisation": "Reserve Bank of India (RBI)",
       "posts": 40,
       "qualification": "Graduation in any discipline with minimum 55% marks (45% for SC/ST/PwBD) OR Post-Graduation in any discipline with pass marks.",
@@ -49,10 +52,7 @@
       "selection": "Online exam (18 Jan 2027) + Group Activities & Interview",
       "source": "rbi.org.in",
       "title": "RBI Grade A Officer 2026",
-      "title_hi": "आरबीआई ग्रेड A अधिकारी 2026",
-      "official_website": "https://www.rbi.org.in/",
-      "notification_url": "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/DARODR04122026A37D848FD2444868BB31132061902C99.PDF",
-      "login_url": "https://ibpsreg.ibps.in/rbiocsgaug26/"
+      "title_hi": "आरबीआई ग्रेड A अधिकारी 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -67,6 +67,8 @@
       "last_date_time": "24 Dec 2026, 6:00 PM (EXTENDED, pehle 22 Dec thi)",
       "notification_date": "2026-12-02",
       "notification_no": "Examination Notice No. 3/2027 NDA-I",
+      "notification_url": "https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
+      "official_website": "https://upsc.gov.in/",
       "organisation": "Union Public Service Commission (UPSC)",
       "posts": 394,
       "qualification": "Class 12 (10+2) pass — any stream for Army wing; Physics, Chemistry & Mathematics for Navy / Air Force wings and Naval Academy. Appearing candidates can apply.",
@@ -74,9 +76,7 @@
       "selection": "Written exam (11 Apr 2027) + SSB Interview (900 marks)",
       "source": "upsc.gov.in",
       "title": "UPSC NDA & NA (I) 2027",
-      "title_hi": "यूपीएससी NDA और NA (I) 2027",
-      "notification_url": "https://upsc.gov.in/uploads/2026/09/Notif-NDANA-I-27-Engl-02122027.pdf",
-      "official_website": "https://upsc.gov.in/"
+      "title_hi": "यूपीएससी NDA और NA (I) 2027"
     },
     {
       "added_date": "2026-12-06",
@@ -91,6 +91,8 @@
       "last_date_time": "24 Dec 2026, 6:00 PM (EXTENDED, pehle 22 Dec thi)",
       "notification_date": "2026-12-02",
       "notification_no": "Examination Notice No. 4/2027-CDS-I",
+      "notification_url": "https://www.upsc.gov.in/latest-updates/examinations/22911/",
+      "official_website": "https://upsc.gov.in/",
       "organisation": "Union Public Service Commission (UPSC)",
       "posts": 451,
       "qualification": "Graduation from a recognised university (IMA/OTA). Engineering degree or B.Sc. with Physics for INA. Graduation with Physics & Mathematics at 10+2, or B.E., for AFA. Final-year students can apply.",
@@ -98,9 +100,7 @@
       "selection": "Written exam (11 Apr 2027) + SSB Interview + Medical",
       "source": "upsc.gov.in",
       "title": "UPSC CDS (I) 2027",
-      "title_hi": "यूपीएससी CDS (I) 2027",
-      "notification_url": "https://www.upsc.gov.in/latest-updates/examinations/22911/",
-      "official_website": "https://upsc.gov.in/"
+      "title_hi": "यूपीएससी CDS (I) 2027"
     },
     {
       "added_date": "2026-12-06",
@@ -115,6 +115,7 @@
       "last_date_time": "11 Dec 2026",
       "notification_date": "2026-11-06",
       "notification_no": "RRC/NR/03/2026/Act Apprentice",
+      "official_website": "https://www.rrcnr.org/",
       "organisation": "Railway Recruitment Cell, Northern Railway",
       "posts": 4651,
       "qualification": "Class 10th pass with minimum 50% marks + ITI in the relevant trade.",
@@ -122,8 +123,7 @@
       "selection": "Merit only — NO exam",
       "source": "rrcnr.org",
       "title": "RRC Northern Railway Apprentice 2026",
-      "title_hi": "उत्तर रेलवे अपरेंटिस 2026",
-      "official_website": "https://www.rrcnr.org/"
+      "title_hi": "उत्तर रेलवे अपरेंटिस 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -136,8 +136,11 @@
       "instagram_post": "https://www.instagram.com/p/DgnOubEj79b/",
       "last_date": "2027-01-04",
       "last_date_time": "4 Jan 2027",
+      "login_url": "https://apply.upprpb.in/",
       "notification_date": "2026-12-04",
       "notification_no": "Adv. PRPB-B (SI Cadre)-25/2026",
+      "notification_url": "https://uppbpb.gov.in/Home/Notice",
+      "official_website": "https://uppbpb.gov.in/",
       "organisation": "Uttar Pradesh Police Recruitment & Promotion Board (UPPRPB)",
       "posts": 1668,
       "qualification": "Graduation from a recognised university (any discipline).",
@@ -145,10 +148,7 @@
       "selection": "Written exam + PET / PST + Document verification",
       "source": "uppbpb.gov.in",
       "title": "UP Police Sub-Inspector (SI) 2026",
-      "title_hi": "यूपी पुलिस सब-इंस्पेक्टर 2026",
-      "official_website": "https://uppbpb.gov.in/",
-      "notification_url": "https://uppbpb.gov.in/Home/Notice",
-      "login_url": "https://apply.upprpb.in/"
+      "title_hi": "यूपी पुलिस सब-इंस्पेक्टर 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -163,6 +163,8 @@
       "last_date_time": "11 Dec 2026, 11:59 PM",
       "notification_date": "2026-11-12",
       "notification_no": "Advt. 06/2026",
+      "notification_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts_1.pdf",
+      "official_website": "https://dsssb.delhi.gov.in/",
       "organisation": "Delhi Subordinate Services Selection Board (DSSSB)",
       "posts": 1260,
       "qualification": "JE (Electrical): Degree / Diploma in Electrical Engineering. MTS: Class 10th (Matric) pass.",
@@ -170,9 +172,7 @@
       "selection": "Written exam (One Tier / Two Tier as per post)",
       "source": "dsssb.delhi.gov.in",
       "title": "DSSSB MTS & JE (Electrical) 2026",
-      "title_hi": "डीएसएसएसबी MTS और JE 2026",
-      "notification_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/final_advt_06_2026_j_e_electrical_mts_1.pdf",
-      "official_website": "https://dsssb.delhi.gov.in/"
+      "title_hi": "डीएसएसएसबी MTS और JE 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -187,6 +187,7 @@
       "last_date_time": "14 Dec 2026, 11:59 PM",
       "notification_date": "2026-11-03",
       "notification_no": "Technical & Tradesman Recruitment Rally 2026",
+      "official_website": "https://www.assamrifles.gov.in/",
       "organisation": "Assam Rifles",
       "posts": 354,
       "qualification": "Class 10th / 12th pass + ITI / Diploma as per trade.",
@@ -194,8 +195,7 @@
       "selection": "Rally (PET / PST) from 18 Jan 2027 + Written exam + Medical",
       "source": "assamrifles.gov.in",
       "title": "Assam Rifles Technical & Tradesman 2026",
-      "title_hi": "असम राइफल्स टेक्निकल और ट्रेड्समैन 2026",
-      "official_website": "https://www.assamrifles.gov.in/"
+      "title_hi": "असम राइफल्स टेक्निकल और ट्रेड्समैन 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -210,6 +210,7 @@
       "last_date_time": "18 Dec 2026, 11:30 PM (Extended)",
       "notification_date": null,
       "notification_no": "AFCAT 01/2027",
+      "official_website": "https://afcat.edcil.co.in/",
       "organisation": "Indian Air Force",
       "posts": 284,
       "qualification": "Graduation (any discipline) for Ground Duty; B.E. / B.Tech or 10+2 with Physics & Maths + Graduation for Flying Branch — as per notification.",
@@ -217,8 +218,7 @@
       "selection": "Written exam (31 Jan 2027) + AFSB Interview + Medical",
       "source": "afcat.edcil.co.in",
       "title": "Air Force AFCAT 01/2027 — Commissioned Officer",
-      "title_hi": "वायु सेना AFCAT 01/2027",
-      "official_website": "https://afcat.edcil.co.in/"
+      "title_hi": "वायु सेना AFCAT 01/2027"
     },
     {
       "added_date": "2026-12-06",
@@ -233,6 +233,8 @@
       "last_date_time": "20 Dec 2026 (Extended — Addendum 3, 11 Dec 2026)",
       "notification_date": "2026-11-12",
       "notification_no": "Advt. HRM/MT/M/2026-27/05",
+      "notification_url": "http://eximbankindia.in/sites/default/files/2026-11/MT%20%20M%20Recruitment%20Advertisement%2012-11-2026.pdf",
+      "official_website": "https://www.eximbankindia.in/",
       "organisation": "Export-Import Bank of India (Exim Bank)",
       "posts": 120,
       "qualification": "Graduation / Post-Graduation as per post — check notification. (MT 90 + Manager MM-II 30 posts)",
@@ -240,9 +242,7 @@
       "selection": "Written exam + Interview",
       "source": "eximbankindia.in",
       "title": "Exim Bank Management Trainee & Manager 2026",
-      "title_hi": "एक्सिम बैंक MT और मैनेजर 2026",
-      "notification_url": "http://eximbankindia.in/sites/default/files/2026-11/MT%20%20M%20Recruitment%20Advertisement%2012-11-2026.pdf",
-      "official_website": "https://www.eximbankindia.in/"
+      "title_hi": "एक्सिम बैंक MT और मैनेजर 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -255,8 +255,11 @@
       "instagram_post": "https://www.instagram.com/p/DgnO0oTD2hF/",
       "last_date": "2026-12-31",
       "last_date_time": "31 Dec 2026 (fee by 30 Dec 2026)",
+      "login_url": "https://bpsconline.bihar.gov.in/candidate/login",
       "notification_date": "2026-11-26",
       "notification_no": "Advt. 16/2026",
+      "notification_url": "https://bpsc.bihar.gov.in/advertisement/",
+      "official_website": "https://bpsc.bihar.gov.in/",
       "organisation": "Bihar Public Service Commission (BPSC)",
       "posts": 935,
       "qualification": "Graduation from a recognised university.",
@@ -264,10 +267,7 @@
       "selection": "Prelims + Mains + Interview",
       "source": "bpsc.bihar.gov.in",
       "title": "BPSC Assistant Education Development Officer (AEDO) 2026",
-      "title_hi": "बीपीएससी सहायक शिक्षा विकास अधिकारी 2026",
-      "notification_url": "https://bpsc.bihar.gov.in/advertisement/",
-      "official_website": "https://bpsc.bihar.gov.in/",
-      "login_url": "https://bpsconline.bihar.gov.in/candidate/login"
+      "title_hi": "बीपीएससी सहायक शिक्षा विकास अधिकारी 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -284,8 +284,11 @@
       "instagram_post": "https://www.instagram.com/p/DgsYH3XEwfa/",
       "last_date": "2026-12-21",
       "last_date_time": "21 Dec 2026",
+      "login_url": "https://otr.pariksha.nic.in",
       "notification_date": "2026-11-20",
       "notification_no": "Advt. A-6/E-1/2026",
+      "notification_url": "https://uppsc.up.nic.in/OuterPages/View_Advertisement.aspx?ID=406&flag=E",
+      "official_website": "https://uppsc.up.nic.in/",
       "organisation": "Uttar Pradesh Public Service Commission (UPPSC)",
       "posts": 365,
       "qualification": "LLB from a recognised university + enrolled advocate with 1 year practice.",
@@ -293,10 +296,7 @@
       "selection": "Prelims + Mains + Interview",
       "source": "uppsc.up.nic.in",
       "title": "UPPSC PCS-J Civil Judge (Junior Division) 2026",
-      "title_hi": "यूपीपीएससी PCS-J सिविल जज 2026",
-      "notification_url": "https://uppsc.up.nic.in/OuterPages/View_Advertisement.aspx?ID=406&flag=E",
-      "login_url": "https://otr.pariksha.nic.in",
-      "official_website": "https://uppsc.up.nic.in/"
+      "title_hi": "यूपीपीएससी PCS-J सिविल जज 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -315,6 +315,8 @@
       "last_date_time": "28 Dec 2026, 11:45 PM",
       "notification_date": "2026-11-23",
       "notification_no": "Advt. 02/2026 + 03/2026",
+      "notification_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
+      "official_website": "https://careers.bhel.in/",
       "organisation": "Bharat Heavy Electricals Limited (BHEL)",
       "posts": 415,
       "qualification": "Engineer / Executive Trainee: Engineering degree in relevant discipline. Supervisor Trainee: Diploma in relevant discipline. (200 + 215 posts)",
@@ -322,9 +324,7 @@
       "selection": "Written exam (27 Jan 2027) + Interview",
       "source": "careers.bhel.in",
       "title": "BHEL Engineer / Executive & Supervisor Trainee 2026-27",
-      "title_hi": "BHEL ट्रेनी 2026-27",
-      "official_website": "https://careers.bhel.in/",
-      "notification_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf"
+      "title_hi": "BHEL ट्रेनी 2026-27"
     },
     {
       "added_date": "2026-12-06",
@@ -339,6 +339,8 @@
       "last_date_time": "11 Dec 2026",
       "notification_date": "2026-11-20",
       "notification_no": "Advt. 8/Grade 'A' and 'B'/2026-27",
+      "notification_url": "https://www.sidbi.in/en/careers/careerarchived/careerdetails/recruitment_of_officers_in_grade_a_and_grade_b_general_and_specialist_stream_05_11_2026",
+      "official_website": "https://www.sidbi.in/",
       "organisation": "Small Industries Development Bank of India (SIDBI)",
       "posts": 68,
       "qualification": "Graduation with 60% marks, or CA / CS / CMA / CFA / MBA / PGDM. (Grade A General 53 + Systems/IT 5 + Legal 3 + Hindi 2; Grade B Legal 3 + Systems/IT 1 + Hindi 1)",
@@ -346,9 +348,7 @@
       "selection": "Phase I & II Online Exam (27 Dec 2026, tentative) + Interview (Feb 2027, tentative)",
       "source": "sidbi.in",
       "title": "SIDBI Grade A & B Officers 2026-27",
-      "title_hi": "सिडबी ग्रेड A और B 2026-27",
-      "notification_url": "https://www.sidbi.in/en/careers/careerarchived/careerdetails/recruitment_of_officers_in_grade_a_and_grade_b_general_and_specialist_stream_05_11_2026",
-      "official_website": "https://www.sidbi.in/"
+      "title_hi": "सिडबी ग्रेड A और B 2026-27"
     },
     {
       "added_date": "2026-12-06",
@@ -367,6 +367,7 @@
       "last_date_time": "20 Dec 2026",
       "notification_date": "2026-11-30",
       "notification_no": "Advt. CRPD/SCO/2026-27/32",
+      "official_website": "https://sbi.bank.in/",
       "organisation": "State Bank of India (SBI)",
       "posts": 21,
       "qualification": "Master's degree in Hindi with English as a subject + 1 year translation experience.",
@@ -374,8 +375,7 @@
       "selection": "Online test + Interview",
       "source": "sbi.bank.in",
       "title": "SBI Specialist Cadre Officer — Rajbhasha Adhikari 2026",
-      "title_hi": "एसबीआई राजभाषा अधिकारी 2026",
-      "official_website": "https://sbi.bank.in/"
+      "title_hi": "एसबीआई राजभाषा अधिकारी 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -388,8 +388,10 @@
       "instagram_post": "https://www.instagram.com/p/DgqO6q-AvPu/",
       "last_date": "2026-12-12",
       "last_date_time": "12 Dec 2026",
+      "login_url": "https://nats.education.gov.in/student_register.php",
       "notification_date": null,
       "notification_no": "Advt. PL/HR/ESTB/APPR (2026) — extended from 5 Dec 2026",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "organisation": "Indian Oil Corporation Limited (IOCL) — Pipelines Division",
       "posts": 500,
       "qualification": "Class 12th / ITI / Diploma / Graduation as per trade.",
@@ -397,9 +399,7 @@
       "selection": "Merit only — NO exam",
       "source": "iocl.com",
       "title": "IOCL Pipelines Division Apprentice 2026",
-      "title_hi": "आईओसीएल पाइपलाइन्स अपरेंटिस 2026",
-      "login_url": "https://nats.education.gov.in/student_register.php",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title_hi": "आईओसीएल पाइपलाइन्स अपरेंटिस 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -412,8 +412,11 @@
       "instagram_post": "https://www.instagram.com/p/DgqPEUdArE1/",
       "last_date": "2026-12-12",
       "last_date_time": "12 Dec 2026, 5:00 PM",
+      "login_url": "https://nats.education.gov.in/student_register.php",
       "notification_date": null,
       "notification_no": "Advt. IOCL/MKTG/ER/APPR/2026-27",
+      "notification_url": "https://iocl.com/admin/img/Apprenticeships/Files/63db2afaa13e47c28e10030d5da6b525.pdf",
+      "official_website": "https://iocl.com/apprenticeships",
       "organisation": "Indian Oil Corporation Limited (IOCL) — Marketing Division, Eastern Region",
       "posts": 409,
       "qualification": "Class 12th / ITI / Diploma / Graduation as per trade.",
@@ -421,10 +424,7 @@
       "selection": "Merit only — NO exam",
       "source": "iocl.com",
       "title": "IOCL Marketing Division (Eastern Region) Apprentice 2026",
-      "title_hi": "आईओसीएल मार्केटिंग (पूर्वी क्षेत्र) अपरेंटिस 2026",
-      "notification_url": "https://iocl.com/admin/img/Apprenticeships/Files/63db2afaa13e47c28e10030d5da6b525.pdf",
-      "login_url": "https://nats.education.gov.in/student_register.php",
-      "official_website": "https://iocl.com/apprenticeships"
+      "title_hi": "आईओसीएल मार्केटिंग (पूर्वी क्षेत्र) अपरेंटिस 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -439,6 +439,8 @@
       "last_date_time": "7 Dec 2026, 11:59 PM",
       "notification_date": null,
       "notification_no": "Advt. BOB/HRM/REC/ADVT/2026/20 — extended from 24 Nov 2026",
+      "notification_url": "https://bankofbaroda.bank.in/career/current-opportunities/wealth-management-services-department-bob-hrm-rec-advt-2026-20",
+      "official_website": "https://www.bankofbaroda.bank.in/",
       "organisation": "Bank of Baroda",
       "posts": 837,
       "qualification": "Graduation + relevant experience as per post.",
@@ -446,9 +448,7 @@
       "selection": "Shortlisting + Interview",
       "source": "bankofbaroda.bank.in",
       "title": "Bank of Baroda Wealth Management Services 2026 (Contractual, 5 Years)",
-      "title_hi": "बैंक ऑफ बड़ौदा वेल्थ मैनेजमेंट 2026 (संविदा)",
-      "notification_url": "https://bankofbaroda.bank.in/career/current-opportunities/wealth-management-services-department-bob-hrm-rec-advt-2026-20",
-      "official_website": "https://www.bankofbaroda.bank.in/"
+      "title_hi": "बैंक ऑफ बड़ौदा वेल्थ मैनेजमेंट 2026 (संविदा)"
     },
     {
       "added_date": "2026-12-06",
@@ -461,8 +461,10 @@
       "instagram_post": "https://www.instagram.com/p/DgqqpDUggpq/",
       "last_date": "2026-12-31",
       "last_date_time": "31 Dec 2026, 11:59 PM (Extended)",
+      "login_url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx",
       "notification_date": "2026-11-11",
       "notification_no": "Technical Assistant (T-3) & Senior Technical Assistant (T-4) Exam 2026",
+      "official_website": "https://www.asrb.gov.in/",
       "organisation": "Agricultural Scientists Recruitment Board (ASRB) — ICAR",
       "posts": 1393,
       "qualification": "T-3 Technical Assistant: Bachelor's degree in relevant discipline. T-4 Senior Technical Assistant: Post-Graduation / Bachelor's as per functional group — check notification. (T-3 1,254 + T-4 139 posts)",
@@ -470,9 +472,7 @@
       "selection": "CBT (tentatively Feb 2027)",
       "source": "asrb.gov.in",
       "title": "ASRB ICAR Technical Assistant (T-3) & Senior Technical Assistant (T-4) 2026",
-      "title_hi": "ASRB ICAR टेक्निकल असिस्टेंट 2026",
-      "official_website": "https://www.asrb.gov.in/",
-      "login_url": "https://apps.cbexams.com/AsrbT3T4jkljReg2026/Default.aspx"
+      "title_hi": "ASRB ICAR टेक्निकल असिस्टेंट 2026"
     },
     {
       "added_date": "2026-12-06",
@@ -486,6 +486,8 @@
       "last_date_time": "6 Dec 2026 (LAST DATE TODAY)",
       "notification_date": "2026-11-04",
       "notification_no": "Advt. 01/2026 + 02/2026",
+      "notification_url": "https://vidhansabha.bihar.gov.in/pdf/recruitment/2026/Advertisment/Advertisemnt%20No-01-2026%20(Junior%20Secretariat%20Assistant).pdf",
+      "official_website": "https://vidhansabha.bihar.gov.in/",
       "organisation": "Bihar Vidhan Sabha (Bihar Legislative Assembly)",
       "posts": 20,
       "qualification": "JSA (15 posts): Class 12th pass. Office Attendant (5 posts): Class 10th pass.",
@@ -493,9 +495,7 @@
       "selection": "Written exam + Skill test as per post",
       "source": "vidhansabha.bihar.gov.in",
       "title": "Bihar Vidhan Sabha JSA & Office Attendant 2026",
-      "title_hi": "बिहार विधान सभा JSA और कार्यालय परिचारक 2026",
-      "notification_url": "https://vidhansabha.bihar.gov.in/pdf/recruitment/2026/Advertisment/Advertisemnt%20No-01-2026%20(Junior%20Secretariat%20Assistant).pdf",
-      "official_website": "https://vidhansabha.bihar.gov.in/"
+      "title_hi": "बिहार विधान सभा JSA और कार्यालय परिचारक 2026"
     },
     {
       "added_date": "2026-12-07",
@@ -508,8 +508,11 @@
       "instagram_post": "https://www.instagram.com/p/Dgu8-TqCfxR/",
       "last_date": "2027-01-06",
       "last_date_time": "6 Jan 2027, 11:59 PM",
+      "login_url": "https://apply.tnpscexams.in/otr",
       "notification_date": "2026-12-04",
       "notification_no": "Notification No. 14/2026, Advt. No. 750",
+      "notification_url": "https://tnpsc.gov.in/document/english/CTS%20-Non%20Interview-II%20English.pdf",
+      "official_website": "https://www.tnpsc.gov.in/",
       "organisation": "Tamil Nadu Public Service Commission (TNPSC)",
       "posts": 1166,
       "qualification": "B.E./B.Tech for Assistant Engineer posts; B.Sc. Chemistry for Tester (Chemical); degree per post — as per notification.",
@@ -517,10 +520,7 @@
       "selection": "Written exam (Paper I OMR + Paper II CBT) + certificate verification + counselling. No interview.",
       "source": "tnpsc.gov.in",
       "title": "TNPSC Combined Technical Services (Non-Interview Posts) – II 2026",
-      "title_hi": "TNPSC संयुक्त तकनीकी सेवा परीक्षा – II 2026",
-      "notification_url": "https://tnpsc.gov.in/document/english/CTS%20-Non%20Interview-II%20English.pdf",
-      "official_website": "https://www.tnpsc.gov.in/",
-      "login_url": "https://apply.tnpscexams.in/otr"
+      "title_hi": "TNPSC संयुक्त तकनीकी सेवा परीक्षा – II 2026"
     },
     {
       "added_date": "2026-12-08",
@@ -535,6 +535,7 @@
       "last_date_time": "21 Dec 2026, 11:59 PM (EXTENDED from 11 Dec 2026; no further extension)",
       "notification_date": "2026-11-10",
       "notification_no": "Notification No. 37/2026 (brief 13 Oct 2026, detailed 10 Nov 2026)",
+      "official_website": "https://psc.ap.gov.in/",
       "organisation": "Andhra Pradesh Public Service Commission (APPSC)",
       "posts": 720,
       "qualification": "Bachelor's Degree from a recognised university (post-specific requirements apply).",
@@ -542,8 +543,7 @@
       "selection": "Screening Test (21 Feb 2027) + Main Examination",
       "source": "psc.ap.gov.in",
       "title": "APPSC Group-II Services 2026",
-      "title_hi": "एपीपीएससी ग्रुप-2 2026",
-      "official_website": "https://psc.ap.gov.in/"
+      "title_hi": "एपीपीएससी ग्रुप-2 2026"
     },
     {
       "added_date": "2026-12-08",
@@ -556,8 +556,10 @@
       "instagram_post": "https://www.instagram.com/p/DgtPP8tDm27/",
       "last_date": "2026-12-20",
       "last_date_time": "20 Dec 2026, 5:00 PM",
+      "login_url": "https://nats.education.gov.in/student_register.php",
       "notification_date": "2026-12-04",
       "notification_no": "Advt. PR/P/Apprentice/61(2026-27)",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "organisation": "Indian Oil Corporation Ltd (IOCL)",
       "posts": 324,
       "qualification": "ITI / Diploma / B.Sc / B.Com / Class XII (trade-wise).",
@@ -565,9 +567,7 @@
       "selection": "Merit list + Document Verification",
       "source": "iocl.com",
       "title": "IOCL Panipat Refinery & Petrochemical Complex Apprentice 2026",
-      "title_hi": "आईओसीएल पानीपत रिफाइनरी अप्रेंटिस 2026",
-      "login_url": "https://nats.education.gov.in/student_register.php",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title_hi": "आईओसीएल पानीपत रिफाइनरी अप्रेंटिस 2026"
     },
     {
       "added_date": "2026-12-08",
@@ -586,6 +586,8 @@
       "last_date_time": "15 Dec 2026",
       "notification_date": "2026-11-30",
       "notification_no": "Lateral Recruitment 2026",
+      "notification_url": "https://www.punjabandsind.bank.in/system/uploads/recruitment/7932_2026113023010497554.pdf",
+      "official_website": "https://www.punjabandsind.bank.in/content/recruitment",
       "organisation": "Punjab & Sind Bank",
       "posts": 171,
       "qualification": "Graduation + relevant professional qualification & experience (post-wise).",
@@ -593,9 +595,7 @@
       "selection": "Written Exam + Shortlisting + Interview",
       "source": "punjabandsind.bank.in",
       "title": "Punjab & Sind Bank Specialist Officer (SO) 2026",
-      "title_hi": "पंजाब एंड सिंध बैंक स्पेशलिस्ट ऑफिसर 2026",
-      "notification_url": "https://www.punjabandsind.bank.in/system/uploads/recruitment/7932_2026113023010497554.pdf",
-      "official_website": "https://www.punjabandsind.bank.in/content/recruitment"
+      "title_hi": "पंजाब एंड सिंध बैंक स्पेशलिस्ट ऑफिसर 2026"
     },
     {
       "added_date": "2026-12-08",
@@ -608,8 +608,11 @@
       "instagram_post": "https://www.instagram.com/p/Dgtqp6ujlTo/",
       "last_date": "2026-12-26",
       "last_date_time": "26 Dec 2026 (NAPS registration by 21 Dec 2026; additional form 22–26 Dec 2026)",
+      "login_url": "https://www.apprenticeshipindia.gov.in/candidate-login",
       "notification_date": "2026-12-02",
       "notification_no": "Ref. JKB/HR/Rectt/2026-523",
+      "notification_url": "https://jkb.bank.in/sites/default/files/2026-12/Annexure-B.pdf",
+      "official_website": "https://jkb.bank.in/",
       "organisation": "Jammu & Kashmir Bank Ltd (J&K Bank)",
       "posts": 614,
       "qualification": "Graduation in any discipline; domicile of J&K or Ladakh.",
@@ -617,10 +620,7 @@
       "selection": "Merit (graduation marks) — no written exam",
       "source": "jkb.bank.in",
       "title": "J&K Bank Apprentice 2026",
-      "title_hi": "जम्मू और कश्मीर बैंक अप्रेंटिस 2026",
-      "official_website": "https://jkb.bank.in/",
-      "notification_url": "https://jkb.bank.in/sites/default/files/2026-12/Annexure-B.pdf",
-      "login_url": "https://www.apprenticeshipindia.gov.in/candidate-login"
+      "title_hi": "जम्मू और कश्मीर बैंक अप्रेंटिस 2026"
     },
     {
       "added_date": "2026-12-09",
@@ -633,8 +633,11 @@
       "instagram_post": "https://www.instagram.com/p/DgtPXMiDjAl/",
       "last_date": "2026-12-30",
       "last_date_time": "25 Dec 2026",
+      "login_url": "https://ukssscrecruitment.in/",
       "notification_date": "2026-11-17",
       "notification_no": "Advt. 84/2026",
+      "notification_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
+      "official_website": "https://sssc.uk.gov.in/",
       "organisation": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
       "posts": 1694,
       "qualification": "Intermediate (Class 12) for police posts; post-wise for others.",
@@ -642,10 +645,7 @@
       "selection": "PST + PET, then 100-mark offline written test (tentative 4 Apr 2027).",
       "source": "sssc.uk.gov.in",
       "title": "UKSSSC Constable & Other Posts 2026",
-      "title_hi": "यूके एसएसएससी कॉन्स्टेबल 2026",
-      "official_website": "https://sssc.uk.gov.in/",
-      "notification_url": "https://cdnbbsr.s3waas.gov.in/s34ffd0e19d2069412274bd3025b0e176c/uploads/2026/11/20261117947374675.pdf",
-      "login_url": "https://ukssscrecruitment.in/"
+      "title_hi": "यूके एसएसएससी कॉन्स्टेबल 2026"
     },
     {
       "added_date": "2026-12-09",
@@ -660,6 +660,8 @@
       "last_date_time": "1 Feb 2027 (Speed Post receipt; 8 Feb 2027 for remote areas)",
       "notification_date": "2026-12-03",
       "notification_no": "ESIC IMO Grade-II Recruitment 2026 (via UPSC Pratibha Setu)",
+      "notification_url": "https://dmd.esic.gov.in/recruitments/index/page:3",
+      "official_website": "https://www.esic.gov.in/",
       "organisation": "Employees' State Insurance Corporation (ESIC)",
       "posts": 871,
       "qualification": "MBBS degree recognised under IMC Act 1956 + compulsory rotating internship (completed or to be completed before appointment). Name MUST be in the CMSE-2025 list on UPSC Pratibha Setu Portal (764 candidates) as on closing date.",
@@ -667,9 +669,7 @@
       "selection": "Merit list on CMSE-2025 (UPSC) marks + Document Verification. NO exam, NO interview.",
       "source": "esic.gov.in",
       "title": "ESIC Insurance Medical Officer Grade-II 2026",
-      "title_hi": "ईएसआईसी बीमा चिकित्सा अधिकारी ग्रेड-II 2026",
-      "notification_url": "https://dmd.esic.gov.in/recruitments/index/page:3",
-      "official_website": "https://www.esic.gov.in/"
+      "title_hi": "ईएसआईसी बीमा चिकित्सा अधिकारी ग्रेड-II 2026"
     },
     {
       "added_date": "2026-12-09",
@@ -682,8 +682,11 @@
       "instagram_post": "https://www.instagram.com/p/Dgv0Hsjj1yC/",
       "last_date": "2026-12-28",
       "last_date_time": "28 Dec 2026",
+      "login_url": "https://bankappsweb.bankofbaroda.bank.in/Professional_Recruitment/",
       "notification_date": "2026-12-08",
       "notification_no": "Advt. No. BOB/HRM/REC/ADVT/2026/22",
+      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-08-08.pdf",
+      "official_website": "https://www.bankofbaroda.bank.in/",
       "organisation": "Bank of Baroda (BoB)",
       "posts": 105,
       "qualification": "Full-time B.E./B.Tech./M.E./M.Tech. in CS/IT/AI/Data Science/Data Engineering or MCA + min. 3 years experience in AI/ML/Gen AI/Data Science/Python (AI Engineer); ACS-ICSI + experience (Company Secretariat).",
@@ -691,10 +694,7 @@
       "selection": "Online test / psychometric test / group discussion / interview (as per notification).",
       "source": "bankofbaroda.bank.in",
       "title": "Bank of Baroda Manager – AI Engineer & Company Secretariat 2026",
-      "title_hi": "बैंक ऑफ बड़ौदा मैनेजर – एआई इंजीनियर 2026",
-      "official_website": "https://www.bankofbaroda.bank.in/",
-      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-08-08.pdf",
-      "login_url": "https://bankappsweb.bankofbaroda.bank.in/Professional_Recruitment/"
+      "title_hi": "बैंक ऑफ बड़ौदा मैनेजर – एआई इंजीनियर 2026"
     },
     {
       "added_date": "2026-12-09",
@@ -709,6 +709,8 @@
       "last_date_time": "Walk-in interviews 16, 17, 21, 22 & 23 Dec 2026 (last walk-in 23 Dec 2026)",
       "notification_date": "2026-12-02",
       "notification_no": "Advt. No. CSIR-CBRI Project Staff-07/2026",
+      "notification_url": "https://cbri.res.in/advt-no-csir-cbri-project-staff-07-2026/",
+      "official_website": "https://cbri.res.in/",
       "organisation": "CSIR-Central Building Research Institute (CBRI), Roorkee",
       "posts": 83,
       "qualification": "B.Arch / B.Sc / B.Tech / Diploma / ITI / M.Arch / M.E./M.Tech / M.Phil/Ph.D / M.Sc / MCA in relevant discipline (post-wise).",
@@ -716,9 +718,7 @@
       "selection": "Walk-in interview at CSIR-CBRI, Roorkee (report 8:00–10:00 AM on post-code date); selection committee may hold MCQ test + interview same day. Purely temporary, project-based — no right to regular employment.",
       "source": "cbri.res.in",
       "title": "CSIR-CBRI Project Staff Recruitment 2026 (Walk-in)",
-      "title_hi": "सीएसआईआर-सीबीआरआई प्रोजेक्ट स्टाफ भर्ती 2026",
-      "notification_url": "https://cbri.res.in/advt-no-csir-cbri-project-staff-07-2026/",
-      "official_website": "https://cbri.res.in/"
+      "title_hi": "सीएसआईआर-सीबीआरआई प्रोजेक्ट स्टाफ भर्ती 2026"
     },
     {
       "added_date": "2026-12-10",
@@ -731,8 +731,11 @@
       "instagram_post": "https://www.instagram.com/p/DgwPcd5j15-/",
       "last_date": "2026-12-26",
       "last_date_time": "26 Dec 2026, 5:00 PM",
+      "login_url": "https://intranet.nhpc.in/recruitapp2026/",
       "notification_date": "2026-11-24",
       "notification_no": "Advt. NH/Talent Acquisition/07/2026 (24 Nov 2026) + 09/2026 (25 Nov 2026)",
+      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795586047_7633.pdf",
+      "official_website": "https://www.nhpcindia.com/",
       "organisation": "NHPC Limited (Navratna PSU)",
       "posts": 250,
       "qualification": "Full-time regular B.E./B.Tech./B.Sc. (Engineering) with minimum 60% marks (50% SC/ST/PwBD) in relevant discipline + valid GATE 2025 or GATE 2026 score (Advt. 07); GATE 2026 only for Advt. 09.",
@@ -740,10 +743,7 @@
       "selection": "GATE score (75%) + Group Discussion (5%) + Personal Interview (20%). No written exam by NHPC.",
       "source": "nhpcindia.com",
       "title": "NHPC Trainee Engineer & Trainee Officer 2026",
-      "title_hi": "एनएचपीसी ट्रेनी इंजीनियर और ट्रेनी ऑफिसर 2026",
-      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795586047_7633.pdf",
-      "official_website": "https://www.nhpcindia.com/",
-      "login_url": "https://intranet.nhpc.in/recruitapp2026/"
+      "title_hi": "एनएचपीसी ट्रेनी इंजीनियर और ट्रेनी ऑफिसर 2026"
     },
     {
       "added_date": "2026-12-10",
@@ -756,8 +756,11 @@
       "instagram_post": "https://www.instagram.com/p/DgwPju_j8FH/",
       "last_date": "2026-12-27",
       "last_date_time": "27 Dec 2026, 3:00 PM",
+      "login_url": "https://psc.wb.gov.in/",
       "notification_date": "2026-11-30",
       "notification_no": "Advt. No. 23/2024",
+      "notification_url": "https://psc.wb.gov.in/notification_announcement.jsp",
+      "official_website": "https://psc.wb.gov.in/",
       "organisation": "West Bengal Public Service Commission (WBPSC)",
       "posts": 270,
       "qualification": "Madhyamik Examination (WB Board or equivalent) + 1-year Certificate Course in Prani Sampad Bikash Prashikshan (Board of Veterinary Education, WB or equivalent); physically fit, capable of hard work & cycling; knowledge of Bengali or Nepali (spoken & written).",
@@ -765,10 +768,7 @@
       "selection": "Written examination (date to be notified on WBPSC website).",
       "source": "psc.wb.gov.in",
       "title": "WBPSC Livestock Development Assistant (LDA) 2026",
-      "title_hi": "डब्ल्यूबीपीएससी पशुधन विकास सहायक (एलडीए) 2026",
-      "notification_url": "https://psc.wb.gov.in/notification_announcement.jsp",
-      "official_website": "https://psc.wb.gov.in/",
-      "login_url": "https://psc.wb.gov.in/"
+      "title_hi": "डब्ल्यूबीपीएससी पशुधन विकास सहायक (एलडीए) 2026"
     },
     {
       "added_date": "2026-12-10",
@@ -781,8 +781,11 @@
       "instagram_post": "https://www.instagram.com/p/Dgxmamkk4Lz/",
       "last_date": "2026-12-26",
       "last_date_time": "26 Dec 2026, 5:00 PM",
+      "login_url": "https://intranet.nhpc.in/recruitapp2026/",
       "notification_date": "2026-11-25",
       "notification_no": "Advt. NH/Talent Acquisition/08/2026 (25 Nov 2026)",
+      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795585942_2973.pdf",
+      "official_website": "https://www.nhpcindia.com/",
       "organisation": "NHPC Limited (Navratna PSU)",
       "posts": 41,
       "qualification": "TO (HR): full-time 2-yr PG Degree/Diploma in Management (HR) / MSW (PM&IR) / MHROD / MBA-HR, 60% + valid UGC NET June 2026 (Subject Code 55). TO (PR): full-time 2-yr PG in Communication / Mass Communication / Journalism / PR, 60% + UGC NET June 2026 (Subject Code 63). TO (Law): LLB (3-yr professional or 5-yr integrated), 60% + CLAT (PG) 2026 score.",
@@ -790,10 +793,7 @@
       "selection": "UGC NET June 2026 / CLAT (PG) 2026 score (75%) + Group Discussion (5%) + Personal Interview (20%). No written exam by NHPC. Only UGC NET June 2026 / CLAT (PG) 2026 scores valid.",
       "source": "nhpcindia.com",
       "title": "NHPC Trainee Officer (HR/PR/Law) 2026",
-      "title_hi": "एनएचपीसी ट्रेनी ऑफिसर (एचआर/पीआर/लॉ) 2026",
-      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1795585942_2973.pdf",
-      "official_website": "https://www.nhpcindia.com/",
-      "login_url": "https://intranet.nhpc.in/recruitapp2026/"
+      "title_hi": "एनएचपीसी ट्रेनी ऑफिसर (एचआर/पीआर/लॉ) 2026"
     },
     {
       "added_date": "2026-12-10",
@@ -806,8 +806,11 @@
       "instagram_post": "https://www.instagram.com/p/DgyA5Nlk8wd/",
       "last_date": "2026-12-24",
       "last_date_time": "24 Dec 2026, 6:00 PM",
+      "login_url": "https://www.thdc.co.in/en/career/new-job-opening",
       "notification_date": "2026-11-25",
       "notification_no": "Advt. No. 09/2026 (25 Nov 2026)",
+      "notification_url": "https://thdc.co.in/sites/default/files/career/ENGAGEMENT_OF_FIELD_ENGINEER_FIELD%20OFFICER_VARIOUS_DISCIPLINE_ON_FIXED_TENURE.pdf",
+      "official_website": "https://www.thdc.co.in/",
       "organisation": "THDC India Limited (THDCIL) — Mini Ratna Schedule 'A' PSU",
       "posts": 13,
       "qualification": "Field Officer (Law): full-time Law degree, 60% (or 5-yr integrated Law, 60%) + 1 yr experience. Field Engineer (Safety): B.E./B.Tech + PG Diploma in Industrial Safety, 60% + 1 yr experience. Field Engineer (Structural / Geo-Technical): B.E./B.Tech in relevant discipline, 60%. No experience needed for Structural & Geo-Technical.",
@@ -815,10 +818,7 @@
       "selection": "Shortlisting on marks & experience + Personal Interview (100 marks). No written exam.",
       "source": "thdc.co.in",
       "title": "THDCIL Field Engineer & Field Officer (Level-I) 2026",
-      "title_hi": "टीएचडीसीआईएल फील्ड इंजीनियर और फील्ड ऑफिसर (लेवल-I) 2026",
-      "official_website": "https://www.thdc.co.in/",
-      "notification_url": "https://thdc.co.in/sites/default/files/career/ENGAGEMENT_OF_FIELD_ENGINEER_FIELD%20OFFICER_VARIOUS_DISCIPLINE_ON_FIXED_TENURE.pdf",
-      "login_url": "https://www.thdc.co.in/en/career/new-job-opening"
+      "title_hi": "टीएचडीसीआईएल फील्ड इंजीनियर और फील्ड ऑफिसर (लेवल-I) 2026"
     },
     {
       "added_date": "2026-12-11",
@@ -831,8 +831,11 @@
       "instagram_post": "https://www.instagram.com/p/Dgy7_eqj3UN/",
       "last_date": "2027-01-12",
       "last_date_time": "12 Jan 2027",
+      "login_url": "https://barcocesexam.in/engineering/index.html",
       "notification_date": "2026-12-07",
       "notification_no": "OCES-2027 / DGFS-2027 (Employment News Advt. CBC 48103/11/0009/2627, EN 37/5)",
+      "notification_url": "https://barc.gov.in/careers/vacancy30.pdf",
+      "official_website": "https://www.barcocesexam.in/",
       "organisation": "Bhabha Atomic Research Centre (BARC), Department of Atomic Energy (DAE)",
       "posts": null,
       "qualification": "B.E./B.Tech (60%) in Mechanical, Chemical, Metallurgy, Electrical, Electronics, Computer Science, Instrumentation, Civil OR M.Sc (60%) in Physics, Chemistry, Biosciences, Geology. Final-year students (2026-27) can apply.",
@@ -840,10 +843,7 @@
       "selection": "Screening via BARC CBT (13-14 Mar 2027) or GATE 2025/2026/2027 score, then selection interview (11 May-11 Jun 2027) + medical fitness.",
       "source": "barcocesexam.in",
       "title": "BARC OCES/DGFS 2027 — Scientific Officer (Group-A)",
-      "title_hi": "बार्क ओसीईएस/डीजीएफएस 2027 — वैज्ञानिक अधिकारी (ग्रुप-A)",
-      "official_website": "https://www.barcocesexam.in/",
-      "notification_url": "https://barc.gov.in/careers/vacancy30.pdf",
-      "login_url": "https://barcocesexam.in/engineering/index.html"
+      "title_hi": "बार्क ओसीईएस/डीजीएफएस 2027 — वैज्ञानिक अधिकारी (ग्रुप-A)"
     },
     {
       "added_date": "2026-12-11",
@@ -858,6 +858,8 @@
       "last_date_time": "16 Dec 2026",
       "notification_date": "2026-09-16",
       "notification_no": "Rc.No.81, 82, 83, 91, 92, 93/SLPRB/Rect./2026 dated 16 Sep 2026; Rc.No.94 dated 17 Sep 2026",
+      "notification_url": "https://slprb.ap.gov.in/UI/index",
+      "official_website": "https://slprb.ap.gov.in/",
       "organisation": "State Level Police Recruitment Board (SLPRB), Andhra Pradesh",
       "posts": 2197,
       "qualification": "SI: Bachelor's degree from a recognised university. Police Constable / Firemen / Warder: Intermediate (10+2) pass.",
@@ -865,9 +867,7 @@
       "selection": "Preliminary Written Test + PMT + PET + Final Written Exam. Constable prelims 31 Jan 2027; SI prelims 28 Feb 2027 (as per official schedule).",
       "source": "slprb.ap.gov.in",
       "title": "AP Police Recruitment 2026 — SI & Police Constable",
-      "title_hi": "एपी पुलिस भर्ती 2026 — एसआई और पुलिस कांस्टेबल",
-      "notification_url": "https://slprb.ap.gov.in/UI/index",
-      "official_website": "https://slprb.ap.gov.in/"
+      "title_hi": "एपी पुलिस भर्ती 2026 — एसआई और पुलिस कांस्टेबल"
     },
     {
       "added_date": "2026-12-11",
@@ -882,6 +882,7 @@
       "last_date_time": "15 Dec 2026, 5 PM",
       "notification_date": "2026-11-16",
       "notification_no": "Advt. No. 06/2026-27 dated 16 Nov 2026",
+      "official_website": "https://www.bhu.ac.in/",
       "organisation": "Banaras Hindu University (BHU), Varanasi",
       "posts": 601,
       "qualification": "Nursing Officer: GNM + 5 yrs exp OR B.Sc. Nursing (55%) + 3 yrs exp + State Nursing Council registration. Medical Officer: recognised medical qualification. Lab Attendant: B.Sc. or 10+2 science + diploma (post-wise).",
@@ -889,8 +890,7 @@
       "selection": "Written test + skill test (Group B/C); Group A: written test (if needed) + interaction/presentation + interview.",
       "source": "bhu.ac.in",
       "title": "BHU Non-Teaching (Medical Sector) Recruitment 2026",
-      "title_hi": "बीएचयू नॉन-टीचिंग (मेडिकल) भर्ती 2026",
-      "official_website": "https://www.bhu.ac.in/"
+      "title_hi": "बीएचयू नॉन-टीचिंग (मेडिकल) भर्ती 2026"
     },
     {
       "added_date": "2026-12-11",
@@ -903,8 +903,11 @@
       "instagram_post": "https://www.instagram.com/p/Dg0pm1vjl6z/",
       "last_date": "2026-12-28",
       "last_date_time": "28 Dec 2026",
+      "login_url": "https://bankappsweb.bankofbaroda.bank.in/Prof_Recruit_Cont/",
       "notification_date": "2026-12-08",
       "notification_no": "BOB/HRM/REC/ADVT/2026/21",
+      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-07-25.pdf",
+      "official_website": "https://www.bankofbaroda.bank.in/",
       "organisation": "Bank of Baroda",
       "posts": 138,
       "qualification": "Graduation in any discipline (many Digital Banking posts) or B.E./B.Tech/M.E./M.Tech/MCA (IT & security posts); 3-12 years post-qualification experience (post-wise).",
@@ -912,10 +915,7 @@
       "selection": "Shortlisting + online test (if conducted) + psychometric/other test + personal interview.",
       "source": "bankofbaroda.bank.in",
       "title": "Bank of Baroda Specialist Officers (Contractual) 2026",
-      "title_hi": "बैंक ऑफ बड़ौदा स्पेशलिस्ट ऑफिसर (संविदा) 2026",
-      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Detailed-Advertisement-07-25.pdf",
-      "official_website": "https://www.bankofbaroda.bank.in/",
-      "login_url": "https://bankappsweb.bankofbaroda.bank.in/Prof_Recruit_Cont/"
+      "title_hi": "बैंक ऑफ बड़ौदा स्पेशलिस्ट ऑफिसर (संविदा) 2026"
     },
     {
       "added_date": "2026-12-12",
@@ -930,6 +930,8 @@
       "last_date_time": "22 Dec 2026, 5 PM (email advance copy) / 23 Dec 2026, 5 PM (hard copy by Speed Post)",
       "notification_date": "2026-12-10",
       "notification_no": "Advt. No. 01/2026",
+      "notification_url": "https://pdunippd.nic.in/notice/applications-are-invited-for-the-various-posts-at-cdeic/",
+      "official_website": "https://pdunippd.nic.in/",
       "organisation": "Pt. Deendayal Upadhyaya National Institute for Persons with Physical Disabilities (Divyangjan)",
       "posts": 100,
       "qualification": "Post-wise: Clinical Psychologist, Occupational Therapist, Physiotherapist, ASLP, Special Educator, Nurse (Diploma in Nursing + 2 yrs exp), DEO, Social Worker, Activity Teacher, Trained Caregiver; B.Ed / B.Sc / BASLP / BPT / MOT / B.Optom / MBBS (post-wise).",
@@ -937,9 +939,7 @@
       "selection": "As per official notification (Advt. 01/2026).",
       "source": "pdunippd.nic.in",
       "title": "PDUNIPPD Recruitment 2026 — DEO, Nurse, Therapist & Other Posts",
-      "title_hi": "पीडीयूएनआईपीपीडी भर्ती 2026",
-      "notification_url": "https://pdunippd.nic.in/notice/applications-are-invited-for-the-various-posts-at-cdeic/",
-      "official_website": "https://pdunippd.nic.in/"
+      "title_hi": "पीडीयूएनआईपीपीडी भर्ती 2026"
     },
     {
       "added_date": "2026-12-12",
@@ -952,8 +952,11 @@
       "instagram_post": "https://www.instagram.com/p/Dg2wg1xiT_K/",
       "last_date": "2026-12-31",
       "last_date_time": "31 Dec 2026, 5 PM",
+      "login_url": "https://biada1.bihar.gov.in/Recruitment/LOGIN.ASPX",
       "notification_date": "2026-12-08",
       "notification_no": "Advertisement for various posts, 8 Dec 2026",
+      "notification_url": "https://biada1.bihar.gov.in/UploadFile/LatestNews/2026/Dec/09-Dec-2026/IMG_c740dc4e-4cf1-4d54-831e-3c78c0174d4e.pdf",
+      "official_website": "https://biada1.bihar.gov.in/",
       "organisation": "Bihar Industrial Area Development Authority (BIADA), Patna",
       "posts": 92,
       "qualification": "Post-wise with experience: Area Officer — MBA/MCA/BBA/BCA/Diploma or Graduate (Commerce/Economics/Statistics etc.) + 4 years experience; Manager/technical posts — relevant degree + 3-6 years experience.",
@@ -961,10 +964,7 @@
       "selection": "Shortlisting + written examination / interview (as per official notification).",
       "source": "biada1.bihar.gov.in",
       "title": "BIADA Recruitment 2026 — Area Officer, Manager & Other Posts (Contractual)",
-      "title_hi": "बियाडा भर्ती 2026",
-      "official_website": "https://biada1.bihar.gov.in/",
-      "notification_url": "https://biada1.bihar.gov.in/UploadFile/LatestNews/2026/Dec/09-Dec-2026/IMG_c740dc4e-4cf1-4d54-831e-3c78c0174d4e.pdf",
-      "login_url": "https://biada1.bihar.gov.in/Recruitment/LOGIN.ASPX"
+      "title_hi": "बियाडा भर्ती 2026"
     },
     {
       "added_date": "2026-12-13",
@@ -979,6 +979,7 @@
       "last_date_time": "16 Dec 2026, 11:59 PM",
       "notification_date": "2026-11-23",
       "notification_no": "GPRB/202627/1 to GPRB/202627/4",
+      "official_website": "https://ojas.gujarat.gov.in/",
       "organisation": "Gujarat Police Recruitment Board (GPRB), Gandhinagar",
       "posts": 13152,
       "qualification": "Lokrakshak: HSC (12th) pass + basic computer + Gujarati/Hindi knowledge. PSI: Bachelor's degree. Technical: post-wise.",
@@ -986,8 +987,7 @@
       "selection": "Physical test (qualifying) + Written test (200 marks, Lokrakshak) + Document verification.",
       "source": "ojas.gujarat.gov.in",
       "title": "Gujarat Police Recruitment 2026 — Lokrakshak, PSI & Technical Cadre",
-      "title_hi": "गुजरात पुलिस भर्ती 2026",
-      "official_website": "https://ojas.gujarat.gov.in/"
+      "title_hi": "गुजरात पुलिस भर्ती 2026"
     },
     {
       "added_date": "2026-12-13",
@@ -1000,8 +1000,11 @@
       "instagram_post": "https://www.instagram.com/p/Dg5Q-Q3E0vW/",
       "last_date": "2027-01-08",
       "last_date_time": "8 Jan 2027",
+      "login_url": "https://ibpsreg.ibps.in/nseclnove26/",
       "notification_date": "2026-12-09",
       "notification_no": "Advt. No. RECTT/2/NSC/2026",
+      "notification_url": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf",
+      "official_website": "https://www.indiaseeds.com/",
       "organisation": "National Seeds Corporation Limited (NSC), Govt. of India Undertaking",
       "posts": 177,
       "qualification": "Trainee (Agri/QC/Marketing): B.Sc. Agriculture 60%. Trainee Accounts: B.Com 60%. Diploma Trainee: Agri/Mech Engg diploma 55%. MT: MBA/PG 60% (post-wise).",
@@ -1009,10 +1012,7 @@
       "selection": "Computer Based Test (tentatively 21 Feb 2027) + further process as per notification.",
       "source": "indiaseeds.com",
       "title": "National Seeds Corporation (NSC) Recruitment 2026 — Management Trainee, Junior Officer & Trainee Posts",
-      "title_hi": "नेशनल सीड्स कॉरपोरेशन (NSC) भर्ती 2026",
-      "official_website": "https://www.indiaseeds.com/",
-      "notification_url": "https://www.indiaseeds.com/career/2026Rec/RecAdv2026.pdf",
-      "login_url": "https://ibpsreg.ibps.in/nseclnove26/"
+      "title_hi": "नेशनल सीड्स कॉरपोरेशन (NSC) भर्ती 2026"
     },
     {
       "added_date": "2026-12-14",
@@ -1024,8 +1024,11 @@
       "id": "icg-assistant-commandant-2028",
       "last_date": "2027-01-03",
       "last_date_time": "27 Dec 2026, 11:30 PM",
+      "login_url": "https://joinindiancoastguard.cdac.in/cgcatreg/candidate/login",
       "notification_date": "2026-12-12",
       "notification_no": "Assistant Commandant 01/2028 Batch (Employment News 12-18 Dec 2026)",
+      "notification_url": "https://joinindiancoastguard.cdac.in/cgcat",
+      "official_website": "https://joinindiancoastguard.cdac.in/",
       "organisation": "Indian Coast Guard (ICG), Ministry of Defence",
       "posts": 170,
       "qualification": "GD: Graduate + Maths & Physics up to Class 12. Technical: Engineering degree in prescribed disciplines.",
@@ -1034,10 +1037,7 @@
       "source": "joinindiancoastguard.cdac.in",
       "title": "Indian Coast Guard Assistant Commandant 2028 Course — General Duty & Technical",
       "title_hi": "भारतीय तटरक्षक सहायक कमांडेंट भर्ती 2026",
-      "official_website": "https://joinindiancoastguard.cdac.in/",
-      "total_posts": 170,
-      "notification_url": "https://joinindiancoastguard.cdac.in/cgcat",
-      "login_url": "https://joinindiancoastguard.cdac.in/cgcatreg/candidate/login"
+      "total_posts": 170
     },
     {
       "added_date": "2026-12-15",
@@ -1049,8 +1049,11 @@
       "id": "nhpc-apprentice-2026",
       "last_date": "2027-01-05",
       "last_date_time": "5 Jan 2027, 5:00 PM (apply from 15 Dec 2026, 11:00 AM)",
+      "login_url": "https://intranet.nhpc.in/recruitapp/",
       "notification_date": "2026-12-14",
       "notification_no": "Advt. NH/Rectt./06/2026",
+      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1797242812_4360.pdf",
+      "official_website": "https://www.nhpcindia.com/",
       "organisation": "NHPC Limited (Navratna, Ministry of Power)",
       "posts": 136,
       "qualification": "Graduate / Diploma / ITI in matching discipline (post-wise). Register on NATS (Graduate/Diploma) or NAPS (ITI) first.",
@@ -1058,10 +1061,7 @@
       "selection": "Academic merit, no interview. 1-year apprenticeship training.",
       "source": "nhpcindia.com",
       "title": "NHPC Apprentice Recruitment 2026 — Graduate, Diploma & ITI Apprentice (Faridabad)",
-      "title_hi": "एनएचपीसी अपरेंटिस भर्ती 2026",
-      "notification_url": "https://www.nhpcindia.com/assests/pzi_public/job/details_1797242812_4360.pdf",
-      "official_website": "https://www.nhpcindia.com/",
-      "login_url": "https://intranet.nhpc.in/recruitapp/"
+      "title_hi": "एनएचपीसी अपरेंटिस भर्ती 2026"
     },
     {
       "added_date": "2026-12-15",
@@ -1073,8 +1073,11 @@
       "id": "rrc-er-apprentice-2026",
       "last_date": "2027-01-21",
       "last_date_time": "21 Jan 2027, 6:00 PM (apply from 22 Dec 2026, 10:00 AM)",
+      "login_url": "https://rrcrecruit.co.in/ActAprt2627Lv01/",
       "notification_date": "2026-12-15",
       "notification_no": "Notice No. RRC/ER/Act Apprentices/2026-27",
+      "notification_url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
+      "official_website": "https://www.rrcer.org/",
       "organisation": "Railway Recruitment Cell, Eastern Railway (RRC ER), Kolkata",
       "posts": 3304,
       "qualification": "Class 10 with minimum 50% aggregate + National Trade Certificate (ITI, NCVT/SCVT) in notified trade.",
@@ -1082,10 +1085,7 @@
       "selection": "Merit list — average of Matriculation + ITI percentage (equal weightage). No written exam / interview. Document verification + medical fitness.",
       "source": "rrcer.org",
       "title": "RRC Eastern Railway Act Apprentice Recruitment 2026-27 — Fitter, Welder, Electrician & Other Trades",
-      "title_hi": "पूर्व रेलवे अपरेंटिस भर्ती 2026-27",
-      "notification_url": "https://www.rrcer.org/Notification%20of%20Act%20Apprentices%202026-27_Final.pdf",
-      "official_website": "https://www.rrcer.org/",
-      "login_url": "https://rrcrecruit.co.in/ActAprt2627Lv01/"
+      "title_hi": "पूर्व रेलवे अपरेंटिस भर्ती 2026-27"
     },
     {
       "added_date": "2026-12-15",
@@ -1098,8 +1098,11 @@
       "instagram_post": "https://www.instagram.com/p/DhAgTFtjgKv/",
       "last_date": "2026-12-31",
       "last_date_time": "31 Dec 2026 (apply from 16 Dec 2026)",
+      "login_url": "https://ibpsreg.ibps.in/bomgeooct26/",
       "notification_date": "2026-12-15",
       "notification_no": "Advt. AX1/HRM/Generalist Officer/Phase II/2026-27",
+      "notification_url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf",
+      "official_website": "https://bankofmaharashtra.bank.in/",
       "organisation": "Bank of Maharashtra (Public Sector Bank)",
       "posts": 500,
       "qualification": "Bachelor's degree / Integrated Dual Degree in any discipline OR Chartered Accountant + 3 years post-qualification experience as officer in Scheduled Public/Private Sector Bank.",
@@ -1107,10 +1110,7 @@
       "selection": "Online test + Interview (as per notification).",
       "source": "bankofmaharashtra.bank.in",
       "title": "Bank of Maharashtra Generalist Officer (Scale II) Recruitment 2026 — Project 2026-27",
-      "title_hi": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर भर्ती 2026",
-      "official_website": "https://bankofmaharashtra.bank.in/",
-      "notification_url": "https://bankofmaharashtra.bank.in/writereaddata/documentlibrary/fab52346-67ac-440d-9e30-d841432bd9bd.pdf",
-      "login_url": "https://ibpsreg.ibps.in/bomgeooct26/"
+      "title_hi": "बैंक ऑफ महाराष्ट्र जनरलिस्ट ऑफिसर भर्ती 2026"
     },
     {
       "added_date": "2026-12-16",
@@ -1147,6 +1147,8 @@
       "last_date_time": "14 Jan 2027, 11:59 PM (apply from 16 Dec 2026)",
       "notification_date": "2026-05-25",
       "notification_no": "Advt. Notification No. 04 of 2026 (Item Nos. 45-91); application instructions notice 15 Dec 2026",
+      "notification_url": "https://jkssb.nic.in/Pdf/Advt_04OF2026_25052026.pdf",
+      "official_website": "https://jkssb.nic.in/",
       "organisation": "Jammu & Kashmir Services Selection Board (JKSSB)",
       "posts": 130,
       "qualification": "Post-wise as per Annexure-A — Matric/10+2 with ITI or diploma for most technical posts; degree for some posts. Valid J&K Domicile Certificate compulsory (by 14 Jan 2027).",
@@ -1154,9 +1156,7 @@
       "selection": "Written / OMR examination (post-wise).",
       "source": "jkssb.nic.in",
       "title": "JKSSB Various Posts Recruitment 2026 — UT, Divisional & District Cadre (130 Posts)",
-      "title_hi": "जेकेएसएसबी विभिन्न पद भर्ती 2026",
-      "notification_url": "https://jkssb.nic.in/Pdf/Advt_04OF2026_25052026.pdf",
-      "official_website": "https://jkssb.nic.in/"
+      "title_hi": "जेकेएसएसबी विभिन्न पद भर्ती 2026"
     },
     {
       "added_date": "2026-12-17",
@@ -1171,6 +1171,7 @@
       "last_date_time": "18 Dec 2026, 11:59 PM (34 districts, 1,803 posts); Chengalpattu, Kancheepuram & Tiruvallur (257 posts) till 26 Dec 2026, 11:59 PM",
       "notification_date": "2026-12-03",
       "notification_no": "TNRD notice 3 Dec 2026 (district-wise advertisements; Rc. No. 71176/2023)",
+      "official_website": "https://tnrd.tn.gov.in/",
       "organisation": "Rural Development and Panchayat Raj Department (TNRD), Tamil Nadu",
       "posts": 2060,
       "qualification": "Class 10 (SSLC) pass; Tamil studied as a language up to at least Class 8.",
@@ -1178,8 +1179,7 @@
       "selection": "District-wise shortlisting / interview as per official notice (check district advertisement).",
       "source": "tnrd.tn.gov.in",
       "title": "TNRD Village Panchayat Secretary Recruitment 2026 — Tamil Nadu (2,060 Posts)",
-      "title_hi": "टीएनआरडी ग्राम पंचायत सचिव भर्ती 2026",
-      "official_website": "https://tnrd.tn.gov.in/"
+      "title_hi": "टीएनआरडी ग्राम पंचायत सचिव भर्ती 2026"
     },
     {
       "added_date": "2026-12-17",
@@ -1192,8 +1192,11 @@
       "instagram_post": null,
       "last_date": "2027-01-11",
       "last_date_time": "11 Jan 2027 (apply from 18 Dec 2026)",
+      "login_url": "https://www.joinindiannavy.gov.in/account/state",
       "notification_date": "2026-12-15",
       "notification_no": "10+2 (B.Tech) Cadet Entry Scheme (Permanent Commission), Course Commencing July 2027",
+      "notification_url": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
+      "official_website": "https://www.joinindiannavy.gov.in/",
       "organisation": "Indian Navy, Ministry of Defence",
       "posts": 60,
       "qualification": "10+2 with minimum 70% aggregate in Physics, Chemistry & Mathematics and minimum 50% in English (Class 10 or 12); appeared in JEE (Main) 2026.",
@@ -1201,10 +1204,7 @@
       "selection": "Shortlisting on JEE (Main) 2026 rank, SSB interview, medical. 4-year B.Tech at INA Ezhimala, Permanent Commission.",
       "source": "joinindiannavy.gov.in",
       "title": "Indian Navy 10+2 (B.Tech) Cadet Entry July 2027 — Mechanical & ECE",
-      "title_hi": "भारतीय नौसेना 10+2 बी.टेक कैडेट भर्ती 2027",
-      "official_website": "https://www.joinindiannavy.gov.in/",
-      "notification_url": "https://www.joinindiannavy.gov.in/files/10+2_B.Tech_Jul_27_Notification.pdf",
-      "login_url": "https://www.joinindiannavy.gov.in/account/state"
+      "title_hi": "भारतीय नौसेना 10+2 बी.टेक कैडेट भर्ती 2027"
     },
     {
       "added_date": "2026-12-17",
@@ -1217,8 +1217,11 @@
       "instagram_post": null,
       "last_date": "2027-01-17",
       "last_date_time": "17 Jan 2027 (apply from 18 Dec 2026; fee adjustment up to 20 Jan 2027)",
+      "login_url": "https://www.upprpb.in/",
       "notification_date": "2026-12-17",
       "notification_no": "PRPB-B(Li.Sam.)-01/2026, dated 17 Dec 2026",
+      "notification_url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
+      "official_website": "https://uppbpb.gov.in/",
       "organisation": "Uttar Pradesh Police Recruitment and Promotion Board (UPPRPB)",
       "posts": 151,
       "qualification": "SI Confidential: Graduate + Hindi typing 25 wpm + English typing 30 wpm + Hindi shorthand 80 wpm + NIELIT O Level. ASI Clerk: Graduate + Hindi typing 25 wpm + English typing 30 wpm + O Level. ASI Accounts: B.Com / PG Diploma in Accountancy + Hindi typing 15 wpm + O Level.",
@@ -1226,10 +1229,7 @@
       "selection": "Written examination, typing/shorthand test (85% accuracy), merit + post preference.",
       "source": "uppbpb.gov.in",
       "title": "UP Police SI (Confidential), ASI Clerk & ASI Accounts Recruitment 2026 — 151 Posts",
-      "title_hi": "यूपी पुलिस एसआई गोपनीय, एएसआई क्लर्क व लेखा भर्ती 2026",
-      "official_website": "https://uppbpb.gov.in/",
-      "notification_url": "https://uppbpb.gov.in/FilesUploaded/Notice/vig_17122026468041f3-100b-42af-b723-4af0beba2241.pdf",
-      "login_url": "https://www.upprpb.in/"
+      "title_hi": "यूपी पुलिस एसआई गोपनीय, एएसआई क्लर्क व लेखा भर्ती 2026"
     },
     {
       "added_date": "2026-12-22",
@@ -1241,8 +1241,11 @@
       "id": "bihar-bseidc-ae-je-2026",
       "last_date": "2026-12-31",
       "last_date_time": "31 Dec 2026, 5:00 PM (apply from 21 Dec 2026)",
+      "login_url": "https://bseidc.bihar.gov.in/career/login",
       "notification_date": "2026-12-21",
       "notification_no": "Advertisement No. 04/2026",
+      "notification_url": "https://bseidc.bihar.gov.in/media/public_content/homepage_notices/Requirement_JE_AE_Advt_04_2026.pdf",
+      "official_website": "https://bseidc.bihar.gov.in/",
       "organisation": "Bihar State Educational Infrastructure Development Corporation Limited (BSEIDC), Patna",
       "posts": 264,
       "qualification": "Assistant Engineer (Civil): Civil Engineering degree + 5 years experience. Junior Engineer (Civil): Civil Engineering diploma + computer application diploma + 2 years experience.",
@@ -1250,10 +1253,7 @@
       "selection": "Advertisement 04/2026 ke niyamon ke anusar; contractual (samvida) posts hain, permanent nahi. Official notification dhyaan se padhein.",
       "source": "bseidc.bihar.gov.in",
       "title": "Bihar BSEIDC Recruitment 2026 — Assistant Engineer & Junior Engineer (Civil) 264 Posts",
-      "title_hi": "बिहार BSEIDC AE-JE भर्ती 2026",
-      "official_website": "https://bseidc.bihar.gov.in/",
-      "notification_url": "https://bseidc.bihar.gov.in/media/public_content/homepage_notices/Requirement_JE_AE_Advt_04_2026.pdf",
-      "login_url": "https://bseidc.bihar.gov.in/career/login"
+      "title_hi": "बिहार BSEIDC AE-JE भर्ती 2026"
     }
   ],
   "admit_cards": [
@@ -1263,13 +1263,13 @@
       "id": "ousssc-cpse-2024-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://ousssc.odisha.gov.in/Public/Pages/Login.aspx",
       "note": "OUSSSC Combined Police Service Examination (CPSE)-2024 (SI Police, SI Armed, Station Officer Fire Service, Assistant Jailor - kul 933 posts) ke Admission Letter 22 Dec 2026 subah 10:00 AM se ousssc.odisha.gov.in par download ho rahe hain. Sirf jinhone application data successfully validate kiya hai wahi download kar sakte hain. Login: Registered Mobile Number / Email-Id / Registration Number. Written exam OMR mode me 26 Dec 2026 (Paper-I English+Odia 10:00-11:30 AM, Paper-II General Studies 1:30-4:30 PM) aur 27 Dec 2026 (Paper-III Technical, sirf Station Officer ke liye, 10:00 AM-1:00 PM). Admit card post se nahi aayega - hard copy + original Aadhaar (ya EPIC/DL/PAN/Passport) centre le jana hai.",
       "official_url": "https://ousssc.odisha.gov.in/Public/Pages/Login.aspx",
       "official_website": "https://ousssc.odisha.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Odisha Police SI CPSE-2024 — Admit Card (Admission Letter)",
-      "login_url": "https://ousssc.odisha.gov.in/Public/Pages/Login.aspx"
+      "title": "Odisha Police SI CPSE-2024 — Admit Card (Admission Letter)"
     },
     {
       "admit_card_date": "2026-12-20",
@@ -1316,87 +1316,87 @@
       "job_id": null,
       "note": "Advt. No. 07/2026: 262 JE posts (Civil 228, Electrical 32, Mechanical alag date). Admit card 17 Dec 2026 se sssb.punjab.gov.in par (application no./name + DOB). Exam 20 Dec 2026 — Civil subah, Electrical shaam. Print copy + photo ID saath lein.",
       "official_url": "https://test.learnpunjabi.org/jeceel20261220/",
+      "official_website": "https://sssb.punjab.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "PSSSB Junior Engineer (Civil/Electrical) 2026 — Admit Card",
-      "official_website": "https://sssb.punjab.gov.in/"
+      "title": "PSSSB Junior Engineer (Civil/Electrical) 2026 — Admit Card"
     },
     {
       "exam_date": "2026-12-21",
       "id": "oavs-teacher-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://www.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=101464&orgId=1258",
       "note": "Advt. 01/2026: 815 Principal/PGT/TGT/PET/Art/Computer Teacher posts. E-admit card 18 Dec 2026 se oav.edu.in par (User ID/Reg. No. + Password). CBT 21-24 aur 29-30 Dec 2026 (pehle 22 Dec se tha, ab 21 Dec se). Apni exact date/shift/centre admit card par check karein.",
       "official_url": "https://www.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=101464&orgId=1258",
+      "official_website": "https://oav.edu.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "OAVS Principal & Teacher 2026 — Admit Card",
-      "login_url": "https://www.digialm.com//EForms/loginAction.do?subAction=ViewLoginPage&formId=101464&orgId=1258",
-      "official_website": "https://oav.edu.in/"
+      "title": "OAVS Principal & Teacher 2026 — Admit Card"
     },
     {
       "exam_date": "2026-12-20",
       "id": "jkssb-constable-armed-irp-sdrf-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
       "note": "Advt. Notification No. 14 of 2025: 487 Constable posts (Armed/IRP 421 + SDRF 66), Pay Level-2 Rs 19,900-63,200. E-Admit Card download 17 Dec 2026 se jkssb.nic.in par (username + password + OTP). OMR written exam 20 Dec 2026. Print copy + photo ID saath lein, centre par 2 ghante pehle pahunchein (biometric/facial authentication).",
       "official_url": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
+      "official_website": "https://jkssb.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "JKSSB Police Constable (Armed/IRP/SDRF) 2026 — Admit Card",
-      "login_url": "https://jkssb.nic.in/dynamic-jkssb-test/pages/login.aspx",
-      "official_website": "https://jkssb.nic.in/"
+      "title": "JKSSB Police Constable (Armed/IRP/SDRF) 2026 — Admit Card"
     },
     {
       "exam_date": "2026-12-18",
       "id": "hssc-haryana-police-pmt-2026-admit",
       "instagram_post": "https://www.instagram.com/p/DhAoYrPCU5v/",
       "job_id": null,
+      "login_url": "https://adv012026.hryssc.com/",
       "note": "HSSC public notice 15 Dec 2026 (Advt. 01/2026, Cat. 01/02/03): 95,503 registration numbers provisionally shortlisted for PMT (Male GD 72,886 + Female GD 10,908 + Male GRP 11,709) against 5,500 constable posts. Provisional admit card download 16 Dec se adv012026.hryssc.com par (login). Male PMT schedule 18-24 Dec 2026, 4 batches/day (8 AM, 10 AM, 12 PM, 2 PM reporting); female/remaining schedule baad me hssc.gov.in par. Shortlisting provisional hai, court case ke final outcome par nirbhar.",
       "official_url": "https://adv012026.hryssc.com/",
+      "official_website": "https://hssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Haryana Police Constable PMT 2026 — Provisional Admit Card",
-      "login_url": "https://adv012026.hryssc.com/",
-      "official_website": "https://hssc.gov.in/"
+      "title": "Haryana Police Constable PMT 2026 — Provisional Admit Card"
     },
     {
       "exam_date": "2027-01-18",
       "id": "rbi-grade-a-2026-admit",
       "job_id": "rbi-grade-a-2026",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 18 Jan 2027 ko hai.",
+      "notification_url": "https://www.rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
       "official_url": "https://www.rbi.org.in/",
+      "official_website": "https://opportunities.rbi.org.in/scripts/roles.aspx",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "RBI Grade A 2026 — Admit Card",
-      "notification_url": "https://www.rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
-      "official_website": "https://opportunities.rbi.org.in/scripts/roles.aspx"
+      "title": "RBI Grade A 2026 — Admit Card"
     },
     {
       "exam_date": "2027-04-11",
       "id": "upsc-nda-na-1-2027-admit",
       "job_id": "upsc-nda-na-1-2027",
+      "login_url": "https://upsconline.nic.in/",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 11 Apr 2027 ko hai.",
+      "notification_url": "https://www.upsc.gov.in/exam-notification/",
       "official_url": "https://upsc.gov.in/",
+      "official_website": "https://upsc.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPSC NDA & NA (I) 2027 — Admit Card",
-      "notification_url": "https://www.upsc.gov.in/exam-notification/",
-      "login_url": "https://upsconline.nic.in/",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC NDA & NA (I) 2027 — Admit Card"
     },
     {
       "exam_date": "2027-04-11",
       "id": "upsc-cds-1-2027-admit",
       "job_id": "upsc-cds-1-2027",
+      "login_url": "https://upsconline.nic.in/",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 11 Apr 2027 ko hai.",
+      "notification_url": "https://www.upsc.gov.in/latest-updates/examinations/22911/",
       "official_url": "https://upsc.gov.in/",
+      "official_website": "https://upsc.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPSC CDS (I) 2027 — Admit Card",
-      "notification_url": "https://www.upsc.gov.in/latest-updates/examinations/22911/",
-      "login_url": "https://upsconline.nic.in/",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC CDS (I) 2027 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1404,25 +1404,25 @@
       "job_id": "rrc-nr-apprentice-2026",
       "note": "Is bharti me koi exam nahi hai — selection merit se hoga, isliye admit card jaari nahi hoga.",
       "official_url": "https://www.rrcnr.org/",
+      "official_website": "https://rrcnr.org/",
       "status": "not_applicable",
       "status_hi": "लागू नहीं — कोई परीक्षा नहीं",
-      "title": "RRC Northern Railway Apprentice 2026 — Admit Card",
-      "official_website": "https://rrcnr.org/"
+      "title": "RRC Northern Railway Apprentice 2026 — Admit Card"
     },
     {
+      "exam_city_url": "https://ssc.gov.in/login",
       "exam_date": "2026-12-03",
       "id": "ssc-chsl-tier1-2026-admit",
       "instagram_post": "https://www.instagram.com/p/Dg1g1E-j_r0/",
       "job_id": "ssc-chsl-2026",
+      "login_url": "https://ssc.gov.in/login",
       "note": "Phase-wise jaari — 30 Nov 2026 se. 14 Dec exam ke admit card 11 Dec ko jaari; 15 Dec exam ke admit card 12 Dec 2026 ko upload. Exam 3-31 Dec 2026. 2,536 LDC / JSA / DEO posts.",
+      "notification_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
       "official_url": "https://ssc.gov.in/login",
+      "official_website": "https://ssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "SSC CHSL Tier-I 2026 — Admit Card",
-      "notification_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/notice_23112026.pdf",
-      "login_url": "https://ssc.gov.in/login",
-      "official_website": "https://ssc.gov.in/",
-      "exam_city_url": "https://ssc.gov.in/login"
+      "title": "SSC CHSL Tier-I 2026 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1430,23 +1430,23 @@
       "job_id": "up-police-si-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://uppbpb.gov.in/",
+      "official_website": "https://uppbpb.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UP Police SI 2026 — Admit Card",
-      "official_website": "https://uppbpb.gov.in/"
+      "title": "UP Police SI 2026 — Admit Card"
     },
     {
       "exam_date": null,
       "id": "dsssb-mts-je-2026-admit",
       "job_id": "dsssb-mts-je-2026",
+      "login_url": "https://dsssbonline.nic.in/",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://dsssb.delhi.gov.in/dsssb/vacancy-notice-advertisement-no-062026-combined-examinations-2026-post-junior-engineer",
       "official_url": "https://dsssb.delhi.gov.in/",
+      "official_website": "https://dsssb.delhi.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "DSSSB MTS & JE 2026 — Admit Card",
-      "notification_url": "https://dsssb.delhi.gov.in/dsssb/vacancy-notice-advertisement-no-062026-combined-examinations-2026-post-junior-engineer",
-      "login_url": "https://dsssbonline.nic.in/",
-      "official_website": "https://dsssb.delhi.gov.in/"
+      "title": "DSSSB MTS & JE 2026 — Admit Card"
     },
     {
       "exam_date": "2027-01-18",
@@ -1454,10 +1454,10 @@
       "job_id": "assam-rifles-technical-tradesman-2026",
       "note": "Rally 18 Jan 2027 se. Admit card abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.assamrifles.gov.in/",
+      "official_website": "https://www.assamrifles.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Assam Rifles Technical & Tradesman 2026 — Admit Card",
-      "official_website": "https://www.assamrifles.gov.in/"
+      "title": "Assam Rifles Technical & Tradesman 2026 — Admit Card"
     },
     {
       "exam_date": "2027-01-31",
@@ -1465,10 +1465,10 @@
       "job_id": "afcat-01-2027",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 31 Jan 2027 ko hai.",
       "official_url": "https://afcat.edcil.co.in/",
+      "official_website": "https://afcat.edcil.co.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Air Force AFCAT 01/2027 — Admit Card",
-      "official_website": "https://afcat.edcil.co.in/"
+      "title": "Air Force AFCAT 01/2027 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1476,34 +1476,34 @@
       "job_id": "exim-bank-mt-manager-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.eximbankindia.in/careers",
+      "official_website": "https://www.eximbankindia.in/careers",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Exim Bank MT & Manager 2026 — Admit Card",
-      "official_website": "https://www.eximbankindia.in/careers"
+      "title": "Exim Bank MT & Manager 2026 — Admit Card"
     },
     {
       "exam_date": null,
       "id": "bpsc-aedo-2026-admit",
       "job_id": "bpsc-aedo-2026",
+      "login_url": "https://bpsconline.bihar.gov.in/candidate/login",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://bpsc.bihar.gov.in/",
+      "official_website": "https://bpsc.bihar.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BPSC AEDO 2026 — Admit Card",
-      "login_url": "https://bpsconline.bihar.gov.in/candidate/login",
-      "official_website": "https://bpsc.bihar.gov.in/"
+      "title": "BPSC AEDO 2026 — Admit Card"
     },
     {
       "exam_date": null,
       "id": "uppsc-pcs-j-2026-admit",
       "job_id": "uppsc-pcs-j-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://uppsc.up.nic.in/candidatepages/notifications.aspx",
       "official_url": "https://uppsc.up.nic.in/",
+      "official_website": "https://uppsc.up.nic.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPPSC PCS-J Civil Judge 2026 — Admit Card",
-      "notification_url": "https://uppsc.up.nic.in/candidatepages/notifications.aspx",
-      "official_website": "https://uppsc.up.nic.in/"
+      "title": "UPPSC PCS-J Civil Judge 2026 — Admit Card"
     },
     {
       "exam_date": "2027-01-27",
@@ -1511,23 +1511,23 @@
       "job_id": "bhel-trainee-2026",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 27 Jan 2027 ko hai.",
       "official_url": "https://careers.bhel.in/",
+      "official_website": "https://careers.bhel.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BHEL Trainee 2026-27 — Admit Card",
-      "official_website": "https://careers.bhel.in/"
+      "title": "BHEL Trainee 2026-27 — Admit Card"
     },
     {
       "exam_date": "2026-12-27",
       "id": "sidbi-grade-a-b-2026-admit",
       "job_id": "sidbi-grade-a-b-2026",
+      "login_url": "https://ibpsreg.ibps.in/sidbimay26/oecla_dec26/login.php?appid=8c519b9da0c60b7ed57dfad22972e80a",
       "note": "Abhi jaari nahi hua — official site par check karein. Exam 27 Dec 2026 (tentative) ko hai.",
+      "notification_url": "https://www.sidbi.in/en/careers/careerarchived/careerdetails/recruitment_of_officers_in_grade_a_and_grade_b_general_and_specialist_stream_05_11_2026",
       "official_url": "https://ibpsreg.ibps.in/sidbimay26/oecla_dec26/login.php?appid=8c519b9da0c60b7ed57dfad22972e80a",
+      "official_website": "https://www.sidbi.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "SIDBI Grade A & B 2026-27 — Admit Card",
-      "notification_url": "https://www.sidbi.in/en/careers/careerarchived/careerdetails/recruitment_of_officers_in_grade_a_and_grade_b_general_and_specialist_stream_05_11_2026",
-      "login_url": "https://ibpsreg.ibps.in/sidbimay26/oecla_dec26/login.php?appid=8c519b9da0c60b7ed57dfad22972e80a",
-      "official_website": "https://www.sidbi.in/"
+      "title": "SIDBI Grade A & B 2026-27 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1535,10 +1535,10 @@
       "job_id": "sbi-sco-rajbhasha-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://sbi.bank.in/web/careers/current-openings",
+      "official_website": "https://sbi.bank.in/web/careers/current-openings",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "SBI SCO Rajbhasha Adhikari 2026 — Admit Card",
-      "official_website": "https://sbi.bank.in/web/careers/current-openings"
+      "title": "SBI SCO Rajbhasha Adhikari 2026 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1546,10 +1546,10 @@
       "job_id": "iocl-pipelines-apprentice-2026",
       "note": "Is bharti me koi exam nahi hai — selection merit se hoga, isliye admit card jaari nahi hoga.",
       "official_url": "https://www.iocl.com/apprenticeships",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "status": "not_applicable",
       "status_hi": "लागू नहीं — कोई परीक्षा नहीं",
-      "title": "IOCL Pipelines Division Apprentice 2026 — Admit Card",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title": "IOCL Pipelines Division Apprentice 2026 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1557,22 +1557,22 @@
       "job_id": "iocl-marketing-er-apprentice-2026",
       "note": "Is bharti me koi exam nahi hai — selection merit se hoga, isliye admit card jaari nahi hoga.",
       "official_url": "https://www.iocl.com/apprenticeships",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "status": "not_applicable",
       "status_hi": "लागू नहीं — कोई परीक्षा नहीं",
-      "title": "IOCL Marketing Division (Eastern) Apprentice 2026 — Admit Card",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title": "IOCL Marketing Division (Eastern) Apprentice 2026 — Admit Card"
     },
     {
       "exam_date": null,
       "id": "bob-wealth-management-2026-admit",
       "job_id": "bob-wealth-management-2026",
       "note": "Selection shortlisting + interview se hoga; koi written exam admit card nahi hai.",
+      "notification_url": "https://bankofbaroda.bank.in/career/current-opportunities/wealth-management-services-department-bob-hrm-rec-advt-2026-20",
       "official_url": "https://www.bankofbaroda.bank.in/",
+      "official_website": "https://www.bankofbaroda.bank.in/",
       "status": "not_applicable",
       "status_hi": "लागू नहीं — कोई परीक्षा नहीं",
-      "title": "Bank of Baroda Wealth Management 2026 — Admit Card",
-      "notification_url": "https://bankofbaroda.bank.in/career/current-opportunities/wealth-management-services-department-bob-hrm-rec-advt-2026-20",
-      "official_website": "https://www.bankofbaroda.bank.in/"
+      "title": "Bank of Baroda Wealth Management 2026 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1580,34 +1580,34 @@
       "job_id": "asrb-icar-technical-2026",
       "note": "Abhi jaari nahi hua — official site par check karein. CBT tentatively Feb 2027 me hai.",
       "official_url": "https://www.asrb.gov.in/",
+      "official_website": "https://www.asrb.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "ASRB ICAR Technical Assistant 2026 — Admit Card",
-      "official_website": "https://www.asrb.gov.in/"
+      "title": "ASRB ICAR Technical Assistant 2026 — Admit Card"
     },
     {
       "exam_date": null,
       "id": "bihar-vidhan-sabha-jsa-attendant-2026-admit",
       "job_id": "bihar-vidhan-sabha-jsa-attendant-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://vidhansabha.bihar.gov.in/Recruitment%20Advertisment.html",
       "official_url": "https://vidhansabha.bihar.gov.in/",
+      "official_website": "https://vidhansabha.bihar.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Bihar Vidhan Sabha JSA & Office Attendant 2026 — Admit Card",
-      "notification_url": "https://vidhansabha.bihar.gov.in/Recruitment%20Advertisment.html",
-      "official_website": "https://vidhansabha.bihar.gov.in/"
+      "title": "Bihar Vidhan Sabha JSA & Office Attendant 2026 — Admit Card"
     },
     {
       "exam_date": "2027-03-13",
       "id": "barc-oces-dgfs-2027-admit",
       "job_id": "barc-oces-dgfs-2027",
       "note": "Abhi jaari nahi hua — official site par check karein. CBT Exam 13-14 Mar 2027 ko hai.",
+      "notification_url": "https://barc.gov.in/careers/vacancy30.pdf",
       "official_url": "https://www.barcocesexam.in/",
+      "official_website": "https://www.barcocesexam.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BARC OCES/DGFS 2027 — Admit Card",
-      "notification_url": "https://barc.gov.in/careers/vacancy30.pdf",
-      "official_website": "https://www.barcocesexam.in/"
+      "title": "BARC OCES/DGFS 2027 — Admit Card"
     },
     {
       "exam_date": null,
@@ -1616,186 +1616,186 @@
       "job_id": "ibps-so-2026",
       "note": "Interview call letter 12 Dec 2026 ko jaari — download 24 Dec 2026 tak ibps.in se. Mains exam 1 Nov 2026, result 8 Dec 2026. Interview date/venue call letter me hai.",
       "official_url": "https://www.ibps.in/crp-updates/",
+      "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS SO CRP SPL-XVI 2026 — Interview Call Letter",
-      "official_website": "https://www.ibps.in/"
+      "title": "IBPS SO CRP SPL-XVI 2026 — Interview Call Letter"
     },
     {
+      "exam_city_url": "https://csirnet.nta.nic.in/?p=7271",
       "exam_date": "2026-12-19",
       "id": "csir-ugc-net-dec-2026-admit",
       "instagram_post": "https://www.instagram.com/p/Dg3lp-OjrqI/",
       "job_id": null,
       "note": "Admit card 11 Dec 2026 ko jaari — csirnet.nta.nic.in se download karein. CBT exam 19, 22 aur 27 Dec 2026 ko subject-wise hai.",
       "official_url": "https://csirnet.nta.nic.in/link/joint-csir-ugc-net-december-2026-admit-card/",
+      "official_website": "https://csirnet.nta.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Joint CSIR-UGC NET December 2026 — Admit Card",
-      "official_website": "https://csirnet.nta.nic.in/",
-      "exam_city_url": "https://csirnet.nta.nic.in/?p=7271"
+      "title": "Joint CSIR-UGC NET December 2026 — Admit Card"
     },
     {
+      "exam_city_url": "https://ugcnet.nta.nic.in/link/advance-city-intimation-for-ugc-net-december-2026/",
       "exam_date": "2026-12-14",
       "id": "ugc-net-dec-2026-admit",
       "instagram_post": null,
       "job_id": null,
       "note": "Admit card 8 Dec 2026 ko jaari — ugcnet.nta.nic.in se download karein. CBT exam 14-18 aur 21 Dec 2026, 2 shifts (9 AM-12, 3-6 PM), 87 subjects.",
       "official_url": "https://ugcnet.nta.nic.in/link/ugc-net-december-2026-admit-card-link-1/",
+      "official_website": "https://ugcnet.nta.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UGC NET December 2026 — Admit Card",
-      "official_website": "https://ugcnet.nta.nic.in/",
-      "exam_city_url": "https://ugcnet.nta.nic.in/link/advance-city-intimation-for-ugc-net-december-2026/"
+      "title": "UGC NET December 2026 — Admit Card"
     },
     {
       "exam_date": "2026-12-20",
       "id": "upsc-epfo-apfc-2026-admit",
       "instagram_post": "https://www.instagram.com/p/Dg6-CgpiV1A/",
       "job_id": null,
+      "login_url": "https://upsconline.nic.in",
       "note": "e-Admit Card 11 Dec 2026 ko jaari — upsc.gov.in / upsconline.nic.in se download karein. Recruitment Test 20 Dec 2026, 11:30 AM-1:30 PM, 80 APFC posts (Advt. 52/2026). Centre par 90 minute pehle pahunchein.",
+      "notification_url": "https://www.upsc.gov.in/latest-updates/recruitment-test/28654/",
       "official_url": "https://upsconline.nic.in",
+      "official_website": "https://upsc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSC EPFO APFC 2026 — e-Admit Card",
-      "notification_url": "https://www.upsc.gov.in/latest-updates/recruitment-test/28654/",
-      "login_url": "https://upsconline.nic.in",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC EPFO APFC 2026 — e-Admit Card"
     },
     {
+      "exam_city_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
       "exam_date": "2026-12-23",
       "id": "rrb-ntpc-graduate-2026-city-slip",
       "instagram_post": "https://www.instagram.com/p/Dg6i6w5EzWe/",
       "job_id": null,
+      "login_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
       "note": "Exam City Intimation Slip 12-13 Dec 2026 se phase-wise jaari — rrb.indianrailways.gov.in par registration no. + DOB se check karein. CBT-1 exam 23, 24, 28, 29, 30, 31 Dec 2026, 3,548 Graduate posts (CEN 06/2026). City slip admit card nahi hai — e-Call Letter exam se lagbhag 4 din pehle aayega.",
       "official_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
+      "official_website": "https://rrb.indianrailways.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB NTPC Graduate (CEN 06/2026) — Exam City Intimation Slip",
-      "login_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
-      "official_website": "https://rrb.indianrailways.gov.in/",
-      "exam_city_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html"
+      "title": "RRB NTPC Graduate (CEN 06/2026) — Exam City Intimation Slip"
     },
     {
       "exam_date": "2026-12-20",
       "id": "ibps-rrb-xv-officer-mains-2026-admit",
       "instagram_post": "https://www.instagram.com/p/DhAgbiJDumS/",
       "job_id": null,
+      "login_url": "https://ibpsreg.ibps.in/rrbxvaug26/osmecla_dec26/login.php?appid=1ca83c43d8f90ce480d9a23c8e8a10ba",
       "note": "CRP-RRBs-XV Officer Scale-I Online Main Exam + Scale-II/III Online Exam call letters 15 Dec 2026 se ibps.in par jaari — download 20 Dec 2026 tak. Exam 20 Dec 2026. Scale-I ke liye alag link, Scale-II/III ke liye alag link — sahi link chunein. Registration No./Roll No. + Password/DOB se login karein. Office Assistant mains call letter baad me aayega (exam 30 Jan 2027). Source: ibps.in CRP updates 15 Dec 2026; TOI cross-check.",
       "official_url": "https://ibpsreg.ibps.in/rrbxvaug26/osmecla_dec26/login.php?appid=1ca83c43d8f90ce480d9a23c8e8a10ba",
+      "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS RRB XV Officer Scale-I Mains + Scale-II/III — Call Letter (Admit Card)",
-      "login_url": "https://ibpsreg.ibps.in/rrbxvaug26/osmecla_dec26/login.php?appid=1ca83c43d8f90ce480d9a23c8e8a10ba",
-      "official_website": "https://www.ibps.in/"
+      "title": "IBPS RRB XV Officer Scale-I Mains + Scale-II/III — Call Letter (Admit Card)"
     },
     {
+      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac",
       "exam_date": "2026-12-20",
       "id": "upsssc-auditor-assistant-accountant-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
       "note": "Advt. 14-Exam/2026 (PET-2025): 1,957 Auditor & Assistant Accountant posts. Admit card download 16 Dec 2026 se upsssc.gov.in par (registration no. + DOB, mains fee paid candidates). Main exam 20 Dec 2026, 10 AM-12 Noon. Print copy + photo ID saath lein.",
       "official_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
+      "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Auditor & Assistant Accountant Main Exam 2026 — Admit Card",
-      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
-      "official_website": "https://upsssc.gov.in/",
-      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac"
+      "title": "UPSSSC Auditor & Assistant Accountant Main Exam 2026 — Admit Card"
     },
     {
+      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac",
       "exam_date": "2026-12-20",
       "id": "upsssc-vidhan-bhawan-rakshak-agnik-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
       "note": "Advt. 09-Exam/2026 (PET-2025): 170 Vidhan Bhawan Rakshak & Agnik/Agnirakshak posts, 7,967 shortlisted. Admit card download 16 Dec 2026 se upsssc.gov.in par (mains fee paid candidates). Main exam 20 Dec 2026, 3:00-5:00 PM. Print copy + photo ID saath lein.",
       "official_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
+      "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Vidhan Bhawan Rakshak & Agnik Main Exam 2026 — Admit Card",
-      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
-      "official_website": "https://upsssc.gov.in/",
-      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac"
+      "title": "UPSSSC Vidhan Bhawan Rakshak & Agnik Main Exam 2026 — Admit Card"
     },
     {
+      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac",
       "exam_date": "2026-12-21",
       "id": "upsssc-livestock-extension-officer-2026-admit",
       "instagram_post": "https://www.instagram.com/reel/DhGlNnazsBq/",
       "job_id": null,
+      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
       "note": "Advt. No. 17-Exam/2026: 1,251 Livestock Extension Officer posts, Directorate of Animal Husbandry UP. Admit card download 17 Dec 2026 se upsssc.gov.in par (Reg. No. + Date of Birth), sirf mains fee paid shortlisted candidates. Main exam 21 Dec 2026, 10 AM-12 Noon. 11 Dec wali exam city slip admit card nahi hai.",
       "official_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
+      "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Livestock Extension Officer Main Exam 2026 — Admit Card",
-      "login_url": "https://upsssc.gov.in/upssscadmitcard/admitCard.aspx?ID=MAIN",
-      "official_website": "https://upsssc.gov.in/",
-      "exam_city_url": "https://upsssc.gov.in/upssscadvdistinti/AdmitCard_wc.aspx?ID=MAIN&L=ac"
+      "title": "UPSSSC Livestock Extension Officer Main Exam 2026 — Admit Card"
     },
     {
       "exam_date": "2026-12-21",
       "id": "pspcl-cra-314-26-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://cdn.digialm.com/EForms/configuredHtml/1258/103783/p1n5EEFgOXfbjav3Y0/login.html",
       "note": "Advt. CRA 314/26: 102 posts (14 Laboratory Assistant cancelled). E-admit card 17 Dec 2026 se pspcl.in par (Registration No. + Password). CBT post-wise 21, 23, 24 aur 28 Dec 2026.",
+      "notification_url": "https://pspcl.in/Otherlinks/CRA_314-26.pdf",
       "official_url": "https://cdn.digialm.com/EForms/configuredHtml/1258/103783/p1n5EEFgOXfbjav3Y0/login.html",
+      "official_website": "https://pspcl.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "PSPCL CRA 314/26 — Technician / Fireman / Electrician Admit Card",
-      "notification_url": "https://pspcl.in/Otherlinks/CRA_314-26.pdf",
-      "login_url": "https://cdn.digialm.com/EForms/configuredHtml/1258/103783/p1n5EEFgOXfbjav3Y0/login.html",
-      "official_website": "https://pspcl.in/"
+      "title": "PSPCL CRA 314/26 — Technician / Fireman / Electrician Admit Card"
     },
     {
+      "exam_city_url": "https://uppsc.up.nic.in/CandidatePages/Advertismentwise_DownloadDocument.aspx?inptprmtr=dc",
       "exam_date": "2026-12-20",
       "id": "uppsc-chikitsa-adhikari-ayurved-2026-admit",
       "instagram_post": null,
       "job_id": null,
       "note": "Advt. D-6/E-1/2025 (S-09/05): 168 Chikitsa Adhikari (Ayurved) posts. Admit card 17 Dec 2026 se uppsc.up.nic.in par OTR login se. Screening exam 20 Dec 2026, 2:30-4:30 PM, 7 districts. District slip admit card nahi hai.",
       "official_url": "https://uppsc.up.nic.in/",
+      "official_website": "https://uppsc.up.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPPSC Chikitsa Adhikari (Ayurved) Screening Exam 2025 — Admit Card",
-      "official_website": "https://uppsc.up.nic.in/",
-      "exam_city_url": "https://uppsc.up.nic.in/CandidatePages/Advertismentwise_DownloadDocument.aspx?inptprmtr=dc"
+      "title": "UPPSC Chikitsa Adhikari (Ayurved) Screening Exam 2025 — Admit Card"
     },
     {
+      "exam_city_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
       "exam_date": "2026-12-23",
       "id": "rrb-ntpc-graduate-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
       "note": "CEN 06/2026, 3,548 Graduate posts. CBT-1 exam 23, 24, 28, 29, 30, 31 Dec 2026. E-Call Letter 19 Dec 2026 se phase-wise jaari — pehle 23 Dec exam walo ke liye, baaki dates ke liye exam se lagbhag 4 din pehle. rrb.indianrailways.gov.in / apne regional RRB par Registration No. + DOB/password se download karke print nikalein. City intimation slip admit card nahi hai — asli e-Call Letter alag se download hoga, usi par centre, shift aur reporting time hoga.",
       "official_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
+      "official_website": "https://rrb.indianrailways.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB NTPC Graduate (CEN 06/2026) CBT-1 — E-Call Letter / Admit Card",
-      "login_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html",
-      "official_website": "https://rrb.indianrailways.gov.in/",
-      "exam_city_url": "https://rrb.digialm.com/EForms/configuredHtml/33244/103578/P0yYAaUiDZQ58NasWI/login.html"
+      "title": "RRB NTPC Graduate (CEN 06/2026) CBT-1 — E-Call Letter / Admit Card"
     },
     {
       "exam_date": "2026-12-27",
       "id": "ibps-clerk-mains-2026-admit",
       "instagram_post": null,
       "job_id": "ibps-clerk-2026",
+      "login_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
       "note": "CRP-CSA-XVI Online Main Examination Call Letter official ibps.in par 19 Dec 2026 ko jaari. Mains exam 27 Dec 2026. Prelims result 17 Dec 2026 ko aaya tha, 11,663 Customer Service Associate posts. Call letter ibps.in par Registration No./Roll No. + Password/Date of Birth se download karke print nikalein, centre aur reporting time check karein.",
       "official_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
+      "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter / Admit Card",
-      "login_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
-      "official_website": "https://www.ibps.in/"
+      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter / Admit Card"
     },
     {
       "exam_date": "2026-12-26",
       "id": "htet-2026-admit",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://htet2026.org/admitCard.aspx",
       "note": "Board of School Education Haryana (BSEH) HTET-2026 admit card 19 Dec 2026 se bseh.org.in / htet2026.org par download ho raha hai. Exam: Level-3 PGT 26 Dec 2026 (3:00-5:30 PM), Level-2 TGT 27 Dec 2026 (10:00 AM-12:30 PM), Level-1 PRT 27 Dec 2026 (3:00-5:30 PM). Centre copy + Candidate copy dono colour print, photo chipka kar self-attest karein; centre par samay se pehle pahunchein.",
       "official_url": "https://htet2026.org/admitCard.aspx",
+      "official_website": "https://bseh.org.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "HTET 2026 (Haryana TET) — Admit Card",
-      "login_url": "https://htet2026.org/admitCard.aspx",
-      "official_website": "https://bseh.org.in/"
+      "title": "HTET 2026 (Haryana TET) — Admit Card"
     },
     {
       "admit_card_date": "2026-12-11",
@@ -1803,13 +1803,27 @@
       "id": "indian-navy-agniveer-ssr-mr-01-2027-stage3-call-letter",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://agniveer.navydmpr.in/sailorscycle5/",
       "note": "Indian Navy Agniveer (SSR & MR) Batch 01/2027 ke Stage-III Call-Up Letters aur Joining Instructions official portal agniveer.navydmpr.in par jaari ho gaye hain (official notice date 11 Dec 2026). Selected candidates apne Registered Email + Password se INET 2026 candidate login karke call-up letter aur joining instructions download karein - letter post se nahi aayega. Reporting date, jagah aur documents ki poori jaankari apne call-up letter/joining instructions me hi di hai, use dhyaan se padhkar print saath rakhein.",
       "official_url": "https://agniveer.navydmpr.in/sailorscycle5/",
       "official_website": "https://agniveer.navydmpr.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Indian Navy Agniveer SSR/MR 01/2027 — Stage-III Call-Up Letter",
-      "login_url": "https://agniveer.navydmpr.in/sailorscycle5/"
+      "title": "Indian Navy Agniveer SSR/MR 01/2027 — Stage-III Call-Up Letter"
+    },
+    {
+      "admit_card_date": "2026-12-23",
+      "exam_date": null,
+      "id": "cisf-asi-paramedical-2026-admit",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://cisfparamedical.digialm.com/EForms/configuredHtml/1258/96586/login.html",
+      "note": "CISF Paramedical Staff Recruitment 2026 ke Computer Based Examination (CBE) ke E-Admit Card official website cisfrectt.cisf.gov.in par jaari ho gaye hain (official notice 23 Dec 2026). ASI Pharmacist, ASI X-Ray Technician aur ASI Lab Technician ke candidates official portal par diye gaye 'E-Admit Card for CBE of Paramedical Staff-2026' login link se apna e-admit card download karein - printed admit card post se nahi aayega. Exam ki date, shift, reporting time aur centre apne admit card par hi check karein, wahi final hai. Admit card ka print aur original photo ID saath rakhein.",
+      "official_url": "https://cisfrectt.cisf.gov.in/file_open.php?fnm=cW6w3z5SCBfHGDTfm2NKLIoPCnbUlIJrcCXRpg6MLa9xhr1LSta2iV6QGb-I8K-t1pjCu2SzgZoNhyn2D_T0JPPDXs0WyOn6_HWHBqFtWfY",
+      "official_website": "https://cisfrectt.cisf.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "CISF ASI Paramedical Admit Card 2026 — E-Admit Card Jaari"
     }
   ],
   "results": [
@@ -1819,10 +1833,10 @@
       "job_id": null,
       "note": "Private Secretary Grade-I Recruitment Examination-2026 (Advt. No. 01/Private Secretary Grade-I/2026, 12 Mar 2026) ka Stage-I result 22 Dec 2026 ko allahabadhighcourt.in par declared ho gaya hai. Stage-I exam 17 Nov 2026 ko hua tha, result kul 234 vacancies (UR 95, OBC 63, SC 49, EWS 23, ST 4) ke against taiyar hai. Selected candidates Stage-II Examinations me jayenge; Stage-II ki date notice me nahi di gayi hai — official website par updates dekhte rahein. Apna roll number official result list me search karein.",
       "official_url": "https://www.allahabadhighcourt.in/event/event_27982_22-12-2026.pdf",
+      "official_website": "https://www.allahabadhighcourt.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Allahabad High Court Private Secretary Grade-I Stage-I Result 2026 — 234 Posts",
-      "official_website": "https://www.allahabadhighcourt.in/"
+      "title": "Allahabad High Court Private Secretary Grade-I Stage-I Result 2026 — 234 Posts"
     },
     {
       "id": "mppsc-adpo-written-result-2026",
@@ -1830,23 +1844,23 @@
       "job_id": null,
       "note": "Assistant District Public Prosecution Officer (ADPO) Exam 2026 (Advt. No. 03/2026) ka written exam result 22 Dec 2026 ko mppsc.mp.gov.in par jaari ho gaya hai. Written exam 1 Nov 2026 ko hua tha; revised kul 107 posts ke against 343 candidates interview ke liye provisionally shortlisted hain. Shortlisted candidates ko self-attested documents MPPSC office me 12 Jan 2027 tak bhejne hain; 13-19 Jan 2027 tak Rs. 3,000 late fee ke saath bhej sakte hain. Interview programme alag se official website par aayega. Apna roll number official PDF me search karein.",
       "official_url": "https://mppsc.mp.gov.in/uploads/files/Written_Exam_Result_ADPPO_Exam_2026_Dated_22_12_2026.pdf",
+      "official_website": "https://mppsc.mp.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "MPPSC ADPO Written Result 2026 — 343 Shortlisted, 107 Posts",
-      "official_website": "https://mppsc.mp.gov.in/"
+      "title": "MPPSC ADPO Written Result 2026 — 343 Shortlisted, 107 Posts"
     },
     {
+      "exam_date": "2026-12-29",
       "id": "canara-bank-graduate-apprentice-dv-shortlist-2026",
       "instagram_post": null,
       "job_id": null,
       "note": "Canara Bank Graduate Apprentice FY 2026-27 (3,500 Apprentices) ke liye Document Submission & Verification ki provisional shortlist official notice 21 Dec 2026 ko canarabank.bank.in par jaari ho gayi hai. DV 29 aur 30 Dec 2026 ko allotted centre par hoga — apna registration number official PDF ke Annexure me search karke DV date aur centre check karein. Ye provisional shortlist hai, final selection nahi; DV ke saath jahan laagu ho Local Language Proficiency Test bhi hoga. Centre/date change ki request accept nahi hogi, DV me na aane par candidature cancel ho sakti hai.",
       "official_url": "https://www.canarabank.bank.in/documents/d/guest/web-publication-for-dv",
-      "status": "released",
-      "status_hi": "जारी हो गया",
-      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec",
       "official_website": "https://www.canarabank.bank.in/",
       "result_date": "2026-12-21",
-      "exam_date": "2026-12-29"
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec"
     },
     {
       "id": "upsssc-lekhpal-final-result-2026",
@@ -1854,290 +1868,290 @@
       "job_id": null,
       "note": "Advt. 02-Exam/2025: 7,994 Lekhpal posts ke against 7,890 candidates final selected, result 17 Dec 2026 ko upsssc.gov.in par. Cut-off: UR 61.75, OBC 60, EWS 58.75, SC 54, ST 46.75. 104 posts carry forward. Appointment Revenue Council, UP se hoga.",
       "official_url": "https://upsssc.gov.in/",
+      "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Lekhpal Final Result 2026 — 7,890 Selected",
-      "official_website": "https://upsssc.gov.in/"
+      "title": "UPSSSC Lekhpal Final Result 2026 — 7,890 Selected"
     },
     {
       "id": "upsc-ese-final-result-2026",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://upsconline.nic.in",
       "note": "Engineering Services Examination 2026 final result 17 Dec 2026 ko upsc.gov.in par: 540 vacancies ke against 469 candidates recommended (Civil 216, Mechanical 84, Electrical 64, E&T 105), 128 reserve list. Marks 15 din ke andar aayenge.",
+      "notification_url": "https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2026/",
       "official_url": "https://www.upsc.gov.in/active-examinations/engineering-services-main-examination-2026/",
+      "official_website": "https://upsc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSC ESE 2026 Final Result — 469 Recommended",
-      "notification_url": "https://www.upsc.gov.in/active-examinations/engineering-services-preliminary-examination-2026/",
-      "login_url": "https://upsconline.nic.in",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC ESE 2026 Final Result — 469 Recommended"
     },
     {
       "id": "ibps-rrb-po-pre-2026-result",
       "instagram_post": "https://www.instagram.com/p/Dg2TulNk80d/",
       "job_id": "ibps-rrb-po-2026",
       "note": "Prelims Result out 11 Dec 2026 (CRP-RRBs-XV, Officer Scale-I, 4,256 vacancies). Prelims exam 21-22 Nov 2026. Mains exam 20 Dec 2026. Result link ibps.in par login (Reg. No./Roll No. + Password/DOB) se check karein; link 18 Dec 2026 tak active (Telegraph).",
+      "notification_url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
       "official_url": "https://www.ibps.in/index.php/scores-of-online-preliminary-examination-for-crp-rrbs-xv-officers-scale-i/",
+      "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS RRB PO (Officer Scale-I) Prelims Result 2026",
-      "notification_url": "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification.pdf",
-      "official_website": "https://www.ibps.in/"
+      "title": "IBPS RRB PO (Officer Scale-I) Prelims Result 2026"
     },
     {
       "id": "rbi-grade-a-2026-result",
       "job_id": "rbi-grade-a-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx",
       "official_url": "https://www.rbi.org.in/",
+      "official_website": "https://www.rbi.org.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "RBI Grade A 2026 — Result",
-      "notification_url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx",
-      "official_website": "https://www.rbi.org.in/"
+      "title": "RBI Grade A 2026 — Result"
     },
     {
       "id": "upsc-nda-na-1-2027-result",
       "job_id": "upsc-nda-na-1-2027",
+      "login_url": "https://upsconline.nic.in",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://www.upsc.gov.in/exam-notification/",
       "official_url": "https://upsc.gov.in/",
+      "official_website": "https://upsc.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPSC NDA & NA (I) 2027 — Result",
-      "notification_url": "https://www.upsc.gov.in/exam-notification/",
-      "login_url": "https://upsconline.nic.in",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC NDA & NA (I) 2027 — Result"
     },
     {
       "id": "upsc-cds-1-2027-result",
       "job_id": "upsc-cds-1-2027",
+      "login_url": "https://upsconline.nic.in",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://www.upsc.gov.in/exam-notification/",
       "official_url": "https://upsc.gov.in/",
+      "official_website": "https://upsc.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPSC CDS (I) 2027 — Result",
-      "notification_url": "https://www.upsc.gov.in/exam-notification/",
-      "login_url": "https://upsconline.nic.in",
-      "official_website": "https://upsc.gov.in/"
+      "title": "UPSC CDS (I) 2027 — Result"
     },
     {
       "id": "rrc-nr-apprentice-2026-result",
       "job_id": "rrc-nr-apprentice-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://rrcnr.org/downloads/Notification_Act_Appretice_2026.pdf",
       "official_url": "https://www.rrcnr.org/",
+      "official_website": "https://www.rrcnr.org/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "RRC Northern Railway Apprentice 2026 — Merit List / Result",
-      "notification_url": "https://rrcnr.org/downloads/Notification_Act_Appretice_2026.pdf",
-      "official_website": "https://www.rrcnr.org/"
+      "title": "RRC Northern Railway Apprentice 2026 — Merit List / Result"
     },
     {
       "id": "ibps-clerk-pre-2026-result",
       "job_id": "ibps-clerk-2026",
       "note": "Result Status of Online Preliminary Examination for CRP-CSA-XVI official ibps.in CRP Updates par 17 Dec 2026 ko jaari. 11,663 Customer Service Associate vacancies. Mains exam 27 Dec 2026. Result/scorecard ibps.in par login se check karein; Business Standard ke mutabik download window 24 Dec 2026 tak. Source: ibps.in CRP Updates 17 Dec 2026; Business Standard cross-check 18 Dec 2026.",
+      "notification_url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
       "official_url": "https://www.ibps.in/index.php/result-status-of-online-preliminary-examination-for-crp-csa-xvi/",
+      "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Pre Result 2026",
-      "notification_url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
-      "official_website": "https://www.ibps.in/"
+      "title": "IBPS Clerk (CSA) XVI Pre Result 2026"
     },
     {
       "id": "kvs-nvs-final-result-2026",
       "job_id": "kvs-nvs-2026",
       "note": "Post-wise selection panels 4 Dec 2026 se jaari — AE (Civil) aur Finance Officer 4 Dec, PGT Bio-Tech aur NVS PGT languages 5 Dec. 15,762 vacancies. Baaki posts ke panels aane baaki hain — kvs.gov.in / navodaya.gov.in check karein.",
+      "notification_url": "https://kvs.gov.in/en/interview-notice/",
       "official_url": "https://kvs.gov.in/en/results-misc-answer-keys/",
+      "official_website": "https://kvs.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया (कुछ पदों के लिए)",
-      "title": "KVS & NVS Teaching & Non-Teaching Final Result 2026",
-      "notification_url": "https://kvs.gov.in/en/interview-notice/",
-      "official_website": "https://kvs.gov.in/"
+      "title": "KVS & NVS Teaching & Non-Teaching Final Result 2026"
     },
     {
       "id": "up-police-si-2026-result",
       "job_id": "up-police-si-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://uppbpb.gov.in/Home/Result",
+      "official_website": "https://uppbpb.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UP Police SI 2026 — Result",
-      "official_website": "https://uppbpb.gov.in/"
+      "title": "UP Police SI 2026 — Result"
     },
     {
       "id": "dsssb-mts-je-2026-result",
       "job_id": "dsssb-mts-je-2026",
+      "login_url": "https://dsssbonline.nic.in/Default.aspx?title=DSSSB+candidate+login",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://dsssb.delhi.gov.in/dsssb-vacancies?page=1",
       "official_url": "https://dsssb.delhi.gov.in/",
+      "official_website": "https://dsssb.delhi.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "DSSSB MTS & JE 2026 — Result",
-      "notification_url": "https://dsssb.delhi.gov.in/dsssb-vacancies?page=1",
-      "login_url": "https://dsssbonline.nic.in/Default.aspx?title=DSSSB+candidate+login",
-      "official_website": "https://dsssb.delhi.gov.in/"
+      "title": "DSSSB MTS & JE 2026 — Result"
     },
     {
       "id": "assam-rifles-technical-tradesman-2026-result",
       "job_id": "assam-rifles-technical-tradesman-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.assamrifles.gov.in/",
+      "official_website": "https://www.assamrifles.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Assam Rifles Technical & Tradesman 2026 — Result",
-      "official_website": "https://www.assamrifles.gov.in/"
+      "title": "Assam Rifles Technical & Tradesman 2026 — Result"
     },
     {
       "id": "afcat-01-2027-result",
       "job_id": "afcat-01-2027",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027.pdf",
       "official_url": "https://afcat.edcil.co.in/",
+      "official_website": "https://afcat.edcil.co.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Air Force AFCAT 01/2027 — Result",
-      "notification_url": "https://afcat.edcil.co.in/assets/images/news/Notification%20for%20AFCAT%2001%20of%202027.pdf",
-      "official_website": "https://afcat.edcil.co.in/"
+      "title": "Air Force AFCAT 01/2027 — Result"
     },
     {
       "id": "exim-bank-mt-manager-2026-result",
       "job_id": "exim-bank-mt-manager-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.eximbankindia.in/careers",
+      "official_website": "https://www.eximbankindia.in/careers",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Exim Bank MT & Manager 2026 — Result",
-      "official_website": "https://www.eximbankindia.in/careers"
+      "title": "Exim Bank MT & Manager 2026 — Result"
     },
     {
       "id": "bpsc-aedo-2026-result",
       "job_id": "bpsc-aedo-2026",
+      "login_url": "https://bpsconline.bihar.gov.in",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
       "official_url": "https://bpsc.bihar.gov.in/",
+      "official_website": "https://bpsc.bihar.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BPSC AEDO 2026 — Result",
-      "notification_url": "https://bpsc.bihar.gov.in/wp-content/uploads/BPSC_content/Notices/AEDO-Advt-No.-16-2026_BPSC-20261126-d39c5b.pdf",
-      "login_url": "https://bpsconline.bihar.gov.in",
-      "official_website": "https://bpsc.bihar.gov.in/"
+      "title": "BPSC AEDO 2026 — Result"
     },
     {
       "id": "uppsc-pcs-j-2026-result",
       "job_id": "uppsc-pcs-j-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
       "official_url": "https://uppsc.up.nic.in/",
+      "official_website": "https://uppsc.up.nic.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "UPPSC PCS-J Civil Judge 2026 — Result",
-      "notification_url": "https://uppsc.up.nic.in/CandidatePages/Notifications.aspx",
-      "official_website": "https://uppsc.up.nic.in/"
+      "title": "UPPSC PCS-J Civil Judge 2026 — Result"
     },
     {
       "id": "bhel-trainee-2026-result",
       "job_id": "bhel-trainee-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
       "official_url": "https://careers.bhel.in/",
+      "official_website": "https://careers.bhel.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BHEL Trainee 2026-27 — Result",
-      "notification_url": "https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf",
-      "official_website": "https://careers.bhel.in/"
+      "title": "BHEL Trainee 2026-27 — Result"
     },
     {
       "id": "sidbi-grade-a-b-2026-result",
       "job_id": "sidbi-grade-a-b-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://www.sidbi.in/head/uploads/career_document/SIDBI_DETAILED_WEB_ADVT_ENGLISH_211126_21_11_2026.pdf",
       "official_url": "https://www.sidbi.in/",
+      "official_website": "https://www.sidbi.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "SIDBI Grade A & B 2026-27 — Result",
-      "notification_url": "https://www.sidbi.in/head/uploads/career_document/SIDBI_DETAILED_WEB_ADVT_ENGLISH_211126_21_11_2026.pdf",
-      "official_website": "https://www.sidbi.in/"
+      "title": "SIDBI Grade A & B 2026-27 — Result"
     },
     {
       "id": "sbi-sco-rajbhasha-2026-result",
       "job_id": "sbi-sco-rajbhasha-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://sbi.bank.in/documents/77530/57941334/30112026_Detail_+ADV_CRPD_SCO_2026_27_32.pdf/d805baf5-13d7-3374-429c-f72596f259b1?t=1796019459598",
       "official_url": "https://sbi.bank.in/web/careers/current-openings",
+      "official_website": "https://sbi.bank.in/web/careers/current-openings",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "SBI SCO Rajbhasha Adhikari 2026 — Result",
-      "notification_url": "https://sbi.bank.in/documents/77530/57941334/30112026_Detail_+ADV_CRPD_SCO_2026_27_32.pdf/d805baf5-13d7-3374-429c-f72596f259b1?t=1796019459598",
-      "official_website": "https://sbi.bank.in/web/careers/current-openings"
+      "title": "SBI SCO Rajbhasha Adhikari 2026 — Result"
     },
     {
       "id": "iocl-pipelines-apprentice-2026-result",
       "job_id": "iocl-pipelines-apprentice-2026",
+      "login_url": "https://plapps.indianoilpipelines.in",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.iocl.com/apprenticeships",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "IOCL Pipelines Division Apprentice 2026 — Result",
-      "login_url": "https://plapps.indianoilpipelines.in",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title": "IOCL Pipelines Division Apprentice 2026 — Result"
     },
     {
       "id": "iocl-marketing-er-apprentice-2026-result",
       "job_id": "iocl-marketing-er-apprentice-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://iocl.com/admin/img/Apprenticeships/Files/63db2afaa13e47c28e10030d5da6b525.pdf",
       "official_url": "https://www.iocl.com/apprenticeships",
+      "official_website": "https://www.iocl.com/apprenticeships",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "IOCL Marketing Division (Eastern) Apprentice 2026 — Result",
-      "notification_url": "https://iocl.com/admin/img/Apprenticeships/Files/63db2afaa13e47c28e10030d5da6b525.pdf",
-      "official_website": "https://www.iocl.com/apprenticeships"
+      "title": "IOCL Marketing Division (Eastern) Apprentice 2026 — Result"
     },
     {
       "id": "bob-wealth-management-2026-result",
       "job_id": "bob-wealth-management-2026",
+      "login_url": "https://bankofbaroda.bank.in/career/current-opportunities",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-10/Advertisement-Contractual-04-11-2026-03-18.pdf",
       "official_url": "https://www.bankofbaroda.bank.in/",
+      "official_website": "https://www.bankofbaroda.bank.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Bank of Baroda Wealth Management 2026 — Result",
-      "notification_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-10/Advertisement-Contractual-04-11-2026-03-18.pdf",
-      "login_url": "https://bankofbaroda.bank.in/career/current-opportunities",
-      "official_website": "https://www.bankofbaroda.bank.in/"
+      "title": "Bank of Baroda Wealth Management 2026 — Result"
     },
     {
       "id": "asrb-icar-technical-2026-result",
       "job_id": "asrb-icar-technical-2026",
+      "login_url": "https://oasis.asrb.gov.in/",
       "note": "Abhi jaari nahi hua — official site par check karein.",
       "official_url": "https://www.asrb.gov.in/",
+      "official_website": "https://asrb.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "ASRB ICAR Technical Assistant 2026 — Result",
-      "login_url": "https://oasis.asrb.gov.in/",
-      "official_website": "https://asrb.gov.in/"
+      "title": "ASRB ICAR Technical Assistant 2026 — Result"
     },
     {
       "id": "bihar-vidhan-sabha-jsa-attendant-2026-result",
       "job_id": "bihar-vidhan-sabha-jsa-attendant-2026",
       "note": "Abhi jaari nahi hua — official site par check karein.",
+      "notification_url": "https://vidhansabha.bihar.gov.in/Recruitment%20Advertisment.html",
       "official_url": "https://vidhansabha.bihar.gov.in/",
+      "official_website": "https://vidhansabha.bihar.gov.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "Bihar Vidhan Sabha JSA & Office Attendant 2026 — Result",
-      "notification_url": "https://vidhansabha.bihar.gov.in/Recruitment%20Advertisment.html",
-      "official_website": "https://vidhansabha.bihar.gov.in/"
+      "title": "Bihar Vidhan Sabha JSA & Office Attendant 2026 — Result"
     },
     {
       "id": "barc-oces-dgfs-2027-result",
       "job_id": "barc-oces-dgfs-2027",
       "note": "Abhi jaari nahi hua — official site par check karein. Final selection list Jun 2027 (3rd week) me aayegi.",
       "official_url": "https://www.barcocesexam.in/",
+      "official_website": "https://www.barcocesexam.in/",
       "status": "not_released",
       "status_hi": "अभी जारी नहीं हुआ",
-      "title": "BARC OCES/DGFS 2027 — Result",
-      "official_website": "https://www.barcocesexam.in/"
+      "title": "BARC OCES/DGFS 2027 — Result"
     },
     {
       "id": "delhi-police-constable-executive-2025-final-result",
       "instagram_post": null,
       "job_id": null,
       "note": "SSC ne Constable (Executive) Male and Female in Delhi Police Examination, 2025 ka Final Result 21 Dec 2026 ko ssc.gov.in par jaari kiya. 7,201 vacancies ke against 6,907 candidates provisionally selected (Male 4,189 + Female 2,356 + Male Ex-Servicemen 223 + Male Ex-Servicemen Commando 139). 231 candidates ka result withheld, 45 sealed cover me. Cut-off UR: Male 87.61788, Female 71.41803. Selected candidates ko Delhi Police Detailed Medical Examination (DME) ke liye jana hoga — schedule delhipolice.gov.in / ssc.gov.in par check karein. Result PDF me apna roll number search karein.",
+      "notification_url": "https://ssc.gov.in/home/notice-board?notice=osicuszlrfzbqpj54m68w",
       "official_url": "https://ssc.gov.in/api/attachment/uploads/masterData/Results/list1_selected_21122026.pdf",
+      "official_website": "https://ssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Delhi Police Constable (Executive) 2025 Final Result — 6,907 Selected",
-      "notification_url": "https://ssc.gov.in/home/notice-board?notice=osicuszlrfzbqpj54m68w",
-      "official_website": "https://ssc.gov.in/"
+      "title": "Delhi Police Constable (Executive) 2025 Final Result — 6,907 Selected"
     },
     {
       "id": "ssc-mts-havaldar-2025-frta-result",
@@ -2145,34 +2159,34 @@
       "job_id": null,
       "note": "SSC ne Multi Tasking (Non-Technical) Staff and Havaldar (CBIC & CBN) Examination, 2025 ka First Round of Tentative Allocation (FRTA) 18 Dec 2026 ko ssc.gov.in par jaari kiya. Kul 8,583 vacancies (MTS 7,565 + Havaldar 1,018) ke against 8,553 candidates provisionally shortlisted (MTS 7,565 + Havaldar 988). Ye final selection NAHI hai — agla stage Sliding Mechanism + Identity Verification SSC Regional Office me physically hoga, schedule ssc.gov.in par aayega. 491 candidates withheld. Apna roll number official List-I/List-II PDF me check karein.",
       "official_url": "https://ssc.gov.in/home/notice-board?notice=osicuszlrfzbqpj54m68w",
+      "official_website": "https://ssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "SSC MTS & Havaldar 2025 FRTA Result — 8,553 Shortlisted",
-      "official_website": "https://ssc.gov.in/"
+      "title": "SSC MTS & Havaldar 2025 FRTA Result — 8,553 Shortlisted"
     },
     {
       "id": "rpsc-ras-pre-2026-result",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://sso.rajasthan.gov.in/signin",
       "note": "RPSC ne Rajasthan State and Subordinate Services Combined Competitive (Prelims) Examination 2026 ka result 21 Dec 2026 ko rpsc.rajasthan.gov.in par jaari kiya. Pre exam 6 Dec 2026 ko hua tha, 607 posts (Advt. 02/2026-27) ke liye 12,744 candidates purely provisional roop se Mains ke liye qualified hue. Cut-off GEN (UR) 70.69, OBC 70.69, EWS 70.69, SC 60.85, ST 63.53 (200 me se). Apna roll number official result PDF me search karein; Mains ki date official site par check karte rahein.",
       "official_url": "https://rpsc.rajasthan.gov.in/Static/Result/A17B4A5C196C4398B7AF55B72032616D.pdf",
+      "official_website": "https://rpsc.rajasthan.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RPSC RAS Pre 2026 Result — 12,744 Qualified for Mains, Cut-off 70.69",
-      "login_url": "https://sso.rajasthan.gov.in/signin",
-      "official_website": "https://rpsc.rajasthan.gov.in/"
+      "title": "RPSC RAS Pre 2026 Result — 12,744 Qualified for Mains, Cut-off 70.69"
     },
     {
       "id": "aiims-cre5-group3-2026-result",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://aiimsexams.ac.in/auth/login",
       "note": "AIIMS New Delhi ne CRE-5 (Notice No. 93/2026) Group Code 3 - Data Entry Operator Grade A / Junior Administrative Assistant / LDC / UDC - ka CBT result 21 Dec 2026 ko aiimsexams.ac.in par jaari kiya (Result Notification No. 340-3/2026). CBT 31 Aug aur 7 Sep 2026 ko hua tha, 14,233 candidates provisionally qualified hue. Skill Test list alag se No. 341-3/2026 me aayi hai; Stage-II Skill Test tentative 13 Jan 2027 ko Delhi/NCR me hoga, admit card candidate dashboard se milega. Ye provisional result hai, final selection nahi - apna roll number official PDF me check karein.",
       "official_url": "https://www.aiimsexams.ac.in/landingpage/result",
+      "official_website": "https://www.aiimsexams.ac.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027",
-      "login_url": "https://aiimsexams.ac.in/auth/login",
-      "official_website": "https://www.aiimsexams.ac.in/"
+      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027"
     },
     {
       "id": "rrb-je-cen-04-2026-cbt1-result",
@@ -2180,22 +2194,22 @@
       "job_id": null,
       "note": "Railway Recruitment Boards ne CEN 04/2026 Junior Engineer (JE) / DMS / CMA (4,487 revised posts) ka CBT-1 result 21 Dec 2026 ko zone-wise jaari karna shuru kiya hai - apne RRB region ki result PDF me roll number check karein, dusre zone ki list me naam nahi milega. CBT-1 27-28 Oct aur 2 Nov 2026 ko hua tha. Scorecard login (registration number + date of birth) 5 Jan 2027, 11:55 PM tak khula hai. Shortlisted candidates ka CBT-2 tentative 19 Jan 2027 ko hoga. Ye shortlisting provisional hai, final selection nahi.",
       "official_url": "https://rrb.indianrailways.gov.in/",
+      "official_website": "https://rrb.indianrailways.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027",
-      "official_website": "https://rrb.indianrailways.gov.in/"
+      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027"
     },
     {
       "id": "iaf-agniveervayu-intake-02-2027-phase1-result",
       "instagram_post": null,
       "job_id": null,
+      "login_url": "https://iafrecruitment.edcil.co.in/agniveervayu/",
       "note": "Indian Air Force Agniveervayu Intake 02/2027 STAR Phase-I online exam (22-23 Sep 2026) ka result candidate login me jaari hai - official portal par news hai: Result of Phase-I online exam for Agniveervayu Intake 02/2027 is available in Candidate's Login ID. Public merit list PDF nahi hai, apna result/scorecard registered Email ID + password se login karke check karein. Qualify karne walon ka agla stage Phase-II hai: Document Verification, Physical Fitness Test (PFT) aur Adaptability Test I & II. Phase-I qualify karna final selection nahi hai.",
       "official_url": "https://iafrecruitment.edcil.co.in/agniveervayu/",
+      "official_website": "https://iafrecruitment.edcil.co.in/agniveervayu/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IAF Agniveervayu Intake 02/2027 Phase-I Result — Candidate Login Me Out",
-      "login_url": "https://iafrecruitment.edcil.co.in/agniveervayu/",
-      "official_website": "https://iafrecruitment.edcil.co.in/agniveervayu/"
+      "title": "IAF Agniveervayu Intake 02/2027 Phase-I Result — Candidate Login Me Out"
     },
     {
       "id": "wbsedcl-am-je-interview-shortlist-2026-result",
@@ -2203,11 +2217,11 @@
       "job_id": null,
       "note": "WBSEDCL (West Bengal State Electricity Distribution Company Limited) ne Notification No. MPP/2025/04 ke Assistant Manager (HR&A), Assistant Manager (F&A) aur Junior Engineer (Electrical) Grade-II (kul 447 posts) ke liye Personal Interview ki provisional shortlist official notice 22 Dec 2026 ko wbsedcl.in par jaari kar di hai. Shortlisted candidates Annexure-A (AM HR&A), Annexure-B (AM F&A), Annexure-C (JE) me apna Application No. search karein. Interview ka E-Admit Card 22 Dec 2026 se online application portal par existing login credentials se download hoga, email se bhi intimation bheja gaya hai. Interview date/venue apne e-admit card me diya hai. Ye provisional shortlist hai, final selection nahi; interview par sab documents ki self-attested photocopies saath le jayein.",
       "official_url": "https://www.wbsedcl.in/irj/go/km/docs/internet/new_website/pdf/Careers/Notice%20dtd.%2022.12.2026_22_12.pdf",
+      "official_website": "https://www.wbsedcl.in/",
+      "result_date": "2026-12-22",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "WBSEDCL AM & JE Interview Shortlist 2026 — 447 Posts, E-Admit Card Live",
-      "official_website": "https://www.wbsedcl.in/",
-      "result_date": "2026-12-22"
+      "title": "WBSEDCL AM & JE Interview Shortlist 2026 — 447 Posts, E-Admit Card Live"
     }
   ],
   "answer_keys": [
@@ -2215,26 +2229,26 @@
       "exam_date": "2026-12-15",
       "id": "up-pgt-2026-answer-key",
       "job_id": null,
+      "login_url": "https://www.upessc.net/upesscdec2026PGTQC/login.aspx",
       "note": "UPESSC Advt. No. 06/2026 Lecturer (PGT/Pravakta) written exam 15-16 Dec 2026 ki provisional answer key 19 Dec 2026 ko upessc.up.gov.in par jaari ho gayi hai. Question objection online 25 Dec 2026 raat 11:59 PM tak (window 19 Dec 9:30 PM se), fee Rs 100 per question (objection sahi nikla to fee refund, galat nikla to forfeit; saboot/argument jaruri). Login: Roll Number + Date of Birth. CORRECTION 22 Dec: pehle galti se 26 Dec likha gaya tha, sahi last date 25 Dec 2026 hai.",
       "notification_url": "https://upessc.up.gov.in/Notice/014c-ef4f-4811-a6b8-003a.pdf",
       "official_url": "https://www.upessc.net/upesscdec2026PGTQC/login.aspx",
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak",
-      "login_url": "https://www.upessc.net/upesscdec2026PGTQC/login.aspx"
+      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak"
     },
     {
       "exam_date": "2026-12-06",
       "id": "rpsc-ras-pre-2026-answer-key",
       "job_id": "rpsc-ras-2026",
+      "login_url": "https://sso.rajasthan.gov.in/signin",
       "note": "Model answer key + question paper 6 Dec 2026 ko jaari (exam usi din hua). Objection window 7–9 Dec 2026 (raat 12 baje tak), ₹100 per question, SSO Portal se. Mains 1–2 May 2027.",
       "official_url": "https://rpsc.rajasthan.gov.in/",
+      "official_website": "https://rpsc.rajasthan.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RPSC RAS Pre 2026 — Model Answer Key",
-      "login_url": "https://sso.rajasthan.gov.in/signin",
-      "official_website": "https://rpsc.rajasthan.gov.in/"
+      "title": "RPSC RAS Pre 2026 — Model Answer Key"
     }
   ],
   "admissions": []

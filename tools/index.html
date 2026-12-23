@@ -60,13 +60,20 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 #printArea{display:none}
 @media print{body>*{display:none!important}#printArea{display:block!important;margin:0;padding:0}#printArea img{width:100%;display:block}}
 @page{margin:0}
+.filelist{margin:10px 0;display:grid;gap:8px}
+.filerow{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line,#ddd);border-radius:10px;padding:8px 10px;flex-wrap:wrap}
+.filerow img{width:52px;height:52px;object-fit:cover;border-radius:8px;background:#fff}
+.filerow .nm{font-weight:800;word-break:break-all;flex:1;min-width:140px}
+.filerow .sz{font-size:14px;opacity:.85}
+.filerow button{border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:900;padding:7px 11px;border-radius:9px;cursor:pointer}
+.filerow button:disabled{opacity:.45;cursor:default}
 </style></head>
 <body>
 <div class="topbar">✅ Free Student Tools PRO &nbsp;|&nbsp; <span data-i18n="privacy">फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है</span></div>
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261225">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223b">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -297,25 +304,53 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label><input type="checkbox" id="pdfPageNum"> पेज नंबर लगाएँ</label></div>
 <button class="btn blue" id="pdfStamp" disabled>💧 वॉटरमार्क/नंबर लगाएँ</button>
 </div>
-<button class="btn" id="imgToPdfGo" disabled>🖼️ इमेज से PDF बनाएँ</button>
-</section>
-
-<!-- BATCH -->
-<section id="tab-batch" style="display:none">
-<h2 class="sec green">🗂️ Batch — एक साथ कई फ़ोटो कंप्रेस / रिसाइज़ / कन्वर्ट</h2>
-<label>कई फ़ोटो चुनें</label>
-<input type="file" id="batchFiles" accept="image/*,.heic,.heif" multiple>
+<h3 class="sub">🖼️ JPG / फ़ोटो → PDF (Fix Size KB नियम के साथ)</h3>
+<p class="info">ऊपर चुनी इमेज यहाँ क्रम से दिखेंगी — ⬆️⬇️ से क्रम बदलें, ⟳ से घुमाएँ, 🗑️ से हटाएँ। Min–Max KB देने पर PDF उसी साइज़ के अंदर ऑटो बेस्ट क्वालिटी में बनेगी (0 = कोई सीमा नहीं)।</p>
+<div id="imgPdfList" class="filelist"></div>
 <div class="row3">
-<div><label>चौड़ाई px (0 = असली)</label><input type="number" id="batchW" value="0" min="0" max="6000"></div>
-<div><label>ऊँचाई px (0 = अनुपात से)</label><input type="number" id="batchH" value="0" min="0" max="6000"></div>
-<div><label>फ़ॉर्मेट</label><select id="batchFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="bmp">BMP</option></select></div>
+<div><label>पेज साइज़</label><select id="imgPdfPage"><option value="a4" selected>A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="letter">Letter</option><option value="legal">Legal</option><option value="custom">Custom (mm लिखें)</option><option value="fit">फ़ोटो के साइज़ का पेज</option></select></div>
+<div><label>Custom चौड़ाई (mm)</label><input type="number" id="imgPdfWmm" value="210" min="30" max="1000"></div>
+<div><label>Custom ऊँचाई (mm)</label><input type="number" id="imgPdfHmm" value="297" min="30" max="1000"></div>
+</div>
+<div class="row3">
+<div><label>पेज दिशा (Orientation)</label><select id="imgPdfOrient"><option value="auto" selected>Auto (फ़ोटो जैसी)</option><option value="portrait">Portrait (खड़ा)</option><option value="landscape">Landscape (लेटा)</option></select></div>
+<div><label>एक पेज पर फ़ोटो</label><select id="imgPdfPer"><option value="1" selected>1 फ़ोटो = 1 पेज</option><option value="2">2 फ़ोटो / पेज</option><option value="4">4 फ़ोटो / पेज (शीट)</option><option value="6">6 फ़ोटो / पेज (शीट)</option><option value="9">9 फ़ोटो / पेज (शीट)</option></select></div>
+<div><label>किनारा Margin (mm)</label><input type="number" id="imgPdfMargin" value="10" min="0" max="60"></div>
+</div>
+<div class="row3">
+<div><label>PDF न्यूनतम (Min KB, 0 = नहीं)</label><input type="number" id="imgPdfMinKB" value="0" min="0"></div>
+<div><label>PDF अधिकतम (Max KB, 0 = नहीं)</label><input type="number" id="imgPdfMaxKB" value="0" min="0"></div>
+<div><label>क्वालिटी</label><select id="imgPdfQ"><option value="0.92" selected>अच्छी (Auto Best)</option><option value="0.75">सामान्य</option><option value="0.55">छोटा साइज़</option></select></div>
 </div>
 <div class="row">
-<div><label>न्यूनतम KB (0 = कोई नहीं)</label><input type="number" id="batchMinKB" value="0" min="0"></div>
-<div><label>अधिकतम KB (0 = कोई नहीं)</label><input type="number" id="batchMaxKB" value="100" min="0"></div>
+<div><label>PDF का नाम</label><input type="text" id="imgPdfName" value="photos-to-pdf"></div>
+<div><label>&nbsp;</label><button class="btn" id="imgToPdfGo" disabled style="margin-top:0">🖼️ JPG से PDF बनाएँ (Fix Size)</button></div>
 </div>
-<p class="info" id="batchInfo">फ़ोटो चुनें — सब एक ZIP में डाउनलोड होंगी।</p>
-<button class="btn" id="batchGo" disabled>⬇️ Batch प्रोसेस करके ZIP डाउनलोड करें</button>
+<p class="info" id="imgPdfInfo">फ़ोटो चुनें — क्रम/रोटेट करके Fix Size PDF बनाएँ।</p>
+</section>
+
+<!-- BATCH / BULK -->
+<section id="tab-batch" style="display:none">
+<h2 class="sec green">🗂️ Bulk कंप्रेस — एक साथ कई PDF + फ़ोटो (Fix Size KB)</h2>
+<label>कई फ़ाइल एक साथ चुनें — PDF, JPG, PNG, WebP सब चलेंगी (मिक्स भी)</label>
+<input type="file" id="batchFiles" accept="application/pdf,image/*,.heic,.heif" multiple>
+<p class="info">हर फ़ाइल उसी Min–Max KB नियम से कंप्रेस होगी — जैसे फ़ोटो 30–50 KB, PDF 100–200 KB। हर फ़ाइल का पहले → बाद का साइज़ नीचे दिखेगा, अलग-अलग डाउनलोड भी होगा और सब एक ZIP में भी। फ़ाइल कहीं अपलोड नहीं होती।</p>
+<div class="row3">
+<div><label>तैयार नियम (Preset)</label><select id="batchPreset"><option value="custom" selected>अपना Min–Max लिखें</option><option value="30-50">फ़ोटो 30–50 KB</option><option value="20-50">फ़ोटो 20–50 KB</option><option value="10-20">हस्ताक्षर 10–20 KB</option><option value="50-100">फ़ोटो 50–100 KB</option><option value="100-200">PDF/दस्तावेज़ 100–200 KB</option><option value="200-500">PDF 200–500 KB</option><option value="0-100">सिर्फ़ 100 KB के अंदर</option></select></div>
+<div><label>न्यूनतम KB (Min, 0 = कोई नहीं)</label><input type="number" id="batchMinKB" value="30" min="0"></div>
+<div><label>अधिकतम KB (Max, 0 = कोई नहीं)</label><input type="number" id="batchMaxKB" value="50" min="0"></div>
+</div>
+<div class="row3">
+<div><label>फ़ोटो चौड़ाई px (0 = असली)</label><input type="number" id="batchW" value="0" min="0" max="6000"></div>
+<div><label>फ़ोटो ऊँचाई px (0 = अनुपात से)</label><input type="number" id="batchH" value="0" min="0" max="6000"></div>
+<div><label>फ़ोटो फ़ॉर्मेट</label><select id="batchFormat"><option value="jpg">JPG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="bmp">BMP</option></select></div>
+</div>
+<p class="info" id="batchInfo">फ़ाइल चुनें — PDF और फ़ोटो एक साथ भी चलेंगी।</p>
+<div class="row">
+<button class="btn" id="batchGo" disabled>🗜️ Bulk कंप्रेस शुरू करें</button>
+<button class="btn blue" id="batchZip" disabled>⬇️ सब एक ZIP में डाउनलोड करें</button>
+</div>
+<div id="batchResults" class="filelist"></div>
 </section>
 
 <!-- UTILS -->
@@ -357,7 +392,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261225">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223b">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="printArea"></div>
 
@@ -461,8 +496,8 @@ async function compressToRange(canvas,minKB,maxKB,format){
 
 /* ---------- i18n + theme ---------- */
 const I18N={
- hi:{privacy:"फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है",title:"स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो",lang:"भाषा / Language",theme:"थीम / Theme",install:"ऐप इंस्टॉल करें",note:"फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇",tabPhoto:"फ़ोटो एडिटर",tabSign:"हस्ताक्षर एडिटर",tabSheet:"पासपोर्ट फ़ोटो शीट",tabPdf:"PDF टूल्स",tabBatch:"Batch (एक साथ कई)",tabUtils:"अन्य टूल्स",drop:"फ़ोटो यहाँ खींचकर छोड़ें, पेस्ट करें (Ctrl+V), या नीचे से चुनें",choosePhoto:"फ़ोटो चुनें",camera:"कैमरा से फ़ोटो लें",examPreset:"सरकारी परीक्षा प्रीसेट (फ़ोटो + हस्ताक्षर साइज़)",sizePreset:"साइज़ चुनें (Preset)",kbRange:"फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट",exactKb:"ठीक इतने KB (Exact Target — Max KB वाला नंबर)",lockDim:"साइज़ (px) लॉक रखें — कंप्रेस में px न बदलें",zoomHint:"ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें",bgColor:"बैकग्राउंड रंग"},
- en:{privacy:"Photo/sign/PDF is never uploaded — everything is made on your phone",title:"Student Tools PRO — Photo, Signature & PDF Studio",lang:"Language / भाषा",theme:"Theme / थीम",install:"Install App",note:"Photo, signature and PDF are never uploaded — everything runs in your browser. Pick a tool below 👇",tabPhoto:"Photo Editor",tabSign:"Signature Editor",tabSheet:"Passport Photo Sheet",tabPdf:"PDF Tools",tabBatch:"Batch",tabUtils:"Utilities",drop:"Drag & drop photo here, paste (Ctrl+V), or choose below",choosePhoto:"Choose Photo",camera:"Take Photo (Camera)",examPreset:"Govt Exam Preset (photo + signature size)",sizePreset:"Size Preset",kbRange:"File Size (KB) — auto best between min and max",exactKb:"Exact target KB (the Max KB number)",lockDim:"Lock dimensions (px) while compressing",zoomHint:"Zoom — pinch with two fingers or mouse scroll, drag photo into place",bgColor:"Background Colour"}};
+ hi:{privacy:"फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है",title:"स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो",lang:"भाषा / Language",theme:"थीम / Theme",install:"ऐप इंस्टॉल करें",note:"फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇",tabPhoto:"फ़ोटो एडिटर",tabSign:"हस्ताक्षर एडिटर",tabSheet:"पासपोर्ट फ़ोटो शीट",tabPdf:"PDF टूल्स",tabBatch:"Bulk कंप्रेस (एक साथ कई)",tabUtils:"अन्य टूल्स",drop:"फ़ोटो यहाँ खींचकर छोड़ें, पेस्ट करें (Ctrl+V), या नीचे से चुनें",choosePhoto:"फ़ोटो चुनें",camera:"कैमरा से फ़ोटो लें",examPreset:"सरकारी परीक्षा प्रीसेट (फ़ोटो + हस्ताक्षर साइज़)",sizePreset:"साइज़ चुनें (Preset)",kbRange:"फ़ाइल साइज़ (KB) — न्यूनतम से अधिकतम के बीच ऑटो बेस्ट",exactKb:"ठीक इतने KB (Exact Target — Max KB वाला नंबर)",lockDim:"साइज़ (px) लॉक रखें — कंप्रेस में px न बदलें",zoomHint:"ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें",bgColor:"बैकग्राउंड रंग"},
+ en:{privacy:"Photo/sign/PDF is never uploaded — everything is made on your phone",title:"Student Tools PRO — Photo, Signature & PDF Studio",lang:"Language / भाषा",theme:"Theme / थीम",install:"Install App",note:"Photo, signature and PDF are never uploaded — everything runs in your browser. Pick a tool below 👇",tabPhoto:"Photo Editor",tabSign:"Signature Editor",tabSheet:"Passport Photo Sheet",tabPdf:"PDF Tools",tabBatch:"Bulk Compress",tabUtils:"Utilities",drop:"Drag & drop photo here, paste (Ctrl+V), or choose below",choosePhoto:"Choose Photo",camera:"Take Photo (Camera)",examPreset:"Govt Exam Preset (photo + signature size)",sizePreset:"Size Preset",kbRange:"File Size (KB) — auto best between min and max",exactKb:"Exact target KB (the Max KB number)",lockDim:"Lock dimensions (px) while compressing",zoomHint:"Zoom — pinch with two fingers or mouse scroll, drag photo into place",bgColor:"Background Colour"}};
 $("langSel").onchange=e=>{const d=I18N[e.target.value]||I18N.hi;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k];});
   document.documentElement.lang=e.target.value;};
@@ -1121,44 +1156,65 @@ $("pdfFile").onchange=async e=>{
 async function loadFirstPdf(){
   return PDFLib.PDFDocument.load(await pdfFiles[0].arrayBuffer());
 }
+async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
+  if(!window.pdfjsLib||!window.PDFLib)throw new Error("PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके पेज refresh करें।");
+  pdfjsLib.GlobalWorkerOptions.workerSrc=
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
+  const minB=(minKB||0)*1024,target=maxKB?maxKB*1024:Infinity;
+  const src=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let scale=1.7,q=quality||0.7,out=null;
+  for(let attempt=0;attempt<7;attempt++){
+    const doc=await PDFLib.PDFDocument.create();
+    for(let i=1;i<=src.numPages;i++){
+      if(onProgress)onProgress(i,src.numPages);
+      const page=await src.getPage(i);
+      const vp1=page.getViewport({scale:1});
+      const vp=page.getViewport({scale});
+      const c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(vp.width));c.height=Math.max(1,Math.round(vp.height));
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      const jpg=await blobOf(c,"image/jpeg",q);
+      const img=await doc.embedJpg(await jpg.arrayBuffer());
+      const p=doc.addPage([vp1.width,vp1.height]);
+      p.drawImage(img,{x:0,y:0,width:vp1.width,height:vp1.height});
+    }
+    out=await doc.save();
+    if(out.length<=target)break;
+    scale*=0.7;q=Math.max(0.25,q-0.13);
+  }
+  let note="";
+  if(out.length>target)note="⚠️ "+maxKB+" KB के अंदर नहीं आया ("+kb(out.length)+" KB बना) — पेज ज़्यादा/बड़े हैं, Max KB बढ़ाकर फिर कोशिश करें। सबसे छोटी संभव फ़ाइल दी गई है।";
+  if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(Math.max(0,minB-out.length-2))+"\n");
+    const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
+  return{blob:new Blob([out],{type:"application/pdf"}),note,pages:src.numPages};
+}
 $("pdfGo").onclick=async()=>{
   if(!pdfFiles.length)return;
-  if(!window.pdfjsLib||!window.PDFLib){
-    $("pdfInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके पेज refresh करें।";return;}
   $("pdfGo").disabled=true;
   try{
-    pdfjsLib.GlobalWorkerOptions.workerSrc=
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    const minB=(+$("pdfMinKB").value||0)*1024,target=(+$("pdfMaxKB").value||200)*1024;
-    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
-    let scale=1.7,quality=parseFloat($("pdfQ").value),out=null;
-    for(let attempt=0;attempt<6;attempt++){
-      const doc=await PDFLib.PDFDocument.create();
-      for(let i=1;i<=src.numPages;i++){
-        $("pdfInfo").textContent="⏳ कंप्रेस हो रहा है… पेज "+i+"/"+src.numPages;
-        const page=await src.getPage(i);
-        const vp1=page.getViewport({scale:1});
-        const vp=page.getViewport({scale});
-        const c=document.createElement("canvas");
-        c.width=Math.round(vp.width);c.height=Math.round(vp.height);
-        const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
-        await page.render({canvasContext:ctx,viewport:vp}).promise;
-        const jpg=await blobOf(c,"image/jpeg",quality);
-        const img=await doc.embedJpg(await jpg.arrayBuffer());
-        const p=doc.addPage([vp1.width,vp1.height]); // exact original page size (points)
-        p.drawImage(img,{x:0,y:0,width:vp1.width,height:vp1.height});
+    const minKB=+$("pdfMinKB").value||0,maxKB=+$("pdfMaxKB").value||0;
+    const quality=parseFloat($("pdfQ").value);
+    if(pdfFiles.length===1){
+      const r=await compressPdfFile(pdfFiles[0],minKB,maxKB,quality,
+        (i,n)=>{$("pdfInfo").textContent="⏳ कंप्रेस हो रहा है… पेज "+i+"/"+n;});
+      download(r.blob,pdfFiles[0].name.replace(/\.pdf$/i,"")+"-compressed.pdf");
+      $("pdfInfo").textContent="✅ हो गया: "+kb(pdfFiles[0].size)+" KB → "+kb(r.blob.size)+" KB"+
+        (r.note?"\n"+r.note:"")+"\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
+    }else{
+      const zip=new JSZip();let done=0;const lines=[];
+      for(const f of pdfFiles){
+        try{
+          const r=await compressPdfFile(f,minKB,maxKB,quality,
+            (i,n)=>{$("pdfInfo").textContent="⏳ "+f.name+" — पेज "+i+"/"+n;});
+          zip.file(f.name.replace(/\.pdf$/i,"")+"-compressed.pdf",r.blob);
+          done++;lines.push("✅ "+f.name+": "+kb(f.size)+" KB → "+kb(r.blob.size)+" KB"+(r.note?" "+r.note:""));
+        }catch(e){lines.push("❌ "+f.name+": "+e.message);}
       }
-      out=await doc.save();
-      if(out.length<=target)break;
-      scale*=0.72;quality=Math.max(0.3,quality-0.13);
+      if(done)download(await zip.generateAsync({type:"blob"}),"bulk-pdf-compressed.zip");
+      $("pdfInfo").textContent=lines.join("\n")+"\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
     }
-    if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(Math.max(0,minB-out.length-2))+"\n");
-      const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
-    download(new Blob([out],{type:"application/pdf"}),
-      pdfFiles[0].name.replace(/\.pdf$/i,"")+"-compressed.pdf");
-    $("pdfInfo").textContent="✅ हो गया: "+kb(pdfFiles[0].size)+" KB → "+kb(out.length)+" KB"+
-      (out.length>target?"\n⚠️ लक्ष्य से बड़ा रहा — क्वालिटी और कम करके फिर कोशिश करें।":"")+
-      "\nनोट: कंप्रेस में पेज इमेज बन जाते हैं, searchable text नहीं रहता।";
   }catch(err){$("pdfInfo").textContent="❌ कंप्रेस नहीं हुआ: "+err.message+" — password वाली PDF पहले unlock करें।";}
   $("pdfGo").disabled=false;
 };
@@ -1287,52 +1343,189 @@ $("pdfStamp").onclick=async()=>{
     $("pdfInfo").textContent="✅ वॉटरमार्क/पेज नंबर लग गया।";
   }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message+" (हिंदी वॉटरमार्क PDF font में नहीं चलता — English लिखें)";}
 };
-let imgPdfFiles=[];
-$("imgToPdfFiles").onchange=e=>{imgPdfFiles=[...e.target.files];
-  $("imgToPdfGo").disabled=!imgPdfFiles.length;};
-$("imgToPdfGo").onclick=async()=>{
-  try{
-    const doc=await PDFLib.PDFDocument.create();
-    for(const f of imgPdfFiles){
-      const bmp=await loadImageFile(f),c=imgToCanvas(bmp,2000);
-      const jpg=await blobOf(c,"image/jpeg",0.92);
-      const img=await doc.embedJpg(await jpg.arrayBuffer());
-      const page=doc.addPage([595.28,841.89]); // A4
-      const sc=Math.min((595.28-48)/img.width,(841.89-48)/img.height);
-      page.drawImage(img,{x:(595.28-img.width*sc)/2,y:(841.89-img.height*sc)/2,
-        width:img.width*sc,height:img.height*sc});
-    }
-    download(new Blob([await doc.save()],{type:"application/pdf"}),"images-to-pdf.pdf");
-    $("pdfInfo").textContent="✅ "+imgPdfFiles.length+" इमेज से PDF बन गई (A4)।";
-  }catch(err){$("pdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+let imgPdfFiles=[]; // {file,rot,url}
+function renderImgPdfList(){
+  const box=$("imgPdfList");box.innerHTML="";
+  imgPdfFiles.forEach((it,i)=>{
+    const row=document.createElement("div");row.className="filerow";
+    const im=document.createElement("img");im.src=it.url;im.alt="";
+    im.style.transform="rotate("+it.rot+"deg)";
+    const nm=document.createElement("div");nm.className="nm";
+    nm.textContent=(i+1)+". "+it.file.name;
+    const sz=document.createElement("div");sz.className="sz";
+    sz.textContent=kb(it.file.size)+" KB"+(it.rot?" · "+it.rot+"°":"");
+    const mk=(label,title,fn,dis)=>{const b=document.createElement("button");
+      b.type="button";b.textContent=label;b.title=title;b.disabled=!!dis;
+      b.onclick=()=>{fn();renderImgPdfList();};return b;};
+    row.append(im,nm,sz,
+      mk("⬆️","ऊपर",()=>{const t=imgPdfFiles[i-1];imgPdfFiles[i-1]=imgPdfFiles[i];imgPdfFiles[i]=t;},i===0),
+      mk("⬇️","नीचे",()=>{const t=imgPdfFiles[i+1];imgPdfFiles[i+1]=imgPdfFiles[i];imgPdfFiles[i]=t;},i===imgPdfFiles.length-1),
+      mk("⟳","90° घुमाएँ",()=>{it.rot=(it.rot+90)%360;}),
+      mk("🗑️","हटाएँ",()=>{URL.revokeObjectURL(it.url);imgPdfFiles.splice(i,1);
+        $("imgToPdfGo").disabled=!imgPdfFiles.length;}));
+    box.appendChild(row);
+  });
+  $("imgPdfInfo").textContent=imgPdfFiles.length
+    ?imgPdfFiles.length+" फ़ोटो तैयार हैं — क्रम/रोटेट ठीक करके PDF बनाएँ।"
+    :"फ़ोटो चुनें — क्रम/रोटेट करके Fix Size PDF बनाएँ।";
+}
+$("imgToPdfFiles").onchange=e=>{
+  [...e.target.files].forEach(f=>imgPdfFiles.push({file:f,rot:0,url:URL.createObjectURL(f)}));
+  e.target.value="";
+  $("imgToPdfGo").disabled=!imgPdfFiles.length;
+  renderImgPdfList();
 };
-/* ---------- batch ---------- */
-let batchFiles=[];
-$("batchFiles").onchange=e=>{batchFiles=[...e.target.files];
+async function rotatedCanvas(file,rot,maxSide){
+  const bmp=await loadImageFile(file);
+  let c=imgToCanvas(bmp,maxSide);
+  if(rot%360){const out=document.createElement("canvas");
+    const swap=rot%180!==0;
+    out.width=swap?c.height:c.width;out.height=swap?c.width:c.height;
+    const ctx=out.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,out.width,out.height);
+    ctx.translate(out.width/2,out.height/2);ctx.rotate(rot*Math.PI/180);
+    ctx.drawImage(c,-c.width/2,-c.height/2);c=out;}
+  return c;
+}
+$("imgToPdfGo").onclick=async()=>{
+  if(!imgPdfFiles.length)return;
+  if(!window.PDFLib){$("imgPdfInfo").textContent="❌ PDF लाइब्रेरी लोड नहीं हुई — पेज refresh करें।";return;}
+  const btn=$("imgToPdfGo");btn.disabled=true;
+  try{
+    let minKB=+$("imgPdfMinKB").value||0,maxKB=+$("imgPdfMaxKB").value||0;
+    if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
+    const minB=minKB*1024,target=maxKB?maxKB*1024:Infinity;
+    const per=+$("imgPdfPer").value||1;
+    const marginMm=clamp(+$("imgPdfMargin").value||0,0,60);
+    const orient=$("imgPdfOrient").value,pageSel=$("imgPdfPage").value;
+    const SIZES={a4:[595.28,841.89],a5:[419.53,595.28],letter:[612,792],legal:[612,1008]};
+    const mmPt=mm=>mm*72/25.4;
+    let quality=parseFloat($("imgPdfQ").value)||0.92,maxSide=2200,out=null,pages=0;
+    for(let attempt=0;attempt<7;attempt++){
+      const doc=await PDFLib.PDFDocument.create();
+      const canvases=[];
+      for(let i=0;i<imgPdfFiles.length;i++){
+        $("imgPdfInfo").textContent="⏳ PDF बन रही है… फ़ोटो "+(i+1)+"/"+imgPdfFiles.length+
+          (attempt?" (साइज़ ठीक करने की कोशिश "+(attempt+1)+")":"");
+        canvases.push(await rotatedCanvas(imgPdfFiles[i].file,imgPdfFiles[i].rot,maxSide));
+      }
+      const cols=per===1?1:per===2?1:per===4?2:per===6?2:3;
+      const rows=Math.ceil(per/cols);
+      for(let s0=0;s0<canvases.length;s0+=per){
+        const group=canvases.slice(s0,s0+per);
+        let pw,ph;
+        if(pageSel==="fit"&&per===1){pw=group[0].width*72/150;ph=group[0].height*72/150;}
+        else if(pageSel==="custom"){pw=mmPt(clamp(+$("imgPdfWmm").value||210,30,1000));
+          ph=mmPt(clamp(+$("imgPdfHmm").value||297,30,1000));}
+        else{[pw,ph]=SIZES[pageSel]||SIZES.a4;}
+        const first=group[0],landscapeImg=first.width>first.height;
+        if(orient==="landscape"&&pw<ph)[pw,ph]=[ph,pw];
+        if(orient==="portrait"&&pw>ph)[pw,ph]=[ph,pw];
+        if(orient==="auto"&&per===1&&pageSel!=="fit"){
+          if(landscapeImg&&pw<ph)[pw,ph]=[ph,pw];
+          if(!landscapeImg&&pw>ph)[pw,ph]=[ph,pw];}
+        const page=doc.addPage([pw,ph]);
+        const m=mmPt(marginMm),gap=mmPt(4);
+        const cellW=(pw-2*m-(cols-1)*gap)/cols,cellH=(ph-2*m-(rows-1)*gap)/rows;
+        for(let j=0;j<group.length;j++){
+          const c=group[j];
+          const jpg=await blobOf(c,"image/jpeg",quality);
+          const img=await doc.embedJpg(await jpg.arrayBuffer());
+          const sc=Math.min(cellW/c.width,cellH/c.height);
+          const w=c.width*sc,h=c.height*sc;
+          const cx=m+(j%cols)*(cellW+gap),cyTop=m+Math.floor(j/cols)*(cellH+gap);
+          page.drawImage(img,{x:cx+(cellW-w)/2,y:ph-cyTop-cellH+(cellH-h)/2,width:w,height:h});
+        }
+      }
+      pages=doc.getPageCount();
+      out=await doc.save();
+      if(out.length<=target)break;
+      quality=Math.max(0.25,quality-0.14);maxSide=Math.round(maxSide*0.72);
+    }
+    let note="";
+    if(out.length>target)note="\n⚠️ "+maxKB+" KB के अंदर नहीं आया ("+kb(out.length)+" KB बना) — Max KB बढ़ाएँ या फ़ोटो कम करें। सबसे छोटी संभव PDF दी गई है।";
+    if(out.length<minB){const pad=new TextEncoder().encode("\n%"+ " ".repeat(Math.max(0,minB-out.length-2))+"\n");
+      const merged=new Uint8Array(out.length+pad.length);merged.set(out);merged.set(pad,out.length);out=merged;}
+    const name=($("imgPdfName").value.trim()||"photos-to-pdf").replace(/\.pdf$/i,"")+".pdf";
+    download(new Blob([out],{type:"application/pdf"}),name);
+    $("imgPdfInfo").textContent="✅ "+imgPdfFiles.length+" फ़ोटो से "+pages+" पेज की PDF बन गई — साइज़ "+kb(out.length)+" KB"+
+      (maxKB?" (नियम: "+(minKB?minKB+"–":"")+"Max "+maxKB+" KB)":"")+note;
+  }catch(err){$("imgPdfInfo").textContent="❌ नहीं हुआ: "+err.message;}
+  btn.disabled=false;
+};
+/* ---------- batch / bulk compress (PDF + photo mix) ---------- */
+let batchFiles=[],batchResults=[];
+$("batchPreset").onchange=e=>{
+  if(e.target.value==="custom")return;
+  const[a,b]=e.target.value.split("-").map(Number);
+  $("batchMinKB").value=a;$("batchMaxKB").value=b;
+};
+$("batchFiles").onchange=e=>{
+  batchFiles=[...e.target.files];
   $("batchGo").disabled=!batchFiles.length;
-  $("batchInfo").textContent=batchFiles.length+" फ़ोटो चुनी गईं।";};
+  const pdfs=batchFiles.filter(f=>/\.pdf$/i.test(f.name)||f.type==="application/pdf").length;
+  $("batchInfo").textContent=batchFiles.length
+    ?batchFiles.length+" फ़ाइल चुनी गईं ("+pdfs+" PDF, "+(batchFiles.length-pdfs)+" फ़ोटो) — कुल "+kb(batchFiles.reduce((a,f)=>a+f.size,0))+" KB। Min–Max KB नियम चुनकर Bulk कंप्रेस दबाएँ।"
+    :"फ़ाइल चुनें — PDF और फ़ोटो एक साथ भी चलेंगी।";
+};
 $("batchGo").onclick=async()=>{
-  const zip=new JSZip();let done=0,failed=[];
+  if(!batchFiles.length)return;
+  const go=$("batchGo");go.disabled=true;$("batchZip").disabled=true;
+  batchResults=[];$("batchResults").innerHTML="";
   const W=+$("batchW").value||0,H=+$("batchH").value||0,fmt=$("batchFormat").value;
-  const minKB=+$("batchMinKB").value||0,maxKB=+$("batchMaxKB").value||0;
+  let minKB=+$("batchMinKB").value||0,maxKB=+$("batchMaxKB").value||0;
+  if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
+  const usedNames=new Set();
+  const uniq=name=>{let n=name,i=2;while(usedNames.has(n.toLowerCase())){
+    n=name.replace(/(\.[^.]+)$/,"-"+(i++)+"$1");}usedNames.add(n.toLowerCase());return n;};
+  let done=0,failed=0;
   for(const f of batchFiles){
+    const row=document.createElement("div");row.className="filerow";
+    const nm=document.createElement("div");nm.className="nm";nm.textContent=f.name;
+    const sz=document.createElement("div");sz.className="sz";sz.textContent="⏳ हो रहा है…";
+    row.append(nm,sz);$("batchResults").appendChild(row);
     try{
-      const bmp=await loadImageFile(f);
-      let w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
-      if(W&&H){w=W;h=H;}else if(W){h=Math.round(h*W/w);w=W;}
-      else if(H){w=Math.round(w*H/h);h=H;}
-      const c=document.createElement("canvas");c.width=w;c.height=h;
-      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
-      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
-      ctx.drawImage(bmp,0,0,w,h);
-      const r=await compressToRange(c,minKB,maxKB,fmt);
-      zip.file(f.name.replace(/\.[^.]+$/,"")+"-"+w+"x"+h+"."+fmt,r.blob);
-      done++;$("batchInfo").textContent="⏳ "+done+"/"+batchFiles.length+" हो गईं…";
-    }catch(e){failed.push(f.name);}
+      let blob,outName,note="";
+      if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){
+        const r=await compressPdfFile(f,minKB,maxKB,0.7,
+          (i,n)=>{sz.textContent="⏳ PDF पेज "+i+"/"+n+"…";});
+        blob=r.blob;note=r.note;
+        outName=uniq(f.name.replace(/\.pdf$/i,"")+"-compressed.pdf");
+      }else{
+        const bmp=await loadImageFile(f);
+        let w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+        if(W&&H){w=W;h=H;}else if(W){h=Math.round(h*W/w);w=W;}
+        else if(H){w=Math.round(w*H/h);h=H;}
+        const c=document.createElement("canvas");c.width=w;c.height=h;
+        const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+        ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+        ctx.drawImage(bmp,0,0,w,h);
+        const r=await compressToRange(c,minKB,maxKB,fmt);
+        blob=r.blob;note=r.note;
+        outName=uniq(f.name.replace(/\.[^.]+$/,"")+"-"+w+"x"+h+"."+fmt);
+      }
+      batchResults.push({name:outName,blob});
+      sz.textContent=kb(f.size)+" KB → "+kb(blob.size)+" KB ✅"+(note?" "+note:"");
+      const dl=document.createElement("button");dl.type="button";dl.textContent="⬇️ डाउनलोड";
+      dl.onclick=()=>download(blob,outName);
+      row.appendChild(dl);
+      done++;
+    }catch(e){failed++;sz.textContent="❌ नहीं हुई: "+e.message;}
+    $("batchInfo").textContent="⏳ "+(done+failed)+"/"+batchFiles.length+" फ़ाइल हो गईं…";
   }
-  download(await zip.generateAsync({type:"blob"}),"batch-photos.zip");
-  $("batchInfo").textContent="✅ "+done+" फ़ोटो ZIP में डाउनलोड हो गईं।"+
-    (failed.length?"\n❌ नहीं हुईं: "+failed.join(", "):"");
+  $("batchZip").disabled=!batchResults.length;
+  const totIn=batchFiles.reduce((a,f)=>a+f.size,0);
+  const totOut=batchResults.reduce((a,r)=>a+r.blob.size,0);
+  $("batchInfo").textContent="✅ Bulk कंप्रेस पूरा: "+done+" फ़ाइल तैयार"+
+    (failed?", "+failed+" नहीं हुईं":"")+" · कुल "+kb(totIn)+" KB → "+kb(totOut)+" KB।"+
+    "\nहर फ़ाइल अलग डाउनलोड करें या सब एक ZIP में लें 👇";
+  go.disabled=false;
+};
+$("batchZip").onclick=async()=>{
+  if(!batchResults.length)return;
+  const zip=new JSZip();
+  batchResults.forEach(r=>zip.file(r.name,r.blob));
+  download(await zip.generateAsync({type:"blob"}),"bulk-compressed.zip");
+  $("batchInfo").textContent="✅ "+batchResults.length+" फ़ाइल ZIP में डाउनलोड हो गईं।";
 };
 /* ---------- utilities ---------- */
 let utilImg=null,utilFile=null;

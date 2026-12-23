@@ -3,8 +3,8 @@
 Sarkari Result style ka alag sarkari blog — Latest Jobs, Admit Card, Results aur Answer Key.
 Ye ARIPH ke existing tech blog (thetechnicalserver.blogspot.com) se bilkul alag hai.
 
-- Jobs: 51 · Admit Card: 43 · Results: 31 · Answer Key: 2
-- Last updated: 2026-12-22
+- Jobs: 51 · Admit Card: 43 · Results: 32 · Answer Key: 2
+- Last updated: 2026-12-23
 - Data source: `data/jobs.json` (official notification se verified)
 
 ## GitHub Pages par live karna

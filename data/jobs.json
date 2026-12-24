@@ -1823,12 +1823,12 @@
       "job_id": "ibps-clerk-2026",
       "login_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
       "note": "UPDATE 24 Dec 2026: IBPS ne 23 Dec 2026 ko CRP-CSA-XVI ka corrigendum jaari karke indicative vacancies update kar di hain (state/bank-wise updated list official Annexure-I me hai; kul total corrigendum me printed nahi hai, isliye apne state ki updated vacancy official PDF me check karein). Prelims ke scores official site par 23 Dec se 30 Dec 2026 tak login karke dekhe ja sakte hain. Online Main Examination 27 Dec 2026 ko hoga; Mains call letter download ki last date bhi 27 Dec 2026 hai. Call letter ibps.in par Registration No./Roll No. + Password/Date of Birth se download karke print nikalein, centre aur reporting time check karein.",
+      "notification_url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf",
       "official_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
       "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter, Vacancies Updated + Pre Scorecard",
-      "notification_url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf"
+      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter, Vacancies Updated + Pre Scorecard"
     },
     {
       "exam_date": "2026-12-26",
@@ -1873,6 +1873,58 @@
     }
   ],
   "results": [
+    {
+      "id": "upsssc-regional-youth-welfare-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "UPSSSC Regional Youth Welfare Officer & Physical Instructor (Advt 23-Exam/2026) ka eligibility result 23 Dec 2026 ko official website upsssc.gov.in par jaari ho gaya hai. Kul 412 posts (368+44) ke liye 10,717 candidates Main Exam ke liye shortlist hue hain. Apna result official notice PDF me check karein. Isi ke saath UPSSSC ke do aur result bhi aaye hain: Pharmacist Mains me 564 posts par 1,852 candidates Document Verification ke liye shortlist (22 Dec notice), aur Sports Directorate me 108 posts par 1,192 candidates Mains ke liye shortlist (23 Dec notice) - dono ki jaankari is blog ke Results section me alag post me hai. Ye final selection nahi hai, Mains exam baaki hai.",
+      "notification_url": "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyocdG0O8S2I56z/TwgfBquhltQ9wEdUEY=",
+      "official_url": "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyocdG0O8S2I56z/TwgfBquhltQ9wEdUEY=",
+      "official_website": "https://upsssc.gov.in/",
+      "result_date": "2026-12-23",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSSSC Regional Youth Welfare Officer Result 2026 — 10,717 Mains Ke Liye Shortlisted"
+    },
+    {
+      "id": "upsssc-pharmacist-mains-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "UPSSSC Pharmacist Main Exam (Advt 01-Exam/2026) ka result 22 Dec 2026 ko official website upsssc.gov.in par jaari ho gaya hai. Mains exam 29 June 2026 ko hua tha. Kul 564 posts (560+4) ke liye 1,852 candidates Document Verification (DV) ke liye shortlist hue hain. Apna result official notice PDF me check karein aur DV ki date ke liye official site par nazar rakhein. Ye final selection nahi hai - DV ke baad hi final list aayegi.",
+      "notification_url": "https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo=",
+      "official_url": "https://upsssc.gov.in/ViewPdf.aspx?/3sHgvd3RA8299SeuofZvErTlP9KtbMWmIq/GIcsoOo=",
+      "official_website": "https://upsssc.gov.in/",
+      "result_date": "2026-12-22",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSSSC Pharmacist Mains Result 2026 — 1,852 DV Ke Liye Shortlisted, 564 Posts"
+    },
+    {
+      "id": "upsssc-sports-directorate-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "UPSSSC Sports Directorate (Advt 22-Exam/2026) ka eligibility result 23 Dec 2026 ko official website upsssc.gov.in par jaari ho gaya hai. Kul 108 posts ke liye 1,192 candidates Main Exam ke liye shortlist hue hain. Apna result official notice PDF me check karein. Ye final selection nahi hai, Mains exam baaki hai.",
+      "notification_url": "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyYdxeZZ+EQY1CIY14vO+GmKpKIsk2dNCY=",
+      "official_url": "https://upsssc.gov.in/ViewPdf.aspx?xXXoPj+9YZyYdxeZZ+EQY1CIY14vO+GmKpKIsk2dNCY=",
+      "official_website": "https://upsssc.gov.in/",
+      "result_date": "2026-12-23",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSSSC Sports Directorate Result 2026 — 1,192 Mains Ke Liye Shortlisted, 108 Posts"
+    },
+    {
+      "id": "ssc-cht-2025-paper2-marks-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "Staff Selection Commission (SSC) ne Combined Hindi Translators Examination 2025 ke Paper-II ke marks official website ssc.gov.in par upload kar diye hain (notice 23 Dec 2026). Final result pehle hi 14 Dec 2026 ko jaari ho chuka tha. Paper-II marks 23 Dec 2026 raat 11 baje se 22 Jan 2027 raat 11 baje tak login karke check kiye ja sakte hain - login ke liye Registered ID aur Password lagega. Apne marks samay par save/print kar lein, window band hone ke baad nahi milenge.",
+      "notification_url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/writeup_CHTE_2025_23122026.pdf",
+      "official_url": "https://ssc.gov.in/",
+      "official_website": "https://ssc.gov.in/",
+      "result_date": "2026-12-23",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "SSC Hindi Translator (CHT) 2025 Paper-II Marks Jaari — 22 Jan 2027 Tak Check Karein"
+    },
     {
       "id": "delhi-high-court-jja-restorer-mains-result-2026",
       "instagram_post": null,
@@ -2297,6 +2349,19 @@
     }
   ],
   "answer_keys": [
+    {
+      "exam_date": "2026-12-20",
+      "id": "upsssc-mains-answer-keys-dec-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "note": "UPSSSC ne 5 Main Exam ki provisional answer key 23 Dec 2026 ko official website upsssc.gov.in par jaari kar di hai, aur 24 Dec ko notice dobara post hua hai - key 30 Dec 2026 tak visible rahegi, isliye apni copy samay par save kar lein. Exam: (1) Auditor & Assistant Accountant (Advt 14-Exam/2026, exam 20 Dec), (2) Vidhan Bhawan Guard & Fireman (09-Exam/2026, exam 20 Dec), (3) Livestock Extension Officer (17-Exam/2026, exam 21 Dec), (4) Veterinary Pharmacist (18-Exam/2026, exam 21 Dec), (5) Computer Cadre, Advocate General Office (20-Exam/2026, exam 22 Dec). Har exam ka official notice PDF alag hai - Auditor: https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik= | Vidhan Bhawan: https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANziXfoK896tDfbpgmCcJuN14xBHGpA1wk= | Livestock: https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAAOlgTi2f550rirUU4davUkit4daQa7wDYI= | Veterinary Pharmacist: https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANrQY4YdCS9+D6y9T6X3jtJrNwtdOWaFQM= | Computer Cadre: https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANwcD67F8H32jYbRMBmsim1Jg0kkplv7C8= . Ye provisional key hai, final nahi - objection ki jaankari ke liye official site par nazar rakhein, kisi third-party site par bharosa na karein.",
+      "notification_url": "https://upsssc.gov.in/ViewPdf.aspx?q0YLifDtAANq2r92qS7mjTliQ7rwv6td9ZnyaraHMik=",
+      "official_url": "https://upsssc.gov.in/News.aspx?id=1",
+      "official_website": "https://upsssc.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSSSC Mains Answer Key 2026 — 5 Exam Ki Provisional Key Jaari, 30 Dec Tak"
+    },
     {
       "exam_date": "2026-12-15",
       "id": "up-pgt-2026-answer-key",

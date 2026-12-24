@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-24",
+  "last_updated": "2026-12-25",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1870,6 +1870,21 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "CISF ASI Paramedical Admit Card 2026 — E-Admit Card Jaari"
+    },
+    {
+      "admit_card_date": "2026-12-24",
+      "exam_date": "2027-01-09",
+      "id": "upsc-principal-vice-principal-2026-admit",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://upsconline.nic.in/",
+      "note": "UPSC ne Principal (124 posts) aur Vice-Principal (704 posts), Education Department, GNCTD (Advt. No. 51/2026) ke Combined Recruitment Test ke e-Admit Card jaari kar diye hain (official notice upload 24 Dec 2026). Exam 9 Jan 2027 ko subah 9:30 se 11:30 baje tak hoga, desh bhar ke 15 centres par. Candidates https://upsconline.nic.in/ par login karke apna e-Admit Card download karein - paper admit card nahi aayega. Reporting time exam se 90 minute pehle hai. Admit card ka print aur valid photo ID saath rakhein; photo saaf na ho to do passport size photo bhi le jayein. e-Admit Card registered email par bhi bheja jayega.",
+      "notification_url": "https://www.upsc.gov.in/latest-updates/recruitment-test/27090/",
+      "official_url": "https://www.upsc.gov.in/latest-updates/recruitment-test/27090/",
+      "official_website": "https://www.upsc.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSC Principal & Vice-Principal Admit Card 2026 — 828 Posts, Exam 9 Jan 2027"
     }
   ],
   "results": [
@@ -2346,6 +2361,20 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "WBSEDCL AM & JE Interview Shortlist 2026 — 447 Posts, E-Admit Card Live"
+    },
+    {
+      "id": "delhi-high-court-spa-stage1-result-2026",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://cdn.digialm.com/EForms/configuredHtml/33131/102306/login.html",
+      "note": "High Court of Delhi ne Senior Personal Assistant (Open) Examination 2026 ke Stage-I (Qualifying Stage) English Typing Test ka result jaari kar diya hai (Notice No. 115/Exams-NJ/DHC, 24 Dec 2026). Typing test 14 Nov 2026 ko hua tha. Apna result official notice me diye gaye login link par credentials daalkar check karein. Stage-I qualify karne wale candidates hi Stage-II (English Shorthand Tests) ke liye eligible honge - Stage-II ki date is notice me nahi di gayi hai.",
+      "notification_url": "https://delhihighcourt.nic.in/files/2026-12/recuritment/115-exams.pdf",
+      "official_url": "https://delhihighcourt.nic.in/files/2026-12/recuritment/115-exams.pdf",
+      "official_website": "https://delhihighcourt.nic.in/",
+      "result_date": "2026-12-24",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "Delhi High Court SPA Stage-I Typing Result 2026 — Result Jaari, Stage-II Shorthand Aage"
     }
   ],
   "answer_keys": [

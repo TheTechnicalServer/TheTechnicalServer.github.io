@@ -1822,12 +1822,13 @@
       "instagram_post": null,
       "job_id": "ibps-clerk-2026",
       "login_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
-      "note": "CRP-CSA-XVI Online Main Examination Call Letter official ibps.in par 19 Dec 2026 ko jaari. Mains exam 27 Dec 2026. Prelims result 17 Dec 2026 ko aaya tha, 11,663 Customer Service Associate posts. Call letter ibps.in par Registration No./Roll No. + Password/Date of Birth se download karke print nikalein, centre aur reporting time check karein.",
+      "note": "UPDATE 24 Dec 2026: IBPS ne 23 Dec 2026 ko CRP-CSA-XVI ka corrigendum jaari karke indicative vacancies update kar di hain (state/bank-wise updated list official Annexure-I me hai; kul total corrigendum me printed nahi hai, isliye apne state ki updated vacancy official PDF me check karein). Prelims ke scores official site par 23 Dec se 30 Dec 2026 tak login karke dekhe ja sakte hain. Online Main Examination 27 Dec 2026 ko hoga; Mains call letter download ki last date bhi 27 Dec 2026 hai. Call letter ibps.in par Registration No./Roll No. + Password/Date of Birth se download karke print nikalein, centre aur reporting time check karein.",
       "official_url": "https://ibpsreg.ibps.in/csaxvijul26/omeclza_dec26/login.php?appid=d0769518d0dcfaa925ddbaf209092fea",
       "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter / Admit Card"
+      "title": "IBPS Clerk (CSA) XVI Mains — Call Letter, Vacancies Updated + Pre Scorecard",
+      "notification_url": "https://www.ibps.in/wp-content/uploads/Corrigendum-CRP-CSA_XVI_23.12.2026.pdf"
     },
     {
       "exam_date": "2026-12-26",
@@ -2018,7 +2019,7 @@
     {
       "id": "ibps-clerk-pre-2026-result",
       "job_id": "ibps-clerk-2026",
-      "note": "Result Status of Online Preliminary Examination for CRP-CSA-XVI official ibps.in CRP Updates par 17 Dec 2026 ko jaari. 11,663 Customer Service Associate vacancies. Mains exam 27 Dec 2026. Result/scorecard ibps.in par login se check karein; Business Standard ke mutabik download window 24 Dec 2026 tak. Source: ibps.in CRP Updates 17 Dec 2026; Business Standard cross-check 18 Dec 2026.",
+      "note": "Result Status of Online Preliminary Examination for CRP-CSA-XVI official ibps.in par 17 Dec 2026 ko jaari. UPDATE 24 Dec 2026: Prelims scores 23 Dec se 30 Dec 2026 tak official login se dekhe ja sakte hain, aur IBPS ne 23 Dec 2026 corrigendum se indicative vacancies update kar di hain (state/bank-wise list official Annexure-I me; kul total printed nahi). Mains exam 27 Dec 2026. Source: ibps.in first-hand verified 24 Dec 2026.",
       "notification_url": "https://www.ibps.in/index.php/clerical-cadre-xvi/",
       "official_url": "https://www.ibps.in/index.php/result-status-of-online-preliminary-examination-for-crp-csa-xvi/",
       "official_website": "https://www.ibps.in/",

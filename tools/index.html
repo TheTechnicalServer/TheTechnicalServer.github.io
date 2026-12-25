@@ -242,7 +242,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div class="row3">
 <div><label>Rows (0=ऑटो)</label><input type="number" id="sheetRows" value="0" min="0" max="50"></div>
 <div><label>Columns (0=ऑटो)</label><input type="number" id="sheetCols" value="0" min="0" max="50"></div>
-<div><label>मार्जिन (mm) / गैप (mm)</label><div class="row"><input type="number" id="sheetMargin" value="3" min="0" max="50"><input type="number" id="sheetGap" value="1" min="0" max="30"></div></div>
+<div><label>मार्जिन (mm) / गैप (mm) / ऊपर मार्जिन (mm)</label><div class="row3"><input type="number" id="sheetMargin" value="3" min="0" max="50"><input type="number" id="sheetGap" value="1" min="0" max="30"><input type="number" id="sheetMarginTop" value="8" min="0" max="80"></div></div>
 </div>
 <div class="row">
 <div><label>फ़ोटो के नीचे नाम (वैकल्पिक)</label><input type="text" id="sheetName" placeholder="जैसे: ARIPH ANSARI"></div>
@@ -1150,9 +1150,9 @@ function renderExtraList(){
   drawExtraPreviews();
 }
 /* pure layout math (unit-tested) */
-function sheetLayout(pw,ph,fw,fh,margin,gap,rowsReq,colsReq){
+function sheetLayout(pw,ph,fw,fh,margin,gap,rowsReq,colsReq,marginTop){
   const colsFit=Math.max(1,Math.floor((pw-2*margin+gap)/(fw+gap)));
-  const rowsFit=Math.max(1,Math.floor((ph-2*margin+gap)/(fh+gap)));
+  const rowsFit=Math.max(1,Math.floor((ph-(marginTop==null?margin:marginTop)-margin+gap)/(fh+gap)));
   const cols=colsReq>0?Math.min(colsReq,colsFit):colsFit;
   const rows=rowsReq>0?Math.min(rowsReq,rowsFit):rowsFit;
   return{cols,rows,capacity:cols*rows};
@@ -1172,10 +1172,11 @@ function buildSheetPages(){
   const dpi=+$("sheetDpi").value,mm=v=>Math.round(v/25.4*dpi);
   const{pw,ph,fw,fh}=sheetDims();
   const margin=+$("sheetMargin").value||0,gap=+$("sheetGap").value||0;
+  const marginTop=+$("sheetMarginTop").value||0;
   const name=$("sheetName").value.trim(),date=$("sheetDate").value.trim();
   const textH=(name||date)?Math.max(4,fh*0.14):0;
   const{cols,rows,capacity}=sheetLayout(pw,ph,fw,fh+textH,margin,gap,
-    +$("sheetRows").value||0,+$("sheetCols").value||0);
+    +$("sheetRows").value||0,+$("sheetCols").value||0,marginTop);
   const W=mm(pw),H=mm(ph),FW=mm(fw),FH=mm(fh),TH=mm(textH);
   const items=[];
   const mainCopies=+$("sheetCopies").value||0;
@@ -1193,8 +1194,9 @@ function buildSheetPages(){
     const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
     const slice=queue.slice(pg*capacity,(pg+1)*capacity);
     slice.forEach((img,i)=>{
-      const x=mm(margin)+(i%cols)*(FW+mm(gap));
-      const y=mm(margin)+Math.floor(i/cols)*(FH+TH+mm(gap));
+      const gridW=cols*FW+(cols-1)*mm(gap);
+      const x=Math.round((W-gridW)/2)+(i%cols)*(FW+mm(gap)); // left-right centre
+      const y=mm(marginTop)+Math.floor(i/cols)*(FH+TH+mm(gap)); // upar zyada margin
       ctx.drawImage(img,x,y);
       const style=$("sheetBorder").value;
       ctx.strokeStyle="#111827";
@@ -1236,7 +1238,7 @@ function previewSheet(){
   },120);
 }
 ["sheetPage","sheetOrient","sheetDpi","sheetPhotoSize","sheetBorder","sheetCopies",
- "sheetRows","sheetCols","sheetMargin","sheetGap","sheetName","sheetDate"].forEach(id=>{
+ "sheetRows","sheetCols","sheetMargin","sheetGap","sheetMarginTop","sheetName","sheetDate"].forEach(id=>{
   $(id).addEventListener("input",()=>{
     $("sheetCustomRow").style.display=$("sheetPage").value==="custom"?"grid":"none";
     $("sheetPhotoCustomRow").style.display=$("sheetPhotoSize").value==="custom"?"grid":"none";
@@ -1244,7 +1246,7 @@ function previewSheet(){
 ["sheetPW","sheetPH","sheetFW","sheetFH"].forEach(id=>$(id).addEventListener("input",previewSheet));
 $("sheetPage").addEventListener("change",()=>{
   if($("sheetPage").value==="101.6x152.4"){ // 4x6 inch: ek line me 3, kul 9 photo
-    $("sheetMargin").value=2;$("sheetGap").value=1;
+    $("sheetMargin").value=2;$("sheetGap").value=1;$("sheetMarginTop").value=8;
     $("sheetCols").value=3;$("sheetRows").value=3;
     previewSheet();
   }});

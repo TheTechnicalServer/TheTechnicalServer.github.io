@@ -1167,7 +1167,7 @@
       "fee": "Rs. 100. Reserved categories: Rs. 50. Online only.",
       "id": "tnrd-panchayat-secretary-2026",
       "instagram_post": "https://www.instagram.com/p/DhCXjFTCb9e/",
-      "last_date": "2026-12-18",
+      "last_date": "2026-12-26",
       "last_date_time": "18 Dec 2026, 11:59 PM (34 districts, 1,803 posts); Chengalpattu, Kancheepuram & Tiruvallur (257 posts) till 26 Dec 2026, 11:59 PM",
       "notification_date": "2026-12-03",
       "notification_no": "TNRD notice 3 Dec 2026 (district-wise advertisements; Rc. No. 71176/2023)",
@@ -1698,7 +1698,7 @@
       "instagram_post": "https://www.instagram.com/p/Dg6-CgpiV1A/",
       "job_id": null,
       "login_url": "https://upsconline.nic.in",
-      "note": "e-Admit Card 11 Dec 2026 ko jaari — upsc.gov.in / upsconline.nic.in se download karein. Recruitment Test 20 Dec 2026, 11:30 AM-1:30 PM, 80 APFC posts (Advt. 52/2026). Centre par 90 minute pehle pahunchein.",
+      "note": "e-Admit Card 11 Dec 2026 ko jaari — upsc.gov.in / upsconline.nic.in se download karein. Recruitment Test 20 Dec 2026, 11:30 AM-1:30 PM, 80 APFC posts (Advt. 52/2026). Centre par 90 minute pehle pahunchein. UPDATE 25 Dec 2026: Provisional Answer Key 23 Dec 2026 ko upsc.gov.in par jaari — General Ability Test, 120 questions, 300 marks, koi question drop nahi. Official PDF: https://www.upsc.gov.in/uploads/2026/12/ProvAnsKey%E2%80%9380-APFC-EPFO-2026-GENERAL-ABILITY-TEST-231226.pdf",
       "notification_url": "https://www.upsc.gov.in/latest-updates/recruitment-test/28654/",
       "official_url": "https://upsconline.nic.in",
       "official_website": "https://upsc.gov.in/",
@@ -2443,6 +2443,18 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "RPSC RAS Pre 2026 — Model Answer Key"
+    },
+    {
+      "exam_date": "2026-12-20",
+      "id": "upsc-epfo-apfc-2026-answer-key",
+      "job_id": null,
+      "note": "UPSC EPFO Assistant Provident Fund Commissioner (APFC) 80 posts (Advt. No. 52-2026 Special, Vacancy No. 26085201722) Recruitment Test 20 Dec 2026 ki Provisional Answer Key 23 Dec 2026 ko upsc.gov.in par jaari ho gayi hai. General Ability Test: 120 questions, maximum 300 marks, koi question drop nahi, sab 120 scoring ke liye liye gaye. Objection ki last date official listing/PDF me nahi dikhi — upsc.gov.in par nazar rakhein. Ye provisional key hai, final nahi.",
+      "notification_url": "https://www.upsc.gov.in/uploads/2026/12/ProvAnsKey%E2%80%9380-APFC-EPFO-2026-GENERAL-ABILITY-TEST-231226.pdf",
+      "official_url": "https://www.upsc.gov.in/recruitment-tests/provisional-answer-key/",
+      "official_website": "https://www.upsc.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UPSC EPFO APFC Answer Key 2026 — 80 Posts, Provisional Key Jaari"
     }
   ],
   "admissions": []

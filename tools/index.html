@@ -242,7 +242,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div class="row3">
 <div><label>Rows (0=ऑटो)</label><input type="number" id="sheetRows" value="0" min="0" max="50"></div>
 <div><label>Columns (0=ऑटो)</label><input type="number" id="sheetCols" value="0" min="0" max="50"></div>
-<div><label>मार्जिन (mm) / गैप (mm)</label><div class="row"><input type="number" id="sheetMargin" value="6" min="0" max="50"><input type="number" id="sheetGap" value="2" min="0" max="30"></div></div>
+<div><label>मार्जिन (mm) / गैप (mm)</label><div class="row"><input type="number" id="sheetMargin" value="3" min="0" max="50"><input type="number" id="sheetGap" value="1" min="0" max="30"></div></div>
 </div>
 <div class="row">
 <div><label>फ़ोटो के नीचे नाम (वैकल्पिक)</label><input type="text" id="sheetName" placeholder="जैसे: ARIPH ANSARI"></div>
@@ -1242,6 +1242,12 @@ function previewSheet(){
     $("sheetPhotoCustomRow").style.display=$("sheetPhotoSize").value==="custom"?"grid":"none";
     previewSheet();});});
 ["sheetPW","sheetPH","sheetFW","sheetFH"].forEach(id=>$(id).addEventListener("input",previewSheet));
+$("sheetPage").addEventListener("change",()=>{
+  if($("sheetPage").value==="101.6x152.4"){ // 4x6 inch: ek line me 3, kul 9 photo
+    $("sheetMargin").value=2;$("sheetGap").value=1;
+    $("sheetCols").value=3;$("sheetRows").value=3;
+    previewSheet();
+  }});
 async function exportSheetImages(format){
   const{pages,total,dpi}=buildSheetPages();
   if(pages.length===1){

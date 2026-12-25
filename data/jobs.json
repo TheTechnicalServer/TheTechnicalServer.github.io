@@ -1254,6 +1254,30 @@
       "source": "bseidc.bihar.gov.in",
       "title": "Bihar BSEIDC Recruitment 2026 — Assistant Engineer & Junior Engineer (Civil) 264 Posts",
       "title_hi": "बिहार BSEIDC AE-JE भर्ती 2026"
+    },
+    {
+      "added_date": "2026-12-25",
+      "age": "18-40 years (relaxation notice ke niyamon ke anusar).",
+      "apply_url": "https://erp.sugamyatra.up.in/recruitment",
+      "category": "UP Govt",
+      "exam_date": null,
+      "fee": "Official notice me fee ka ullekh nahi — form bharte samay portal par dekhein.",
+      "id": "upsrtc-conductor-2026",
+      "last_date": "2027-01-08",
+      "last_date_time": "8 Jan 2027, 5:00 PM (apply from 25 Dec 2026, 10:00 AM)",
+      "login_url": "https://sugamyatra.up.in/recruitment.html",
+      "notification_date": "2026-12-24",
+      "notification_no": "Notice No. 6270, dated 24.12.2026",
+      "notification_url": "https://sugamyatra.up.in/assets/img/advertisement_notification.pdf",
+      "official_website": "https://sugamyatra.up.in/recruitment.html",
+      "organisation": "Uttar Pradesh State Road Transport Corporation (UPSRTC)",
+      "posts": 4087,
+      "qualification": "Intermediate (12th) pass + CCC certificate. Sewayojan portal par registration anivarya hai.",
+      "region": "Uttar Pradesh (18 regions)",
+      "selection": "Merit basis (Intermediate marks/percentage). Contractual (samvida) engagement hai, permanent naukri nahi — maanadey Rs 2.16 per km. Bharti pending court/writ case ke antim nirnay ke adheen hai, notice dhyaan se padhein.",
+      "source": "sugamyatra.up.in",
+      "title": "UPSRTC Bus Conductor Recruitment 2026 — 4,087 Contractual Posts, 12th Pass",
+      "title_hi": "UPSRTC बस कंडक्टर भर्ती 2026"
     }
   ],
   "admit_cards": [
@@ -1900,6 +1924,21 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "UPSC Assistant Public Prosecutor Admit Card 2026 — 140 Posts, Exam 9 Jan 2027"
+    },
+    {
+      "exam_city_url": "https://rrb.indianrailways.gov.in/",
+      "exam_date": "2027-01-02",
+      "id": "rrb-ntpc-undergraduate-2026-city-slip",
+      "job_id": null,
+      "login_url": "https://www.rrbapply.gov.in/",
+      "note": "Exam City Intimation link 25 Dec 2026 ko official RRB listing (CEN 07/2026) par jaari — apni exam date se 10 din pehle phase-wise live hoga, rrb.indianrailways.gov.in se check karein. CBT-1 tentative 2, 4, 5, 6, 7, 8, 9, 11 Jan 2027, kul 1,688 Undergraduate (10+2) posts. City slip admit card nahi hai — e-Call Letter exam date se 4 din pehle download hoga.",
+      "notification_url": "https://rrb.indianrailways.gov.in/-/image/1796730171756Tentative_schedule_notice_for_CBT-1_under_CEN__07-2026__English_(1).pdf/examsDocuments",
+      "official_url": "https://rrb.indianrailways.gov.in/",
+      "official_website": "https://rrb.indianrailways.gov.in/",
+      "source": "rrb.indianrailways.gov.in",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "RRB NTPC Undergraduate (CEN 07/2026) — Exam City Intimation Slip, CBT-1 2 Jan Se"
     }
   ],
   "results": [

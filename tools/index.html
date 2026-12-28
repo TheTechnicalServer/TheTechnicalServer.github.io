@@ -44,6 +44,14 @@ input[type=checkbox]{width:auto;transform:scale(1.3);margin-right:8px}
 .btn.blue{background:var(--accent2)}.btn.red{background:var(--accent)}.btn:disabled{background:#9ca3af;cursor:not-allowed}
 canvas.prev{max-width:100%;border:2px dashed #9ca3af;border-radius:10px;background:repeating-conic-gradient(#e5e7eb 0 25%,#fff 0 50%) 0 0/22px 22px;touch-action:none;cursor:grab}
 canvas.prev.brush{cursor:crosshair}
+canvas.prev.move{cursor:grab}canvas.prev.move:active{cursor:grabbing}
+.viewbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0 8px;padding:10px;border:2px solid var(--border);border-radius:12px;background:var(--card)}
+.viewbar .chipbtn{min-height:44px;padding:8px 11px}
+.viewbar .zoomctl{display:flex;gap:6px;align-items:center;margin-left:auto}
+.viewbar .zoomctl .chipbtn{min-width:48px;font-size:20px;padding:6px 10px}
+.viewbar .zoomlabel{font-weight:900;min-width:58px;text-align:center}
+.viewbar .modehint{flex-basis:100%;font-weight:700;color:var(--muted);font-size:14px;line-height:1.5}
+@media(max-width:700px){.viewbar .zoomctl{margin-left:0}}
 .note{background:var(--note);border:1.5px solid var(--noteb);border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0}
 .info{font-weight:700;color:var(--muted);line-height:1.7;white-space:pre-line}
 .err{color:#dc2626}.ok{color:#059669}
@@ -80,7 +88,8 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 #camModal{display:none;position:fixed;inset:0;background:#000d;z-index:99;padding:16px}
 #camModal .box{max-width:560px;margin:auto;background:var(--card);border-radius:14px;padding:16px}
 #camVideo,#qrVideo{width:100%;border-radius:10px;background:#000}
-.cornerwrap{position:relative;max-width:100%}
+.cornerwrap{position:relative;max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+canvas.corner{display:block}
 canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:10px;touch-action:none;background:#111}
 #renameModal{display:none;position:fixed;inset:0;background:#000c;z-index:120;padding:16px}
 #renameModal .box{max-width:460px;margin:12vh auto;background:var(--card);color:var(--text);border-radius:14px;padding:18px}
@@ -103,7 +112,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228c">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228d">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -113,12 +122,12 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>⬇️ Download naam</label><label style="font-weight:700"><input type="checkbox" id="renameToggle" checked> Download se pehle naam badlein (Rename)</label></div>
 <div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
-<p class="info" style="margin:2px 0">Version: <b id="appVersion">v20261228c</b> · AI Background fix + Auto-Update</p>
+<p class="info" style="margin:2px 0">Version: <b id="appVersion">v20261228d</b> · Move + Zoom in/out + Erase/Restore mode</p>
 <div id="updateBanner" style="display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:700">🆕 Naya update aa gaya hai! <button type="button" class="chipbtn" id="updateNowBtn">Abhi Update Karo</button> <button type="button" class="chipbtn" id="updateLaterBtn">Baad Me</button><div style="font-weight:400;font-size:13px">Update dabane par page reload hoga — pehle apna kaam download kar lein.</div></div>
 <p class="info" style="margin:4px 0"><button type="button" class="chipbtn" id="updateCheckBtn">🔄 Update Check Karo</button> <span id="updateStatus"></span></p>
 <div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
 <div class="subbar"><a class="yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe करें</a><a class="ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow करें</a></div>
-<div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="searchbox"><input type="search" id="toolSearch" placeholder="🔍 टूल खोजें… जैसे: pdf, photo, id card, compress"></div><p class="noresult" id="noResult">कोई टूल नहीं मिला — दूसरा शब्द लिखकर देखें।</p><div class="catblock"><div class="cathead">📷 फ़ोटो टूल्स (Photo Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="photo-editor" data-search="photo editor crop resize photo edit"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, साइज़ और Fix KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="signature" data-search="signature sign hastakshar"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, Fix KB</div></button><button type="button" class="toolcard" data-open="passport-sheet" data-search="passport sheet print a4 photo copy"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर कई फ़ोटो, प्रिंट तैयार</div></button><button type="button" class="toolcard" data-open="compress-jpg" data-search="compress jpg photo kb size chhota"><div class="ic">🗜️</div><div class="tt">Compress JPG</div><div class="dd">फ़ोटो को तय KB के अंदर करें</div></button><button type="button" class="toolcard" data-open="ai-bg-remove" data-search="ai background remove bg hataye"><div class="ic">🎨</div><div class="tt">AI बैकग्राउंड हटाएँ</div><div class="dd">फ़ोटो का बैकग्राउंड बदलें/हटाएँ</div></button><button type="button" class="toolcard" data-open="id-card" data-search="id card aadhaar auto crop print"><div class="ic">🪪</div><div class="tt">ID Card Studio</div><div class="dd">Auto Crop front-back, A4 print sheet</div></button><button type="button" class="toolcard" data-open="scanner" data-search="scanner scan document kagaz"><div class="ic">📠</div><div class="tt">Document Scanner</div><div class="dd">फ़ोटो से सीधा scan, B/W, PDF</div></button><button type="button" class="toolcard" data-open="collage" data-search="collage photo jodein"><div class="ic">🖼️</div><div class="tt">कोलाज मेकर</div><div class="dd">कई फ़ोटो एक साथ जोड़ें</div></button><button type="button" class="toolcard" data-open="image-convert" data-search="convert format dpi exif base64"><div class="ic">🔄</div><div class="tt">फ़ोटो कन्वर्ट / DPI</div><div class="dd">JPG-PNG-WebP, DPI, EXIF हटाएँ</div></button><button type="button" class="toolcard" data-open="watermark" data-search="watermark naam text"><div class="ic">💧</div><div class="tt">वॉटरमार्क लगाएँ</div><div class="dd">फ़ोटो पर अपना नाम/टेक्स्ट</div></button></div></div><div class="catblock"><div class="cathead">📄 PDF टूल्स (PDF Tools) — सब अलग-अलग</div><div class="toolgrid"><button type="button" class="toolcard" data-open="jpg-to-pdf" data-search="jpg to pdf photo se pdf image"><div class="ic">🖼️</div><div class="tt">JPG to PDF</div><div class="dd">फ़ोटो/JPG से PDF बनाएँ</div></button><button type="button" class="toolcard" data-open="pdf-to-jpg" data-search="pdf to jpg image page photo"><div class="ic">📄</div><div class="tt">PDF to JPG</div><div class="dd">PDF के पेज JPG फ़ोटो बनाएँ</div></button><button type="button" class="toolcard" data-open="compress-pdf" data-search="compress pdf kb size chhoti"><div class="ic">🗜️</div><div class="tt">Compress PDF</div><div class="dd">PDF तय KB के अंदर छोटी करें</div></button><button type="button" class="toolcard" data-open="merge-pdf" data-search="merge pdf jodein ek"><div class="ic">🔗</div><div class="tt">Merge PDF</div><div class="dd">कई PDF जोड़कर एक बनाएँ</div></button><button type="button" class="toolcard" data-open="split-pdf" data-search="split pdf page alag nikalein"><div class="ic">✂️</div><div class="tt">Split PDF</div><div class="dd">पेज अलग करें / चुने पेज निकालें</div></button><button type="button" class="toolcard" data-open="rotate-pdf" data-search="rotate pdf ghumayein tedha"><div class="ic">⟳</div><div class="tt">Rotate PDF</div><div class="dd">पेज 90°/180° घुमाएँ</div></button><button type="button" class="toolcard" data-open="delete-pages" data-search="delete page hatayein remove"><div class="ic">🗑️</div><div class="tt">Delete PDF Pages</div><div class="dd">चुने पेज हटाएँ</div></button><button type="button" class="toolcard" data-open="reorder-pages" data-search="reorder page kram order"><div class="ic">↕️</div><div class="tt">Reorder PDF Pages</div><div class="dd">पेज का क्रम बदलें</div></button><button type="button" class="toolcard" data-open="pdf-bw" data-search="pdf black white bw grayscale print"><div class="ic">⬛</div><div class="tt">PDF Black & White</div><div class="dd">PDF B/W या Grayscale करें</div></button><button type="button" class="toolcard" data-open="pdf-watermark" data-search="pdf watermark page number"><div class="ic">💧</div><div class="tt">PDF वॉटरमार्क</div><div class="dd">वॉटरमार्क / पेज नंबर लगाएँ</div></button></div></div><div class="catblock"><div class="cathead">🗂️ एक साथ कई फ़ाइल (Bulk)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="bulk-compress" data-search="bulk many files ek saath zip"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">कई PDF + फ़ोटो एक साथ, ZIP</div></button><button type="button" class="toolcard" data-open="folder-batch" data-search="folder batch poora folder zip"><div class="ic">📁</div><div class="tt">Folder Batch</div><div class="dd">पूरा folder चुनकर कंप्रेस + ZIP</div></button></div></div><div class="catblock"><div class="cathead">🧰 अन्य टूल्स (Other Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="size-converter" data-search="size converter px inch cm mm dpi"><div class="ic">📐</div><div class="tt">Size Converter</div><div class="dd">px / inch / cm / mm + DPI</div></button><button type="button" class="toolcard" data-open="qr-scan" data-search="qr scan camera padhein"><div class="ic">🔳</div><div class="tt">QR स्कैन करें</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें</div></button><button type="button" class="toolcard" data-open="qr-make" data-search="qr make banayein upi link"><div class="ic">✍️</div><div class="tt">QR बनाएँ</div><div class="dd">लिंक/टेक्स्ट/UPI का QR बनाएँ</div></button></div></div></div>
+<div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="searchbox"><input type="search" id="toolSearch" placeholder="🔍 टूल खोजें… जैसे: pdf, photo, id card, compress"></div><p class="noresult" id="noResult">कोई टूल नहीं मिला — दूसरा शब्द लिखकर देखें।</p><div class="catblock"><div class="cathead">📷 फ़ोटो टूल्स (Photo Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="photo-editor" data-search="photo editor crop resize photo edit"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, साइज़ और Fix KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="signature" data-search="signature sign hastakshar"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, Fix KB</div></button><button type="button" class="toolcard" data-open="passport-sheet" data-search="passport sheet print a4 photo copy"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर कई फ़ोटो, प्रिंट तैयार</div></button><button type="button" class="toolcard" data-open="compress-jpg" data-search="compress jpg photo kb size chhota"><div class="ic">🗜️</div><div class="tt">Compress JPG</div><div class="dd">फ़ोटो को तय KB के अंदर करें</div></button><button type="button" class="toolcard" data-open="ai-bg-remove" data-search="ai background remove bg hataye"><div class="ic">🎨</div><div class="tt">AI बैकग्राउंड हटाएँ</div><div class="dd">फ़ोटो का बैकग्राउंड बदलें/हटाएँ</div></button><button type="button" class="toolcard" data-open="id-card" data-search="id card aadhaar auto crop print"><div class="ic">🪪</div><div class="tt">ID Card Studio</div><div class="dd">Auto Crop front-back, A4 print sheet</div></button><button type="button" class="toolcard" data-open="scanner" data-search="scanner scan document kagaz"><div class="ic">📠</div><div class="tt">Document Scanner</div><div class="dd">फ़ोटो से सीधा scan, B/W, PDF</div></button><button type="button" class="toolcard" data-open="collage" data-search="collage photo jodein"><div class="ic">🖼️</div><div class="tt">कोलाज मेकर</div><div class="dd">कई फ़ोटो एक साथ जोड़ें</div></button><button type="button" class="toolcard" data-open="image-convert" data-search="convert format dpi exif base64"><div class="ic">🔄</div><div class="tt">फ़ोटो कन्वर्ट / DPI</div><div class="dd">JPG-PNG-WebP, DPI, EXIF हटाएँ</div></button><button type="button" class="toolcard" data-open="watermark" data-search="watermark naam text"><div class="ic">💧</div><div class="tt">वॉटरमार्क लगाएँ</div><div class="dd">फ़ोटो पर अपना नाम/टेक्स्ट</div></button></div></div><div class="catblock"><div class="cathead">📄 PDF टूल्स (PDF Tools) — सब अलग-अलग</div><div class="toolgrid"><button type="button" class="toolcard" data-open="jpg-to-pdf" data-search="jpg to pdf photo se pdf image"><div class="ic">🖼️</div><div class="tt">JPG to PDF</div><div class="dd">फ़ोटो/JPG से PDF बनाएँ</div></button><button type="button" class="toolcard" data-open="pdf-to-jpg" data-search="pdf to jpg image page photo"><div class="ic">📄</div><div class="tt">PDF to JPG</div><div class="dd">PDF के पेज JPG फ़ोटो बनाएँ</div></button><button type="button" class="toolcard" data-open="compress-pdf" data-search="compress pdf kb size chhoti"><div class="ic">🗜️</div><div class="tt">Compress PDF</div><div class="dd">PDF तय KB के अंदर छोटी करें</div></button><button type="button" class="toolcard" data-open="merge-pdf" data-search="merge pdf jodein ek"><div class="ic">🔗</div><div class="tt">Merge PDF</div><div class="dd">कई PDF जोड़कर एक बनाएँ</div></button><button type="button" class="toolcard" data-open="split-pdf" data-search="split pdf page alag nikalein"><div class="ic">✂️</div><div class="tt">Split PDF</div><div class="dd">पेज अलग करें / चुने पेज निकालें</div></button><button type="button" class="toolcard" data-open="rotate-pdf" data-search="rotate pdf ghumayein tedha"><div class="ic">⟳</div><div class="tt">Rotate PDF</div><div class="dd">पेज 90°/180° घुमाएँ</div></button><button type="button" class="toolcard" data-open="delete-pages" data-search="delete page hatayein remove"><div class="ic">🗑️</div><div class="tt">Delete PDF Pages</div><div class="dd">चुने पेज हटाएँ</div></button><button type="button" class="toolcard" data-open="reorder-pages" data-search="reorder page kram order"><div class="ic">↕️</div><div class="tt">Reorder PDF Pages</div><div class="dd">पेज का क्रम बदलें</div></button><button type="button" class="toolcard" data-open="pdf-bw" data-search="pdf black white bw grayscale print"><div class="ic">⬛</div><div class="tt">PDF Black & White</div><div class="dd">PDF B/W या Grayscale करें</div></button><button type="button" class="toolcard" data-open="pdf-watermark" data-search="pdf watermark page number"><div class="ic">💧</div><div class="tt">PDF वॉटरमार्क</div><div class="dd">वॉटरमार्क / पेज नंबर लगाएँ</div></button></div></div><div class="catblock"><div class="cathead">🗂️ एक साथ कई फ़ाइल (Bulk)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="bulk-compress" data-search="bulk many files ek saath zip"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">कई PDF + फ़ोटो एक साथ, ZIP</div></button><button type="button" class="toolcard" data-open="folder-batch" data-search="folder batch poora folder zip"><div class="ic">📁</div><div class="tt">Folder Batch</div><div class="dd">पूरा folder चुनकर कंप्रेस + ZIP</div></button></div></div><div class="catblock"><div class="cathead">🧰 अन्य टूल्स (Other Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="size-converter" data-search="size converter px inch cm mm dpi"><div class="ic">📐</div><div class="tt">Size Converter</div><div class="dd">px / inch / cm / mm + DPI</div></button><button type="button" class="toolcard" data-open="qr-scan" data-search="qr scan camera padhein"><div class="ic">🔳</div><div class="tt">QR स्कैन करें</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें</div></button><button type="button" class="toolcard" data-open="qr-make" data-search="qr make banayein upi link"><div class="ic">✍️</div><div class="tt">QR बनाएँ</div><div class="dd">लिंक/टेक्स्ट/UPI का QR बनाएँ</div></button><button type="button" class="toolcard" data-open="age-calculator" data-search="age calculator umar dob janm tithi cutoff form"><div class="ic">🎂</div><div class="tt">Age Calculator (उम्र)</div><div class="dd">फ़ॉर्म की cutoff date पर सही उम्र</div></button></div></div></div>
 <button type="button" class="backbtn" id="backHome" style="display:none">⬅️ Sab Tools / सभी टूल्स पर वापस</button>
 <div class="tabs" id="mainTabs" style="display:none">
 <button data-tab="photo" class="on">📷 <span data-i18n="tabPhoto">फ़ोटो एडिटर</span></button>
@@ -161,7 +170,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>ऊँचाई (Height px)</label><input type="number" id="cropH" value="230" min="20" max="6000"></div>
 </div>
 <label data-i18n="zoomHint">ज़ूम — दो उँगली से पिंच करें या माउस स्क्रॉल करें, फ़ोटो घसीटकर सही जगह रखें</label>
-<input type="range" id="cropZoom" min="0.5" max="4" step="0.01" value="1">
+<input type="range" id="cropZoom" min="0.3" max="6" step="0.01" value="1">
 <div class="toolbar"><div class="tabs" style="margin:0">
 <button type="button" class="chipbtn" id="cropRotateCCW">⟲ 90° बाएँ</button>
 <button type="button" class="chipbtn" id="cropRotate90">⟳ 90° दाएँ</button>
@@ -191,14 +200,21 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <progress id="bgProgress" max="100" value="0"></progress>
 <div id="brushBox" style="display:none">
 <h3 class="sub">🖌️ किनारा ठीक करें (Brush)</h3>
-<div class="row3">
-<div><label>ब्रश</label><select id="brushMode"><option value="erase">मिटाएँ (Erase)</option><option value="restore">वापस लाएँ (Restore)</option></select></div>
-<div><label>ब्रश साइज़</label><input type="range" id="brushSize" min="4" max="80" value="24"></div>
+<div class="row">
+<div><label>ब्रश साइज़</label><input type="range" id="brushSize" min="4" max="120" value="24"></div>
 <div><label>किनारा नरम (Feather)</label><input type="range" id="featherRange" min="0" max="10" step="1" value="2"></div>
 </div>
-<p class="info">कैनवस पर उँगली/माउस घुमाकर किनारा ठीक करें। Undo/Redo ऊपर है।</p>
+<p class="info">ऊपर वाले बटन से तरीका चुनें: <b>✋ Move</b> = फ़ोटो घसीटें, <b>🧹 Erase</b> = मिटाएँ, <b>↩️ Restore</b> = वापस लाएँ। दो उँगली से pinch zoom हर तरीके में चलेगा। Undo/Redo ऊपर है।</p>
 </div>
-<canvas class="prev" id="cropCanvas" width="400" height="460"></canvas>
+<div class="viewbar" id="cropViewBar" aria-label="फ़ोटो move और zoom">
+<button type="button" class="chipbtn on" id="cropModeMove" aria-pressed="true">✋ Move (घसीटें)</button>
+<button type="button" class="chipbtn" id="cropModeErase" aria-pressed="false" disabled>🧹 Erase (मिटाएँ)</button>
+<button type="button" class="chipbtn" id="cropModeRestore" aria-pressed="false" disabled>↩️ Restore (वापस)</button>
+<span class="zoomctl"><button type="button" class="chipbtn" id="cropZoomOut" aria-label="Zoom out">−</button><span class="zoomlabel" id="cropZoomLabel">100%</span><button type="button" class="chipbtn" id="cropZoomIn" aria-label="Zoom in">+</button>
+<button type="button" class="chipbtn" id="cropZoomFit" style="font-size:14px">⛶ Fit / Reset view</button></span>
+<span class="modehint" id="cropModeHint">✋ Move चालू है — एक उँगली/माउस से फ़ोटो घसीटें। Zoom: +/−, slider, mouse wheel या दो उँगली pinch।</span>
+</div>
+<canvas class="prev move" id="cropCanvas" width="400" height="460"></canvas>
 <p class="info" id="cropInfo">फ़ोटो चुनें, फिर डाउनलोड करें।</p>
 
 <div id="signBox" style="display:none">
@@ -269,7 +285,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>फ़ोटो के नीचे तारीख़/टेक्स्ट (वैकल्पिक)</label><input type="text" id="sheetDate" placeholder="जैसे: 22-12-2026"></div>
 </div>
 <label>ज़ूम — पिंच/स्क्रॉल से ज़ूम करें, चेहरा सही जगह रखें</label>
-<input type="range" id="sheetZoom" min="0.5" max="4" step="0.01" value="1">
+<input type="range" id="sheetZoom" min="0.3" max="6" step="0.01" value="1">
 <div class="row">
 <div><label>टेढ़ी फ़ोटो सीधी करें (°)</label><input type="range" id="sheetRot" min="-20" max="20" step="0.5" value="0"></div>
 <div><label>बैकग्राउंड रंग</label><select id="sheetBg">
@@ -288,7 +304,13 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <label style="margin:0"><input type="checkbox" id="sheetGuides"> चेहरा गाइड लाइन</label>
 </div>
 <progress id="sheetBgProgress" max="100" value="0"></progress>
-<canvas class="prev" id="sheetCanvas" width="350" height="450"></canvas>
+<div class="viewbar" id="sheetViewBar" aria-label="पासपोर्ट फ़ोटो move और zoom">
+<button type="button" class="chipbtn on" id="sheetModeMove" aria-pressed="true">✋ Move (घसीटें)</button>
+<span class="zoomctl"><button type="button" class="chipbtn" id="sheetZoomOut" aria-label="Zoom out">−</button><span class="zoomlabel" id="sheetZoomLabel">100%</span><button type="button" class="chipbtn" id="sheetZoomIn" aria-label="Zoom in">+</button>
+<button type="button" class="chipbtn" id="sheetZoomFit" style="font-size:14px">⛶ Fit / Reset view</button></span>
+<span class="modehint">✋ एक उँगली/माउस से फ़ोटो घसीटें। Zoom: +/−, slider, mouse wheel या दो उँगली pinch।</span>
+</div>
+<canvas class="prev move" id="sheetCanvas" width="350" height="450"></canvas>
 <p class="info" id="sheetInfo">फ़ोटो चुनें — शीट ऑटो बन जाएगी। प्रिंट के समय Actual Size / 100% रखें।</p>
 <h3 class="sub">👥 एक शीट पर अलग-अलग फ़ोटो (Multi Photo)</h3>
 <p class="info">और फ़ोटो जोड़ें — हर फ़ोटो की कॉपी संख्या अलग रख सकते हैं। ऊपर वाली मुख्य फ़ोटो भी शामिल रहेगी।</p>
@@ -563,6 +585,22 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>Unchai (Height)</label><input type="number" id="convH" value="45" step="any" min="0"></div></div>
 <p class="info" id="convOut"></p>
 </section>
+<section id="tab-age" style="display:none">
+<h2 class="sec dark">🎂 Age Calculator — फ़ॉर्म की तारीख़ पर सही उम्र</h2>
+<div class="note">सरकारी फ़ॉर्म में उम्र आमतौर पर किसी <b>cutoff date</b> (जैसे 1 जनवरी / 1 अगस्त) पर गिनी जाती है। जन्म तिथि और वह तारीख़ डालें — साल, महीना, दिन में सही उम्र मिलेगी।</div>
+<div class="row">
+<div><label>जन्म तिथि (Date of Birth)</label><input type="date" id="ageDob"></div>
+<div><label>किस तारीख़ पर उम्र गिननी है? (Cutoff Date)</label><input type="date" id="ageOn"></div>
+</div>
+<div class="tabs">
+<button type="button" class="chipbtn" id="ageToday">आज की तारीख़</button>
+<button type="button" class="chipbtn" id="ageJan1">1 जनवरी (इस साल)</button>
+<button type="button" class="chipbtn" id="ageAug1">1 अगस्त (इस साल)</button>
+</div>
+<button class="btn" id="ageGo">🎂 उम्र निकालें</button>
+<p class="info" id="ageOut" style="font-size:17px"></p>
+</section>
+
 <section id="tab-collage" style="display:none">
 <h2 class="sec dark">🖼️ कोलाज मेकर (Collage)</h2>
 <label>कई फ़ोटो चुनें</label>
@@ -582,7 +620,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228c">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228d">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="renameModal"><div class="box"><h3 style="margin-top:0">⬇️ File ka naam</h3>
 <label>Download hone wali file ka naam likhein</label>
@@ -764,7 +802,7 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
 /* ---------- auto-update: naya version mile to banner, reload sirf user ke dabane par ---------- */
-const APP_VERSION="v20261228c";
+const APP_VERSION="v20261228d";
 let swReg=null,updateReady=false;
 function showUpdateBanner(){$("updateBanner").style.display="";}
 async function checkForUpdate(manual){
@@ -910,8 +948,19 @@ function applyAdjustments(canvas,a){
 function makeEditor(canvas,zoomEl,opts){
   opts=opts||{};
   const st={img:null,orig:null,origFile:null,zoom:1,ox:0,oy:0,rot:0,flipH:1,flipV:1,
-    bg:"#ffffff",cutout:null,cutoutOrig:null,showOriginal:false,pointers:new Map(),pinch:0,
-    history:[],future:[],brush:null,guides:false};
+    bg:"#ffffff",cutout:null,cutoutOrig:null,showOriginal:false,pointers:new Map(),pinch:0,pinchMid:null,
+    history:[],future:[],brush:null,brushLast:null,guides:false,mode:"move"};
+  function syncZoomUI(){zoomEl.value=clamp(st.zoom,0.3,6);
+    if(opts.zoomLabel)opts.zoomLabel.textContent=Math.round(st.zoom*100)+"%";}
+  function setMode(m){
+    if((m==="erase"||m==="restore")&&!st.cutout)m="move";
+    st.mode=m;st.brush=null;st.brushLast=null;
+    canvas.classList.toggle("brush",m!=="move");
+    canvas.classList.toggle("move",m==="move");
+    if(opts.onMode)opts.onMode(m);
+    return m;}
+  function resetView(){st.zoom=1;syncZoomUI();fit();draw();
+    if(opts.onChange)opts.onChange();}
   function snapshot(){
     return JSON.stringify({img:st.img?st.img.toDataURL():null,
       cut:st.cutout?st.cutout.toDataURL():null,zoom:st.zoom,ox:st.ox,oy:st.oy,
@@ -926,7 +975,7 @@ function makeEditor(canvas,zoomEl,opts){
     st.img=im?imgToCanvas(im):null;
     st.cutout=cu?imgToCanvas(cu):null;
     Object.assign(st,{zoom:s.zoom,ox:s.ox,oy:s.oy,rot:s.rot,flipH:s.flipH,flipV:s.flipV,bg:s.bg});
-    zoomEl.value=clamp(st.zoom,0.5,4);draw();if(opts.onChange)opts.onChange();
+    syncZoomUI();draw();if(opts.onChange)opts.onChange();
   }
   async function undo(){if(!st.history.length)return false;
     st.future.push(snapshot());await restore(st.history.pop());return true;}
@@ -972,11 +1021,11 @@ function makeEditor(canvas,zoomEl,opts){
     const c=imgToCanvas(bmp,2400);
     st.img=c;st.orig=imgToCanvas(bmp,2400);st.origFile=file;
     st.cutout=null;st.cutoutOrig=null;st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;
-    st.showOriginal=false;st.history=[];st.future=[];zoomEl.value=1;fit();draw();
+    st.showOriginal=false;st.history=[];st.future=[];syncZoomUI();setMode('move');fit();draw();
     if(opts.onChange)opts.onChange();
   }
   function setZoom(z,cx,cy){z=clamp(z,0.3,6);const old=st.zoom;st.zoom=z;
-    zoomEl.value=clamp(z,0.5,4);
+    syncZoomUI();
     cx=cx==null?canvas.width/2:cx;cy=cy==null?canvas.height/2:cy;
     st.ox=cx-(cx-st.ox)*(z/old);st.oy=cy-(cy-st.oy)*(z/old);draw();
     if(opts.onChange)opts.onChange();}
@@ -988,40 +1037,60 @@ function makeEditor(canvas,zoomEl,opts){
   },{passive:false});
   const pos=e=>{const r=canvas.getBoundingClientRect();
     return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};};
-  function brushAt(p){
-    if(!st.cutout||!opts.brush)return;
+  function toImage(p){ // canvas point -> cutout pixel (rot/flip ka ulta hisaab)
     const src=st.cutout;
     const base=Math.max(canvas.width/src.width,canvas.height/src.height)*st.zoom;
-    const ix=(p.x-st.ox)/base,iy=(p.y-st.oy)/base;
-    const rad=(+$("brushSize").value/2)/base;
+    let x=p.x-canvas.width/2,y=p.y-canvas.height/2;
+    x*=st.flipH;y*=st.flipV;
+    const a=-st.rot*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+    const qx=x*ca-y*sa+canvas.width/2,qy=x*sa+y*ca+canvas.height/2;
+    return{x:(qx-st.ox)/base,y:(qy-st.oy)/base,base};}
+  function brushAt(p){
+    if(!st.cutout||!opts.brush||st.mode==="move")return;
+    const src=st.cutout,q=toImage(p);
+    const rad=Math.max(1,(+$("brushSize").value/2)/q.base);
     const ctx=src.getContext("2d");
     ctx.save();
-    if($("brushMode").value==="erase"){
+    if(st.mode==="erase"){
       ctx.globalCompositeOperation="destination-out";
-      ctx.beginPath();ctx.arc(ix,iy,rad,0,Math.PI*2);ctx.fill();
+      ctx.beginPath();ctx.arc(q.x,q.y,rad,0,Math.PI*2);ctx.fill();
     }else if(st.cutoutOrig){
-      ctx.beginPath();ctx.arc(ix,iy,rad,0,Math.PI*2);ctx.clip();
+      ctx.beginPath();ctx.arc(q.x,q.y,rad,0,Math.PI*2);ctx.clip();
       ctx.drawImage(st.cutoutOrig,0,0);
     }
-    ctx.restore();draw();
+    ctx.restore();
   }
-  canvas.addEventListener("pointerdown",e=>{canvas.setPointerCapture(e.pointerId);
+  function brushLine(a,b){ // tez ghumane par bhi bina gap ke smooth lakeer
+    const d=Math.hypot(b.x-a.x,b.y-a.y);
+    const step=Math.max(2,+$("brushSize").value*0.25);
+    const n=Math.max(1,Math.ceil(d/step));
+    for(let i=1;i<=n;i++)brushAt({x:a.x+(b.x-a.x)*i/n,y:a.y+(b.y-a.y)*i/n});
+    draw();}
+  const pinchState=()=>{const[a,b]=[...st.pointers.values()];
+    return{d:Math.hypot(a.x-b.x,a.y-b.y),mid:{x:(a.x+b.x)/2,y:(a.y+b.y)/2}};};
+  canvas.addEventListener("pointerdown",e=>{e.preventDefault();
+    try{canvas.setPointerCapture(e.pointerId);}catch(_){}
     const p=pos(e);st.pointers.set(e.pointerId,p);
-    if(opts.brush&&st.cutout&&canvas.classList.contains("brush")){pushHistory();brushAt(p);st.brush=true;return;}
-    if(st.pointers.size===2){const[a,b]=[...st.pointers.values()];
-      st.pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
+    if(st.pointers.size===2){ // do ungli = pinch zoom, brush turant band
+      st.brush=null;st.brushLast=null;
+      const ps=pinchState();st.pinch=ps.d;st.pinchMid=ps.mid;return;}
+    if(opts.brush&&st.cutout&&(st.mode==="erase"||st.mode==="restore")){
+      pushHistory();brushAt(p);draw();st.brush=true;st.brushLast=p;}});
   canvas.addEventListener("pointermove",e=>{
-    if(st.brush){brushAt(pos(e));return;}
     if(!st.pointers.has(e.pointerId))return;
+    e.preventDefault();
     const prev=st.pointers.get(e.pointerId),cur=pos(e);
     st.pointers.set(e.pointerId,cur);
-    if(st.pointers.size===2){const[a,b]=[...st.pointers.values()];
-      const d=Math.hypot(a.x-b.x,a.y-b.y);
-      if(st.pinch>0)setZoom(st.zoom*d/st.pinch,(a.x+b.x)/2,(a.y+b.y)/2);
-      st.pinch=d;}
-    else{st.ox+=cur.x-prev.x;st.oy+=cur.y-prev.y;draw();if(opts.onChange)opts.onChange();}
-  });
-  const up=e=>{st.pointers.delete(e.pointerId);st.pinch=0;st.brush=null;};
+    if(st.pointers.size===2){const ps=pinchState();
+      if(st.pinch>0&&st.pinchMid){
+        st.ox+=ps.mid.x-st.pinchMid.x;st.oy+=ps.mid.y-st.pinchMid.y; // pinch ke saath move bhi
+        setZoom(st.zoom*ps.d/st.pinch,ps.mid.x,ps.mid.y);}
+      st.pinch=ps.d;st.pinchMid=ps.mid;return;}
+    if(st.brush&&st.brushLast){brushLine(st.brushLast,cur);st.brushLast=cur;return;}
+    if(st.mode==="move"){st.ox+=cur.x-prev.x;st.oy+=cur.y-prev.y;draw();
+      if(opts.onChange)opts.onChange();}});
+  const up=e=>{st.pointers.delete(e.pointerId);st.pinch=0;st.pinchMid=null;
+    st.brush=null;st.brushLast=null;};
   canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);
   function transformCanvas(fn){
     if(!st.img)return false;pushHistory();
@@ -1037,7 +1106,7 @@ function makeEditor(canvas,zoomEl,opts){
     x.rotate((dir||1)*Math.PI/2);x.drawImage(c,-c.width/2,-c.height/2);return o;});
   function resetAll(){if(!st.orig)return false;pushHistory();
     st.img=imgToCanvas(st.orig);st.cutout=null;st.cutoutOrig=null;
-    st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;st.showOriginal=false;zoomEl.value=1;
+    st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;st.showOriginal=false;syncZoomUI();setMode('move');
     fit();draw();if(opts.onChange)opts.onChange();return true;}
   async function enhance(){
     if(!st.img)return false;pushHistory();
@@ -1118,7 +1187,7 @@ function makeEditor(canvas,zoomEl,opts){
       const base=Math.max(canvas.width/src.width,canvas.height/src.height);
       // zoom so face width ≈ 55% of frame width, centre face at 42% height
       const targetZoom=clamp((canvas.width*0.55)/(bb.width*base),0.3,6);
-      st.zoom=targetZoom;zoomEl.value=clamp(targetZoom,0.5,4);
+      st.zoom=targetZoom;syncZoomUI();
       const sc=base*st.zoom;
       st.ox=canvas.width/2-(bb.x+bb.width/2)*sc;
       st.oy=canvas.height*0.42-(bb.y+bb.height/2)*sc;
@@ -1136,11 +1205,29 @@ function makeEditor(canvas,zoomEl,opts){
     if(adj)applyAdjustments(c,adj);
     return c;
   }
-  return{st,draw,load,setZoom,rotate90,resetAll,enhance,faceCenter,render,undo,redo,pushHistory,fit};
+  return{st,draw,load,setZoom,rotate90,resetAll,enhance,faceCenter,render,undo,redo,pushHistory,fit,setMode,resetView,syncZoomUI};
 }
 
 /* ---------- photo/sign wiring ---------- */
-const crop=makeEditor($("cropCanvas"),$("cropZoom"),{brush:true});
+const CROP_MODE_HINTS={
+  move:"✋ Move चालू है — एक उँगली/माउस से फ़ोटो घसीटें। Zoom: +/−, slider, mouse wheel या दो उँगली pinch।",
+  erase:"🧹 Erase चालू है — उँगली/माउस घुमाकर जो हिस्सा मिटाना है वह मिटाएँ। फ़ोटो घसीटने के लिए ✋ Move दबाएँ।",
+  restore:"↩️ Restore चालू है — उँगली/माउस घुमाकर मिटा हिस्सा वापस लाएँ। फ़ोटो घसीटने के लिए ✋ Move दबाएँ。"};
+function syncCropModeUI(m){
+  [["cropModeMove","move"],["cropModeErase","erase"],["cropModeRestore","restore"]].forEach(([id,mode])=>{
+    const b=$(id);b.classList.toggle("on",m===mode);b.setAttribute("aria-pressed",m===mode?"true":"false");});
+  $("cropModeErase").disabled=$("cropModeRestore").disabled=!crop.st.cutout;
+  $("cropModeHint").textContent=CROP_MODE_HINTS[m]||CROP_MODE_HINTS.move;}
+const crop=makeEditor($("cropCanvas"),$("cropZoom"),{brush:true,
+  zoomLabel:$("cropZoomLabel"),onMode:m=>syncCropModeUI(m)});
+$("cropModeMove").onclick=()=>crop.setMode("move");
+$("cropModeErase").onclick=()=>crop.setMode("erase");
+$("cropModeRestore").onclick=()=>crop.setMode("restore");
+$("cropZoomIn").onclick=()=>crop.setZoom(crop.st.zoom*1.25);
+$("cropZoomOut").onclick=()=>crop.setZoom(crop.st.zoom/1.25);
+$("cropZoomFit").onclick=()=>{crop.resetView();
+  $("cropInfo").textContent="⛶ फ़ोटो fit हो गई (100%) — अब ✋ Move से घसीटें या + से zoom करें।";};
+syncCropModeUI("move");crop.syncZoomUI();
 function cropSize(){
   if($("cropPreset").value==="custom")
     return[Math.max(20,+$("cropW").value||200),Math.max(20,+$("cropH").value||230)];
@@ -1157,6 +1244,7 @@ $("cropW").oninput=sizeCropCanvas;$("cropH").oninput=sizeCropCanvas;
 async function loadCropFile(f){
   if(!f)return;
   try{await crop.load(f);$("cropDownload").disabled=false;
+    $("brushBox").style.display="none";syncCropModeUI("move");
     $("cropInfo").textContent="✅ फ़ोटो तैयार है — ज़ूम/घसीटकर सही जगह रखें, फिर डाउनलोड करें।";
     $("cropFileInfo").textContent="असली फ़ाइल: "+f.name+" · "+kb(f.size)+" KB · "+
       crop.st.img.width+"×"+crop.st.img.height+" px";
@@ -1296,7 +1384,12 @@ $("cropDownload").onclick=async()=>{
 sizeCropCanvas();
 
 /* ---------- passport sheet ---------- */
-const sheet=makeEditor($("sheetCanvas"),$("sheetZoom"),{onChange:()=>previewSheet()});
+const sheet=makeEditor($("sheetCanvas"),$("sheetZoom"),
+  {onChange:()=>previewSheet(),zoomLabel:$("sheetZoomLabel")});
+$("sheetZoomIn").onclick=()=>sheet.setZoom(sheet.st.zoom*1.25);
+$("sheetZoomOut").onclick=()=>sheet.setZoom(sheet.st.zoom/1.25);
+$("sheetZoomFit").onclick=()=>sheet.resetView();
+sheet.syncZoomUI();
 wireEditor("sheet",sheet,$("sheetInfo"),()=>previewSheet());
 $("sheetGuides").onchange=e=>{sheet.st.guides=e.target.checked;sheet.draw();};
 $("sheetFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -1334,21 +1427,37 @@ function renderExtraList(){
     "🖼️ "+p.name+' — कॉपी <input type="number" min="0" max="200" value="'+p.copies+
     '" data-extra="'+i+'" style="width:80px;display:inline-block"> '+
     '<button type="button" class="chipbtn" data-del="'+i+'">हटाएँ</button>'+
-    '<label>ज़ूम — पिंच/स्क्रॉल से ज़ूम करें, फ़ोटो घसीटकर सही जगह रखें</label>'+
-    '<input type="range" min="0.5" max="4" step="0.01" value="'+p.zoom+'" data-extra-zoom="'+i+'">'+
+    '<label>✋ फ़ोटो घसीटकर सही जगह रखें · ज़ूम — पिंच/स्क्रॉल या +/− बटन</label>'+
+    '<div class="viewbar" style="margin:6px 0"><span class="zoomctl" style="margin-left:0">'+
+    '<button type="button" class="chipbtn" data-extra-zout="'+i+'" aria-label="Zoom out">−</button>'+
+    '<span class="zoomlabel" data-extra-zlabel="'+i+'">'+Math.round(p.zoom*100)+'%</span>'+
+    '<button type="button" class="chipbtn" data-extra-zin="'+i+'" aria-label="Zoom in">+</button>'+
+    '<button type="button" class="chipbtn" data-extra-zfit="'+i+'" style="font-size:14px">⛶ Fit</button></span></div>'+
+    '<input type="range" min="0.3" max="6" step="0.01" value="'+p.zoom+'" data-extra-zoom="'+i+'">'+
     '<canvas class="prev" data-extra-canvas="'+i+'" width="200" height="250" style="max-width:200px"></canvas></div>').join("");
   const syncZoom=(i)=>{const sl=document.querySelector('[data-extra-zoom="'+i+'"]');
-    if(sl)sl.value=clamp(extraPhotos[i].zoom,0.5,4);};
+    if(sl)sl.value=clamp(extraPhotos[i].zoom,0.3,6);
+    const lb=document.querySelector('[data-extra-zlabel="'+i+'"]');
+    if(lb)lb.textContent=Math.round(extraPhotos[i].zoom*100)+"%";};
   const refresh=()=>{drawExtraPreviews();previewSheet();};
   $("sheetExtraList").querySelectorAll("[data-extra]").forEach(inp=>
     inp.oninput=()=>{extraPhotos[+inp.dataset.extra].copies=Math.max(0,+inp.value||0);previewSheet();});
   $("sheetExtraList").querySelectorAll("[data-del]").forEach(b=>
     b.onclick=()=>{extraPhotos.splice(+b.dataset.del,1);renderExtraList();previewSheet();});
   $("sheetExtraList").querySelectorAll("[data-extra-zoom]").forEach(sl=>
-    sl.oninput=()=>{extraPhotos[+sl.dataset.extraZoom].zoom=parseFloat(sl.value);refresh();});
+    sl.oninput=()=>{extraPhotos[+sl.dataset.extraZoom].zoom=parseFloat(sl.value);
+      syncZoom(+sl.dataset.extraZoom);refresh();});
+  const extraZoom=(i,z)=>{extraPhotos[i].zoom=clamp(z,0.3,6);syncZoom(i);refresh();};
+  $("sheetExtraList").querySelectorAll("[data-extra-zin]").forEach(b=>
+    b.onclick=()=>extraZoom(+b.dataset.extraZin,extraPhotos[+b.dataset.extraZin].zoom*1.25));
+  $("sheetExtraList").querySelectorAll("[data-extra-zout]").forEach(b=>
+    b.onclick=()=>extraZoom(+b.dataset.extraZout,extraPhotos[+b.dataset.extraZout].zoom/1.25));
+  $("sheetExtraList").querySelectorAll("[data-extra-zfit]").forEach(b=>
+    b.onclick=()=>{const p=extraPhotos[+b.dataset.extraZfit];p.dx=0;p.dy=0;
+      extraZoom(+b.dataset.extraZfit,1);});
   $("sheetExtraList").querySelectorAll("[data-extra-canvas]").forEach(cv=>{
     const i=+cv.dataset.extraCanvas,p=extraPhotos[i];
-    const pointers=new Map();let pinch=0;
+    const pointers=new Map();let pinch=0,pinchMid=null;
     const pos=e=>{const r=cv.getBoundingClientRect();
       return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};};
     cv.addEventListener("wheel",e=>{e.preventDefault();
@@ -1356,17 +1465,20 @@ function renderExtraList(){
     cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);
       pointers.set(e.pointerId,pos(e));
       if(pointers.size===2){const[a,b]=[...pointers.values()];
-        pinch=Math.hypot(a.x-b.x,a.y-b.y);}});
+        pinch=Math.hypot(a.x-b.x,a.y-b.y);
+        pinchMid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};}});
     cv.addEventListener("pointermove",e=>{
       if(!pointers.has(e.pointerId))return;
       const prev=pointers.get(e.pointerId),cur=pos(e);
       pointers.set(e.pointerId,cur);
       if(pointers.size===2){const[a,b]=[...pointers.values()];
-        const d=Math.hypot(a.x-b.x,a.y-b.y);
-        if(pinch>0){p.zoom=clamp(p.zoom*d/pinch,0.3,6);syncZoom(i);refresh();}
-        pinch=d;}
+        const d=Math.hypot(a.x-b.x,a.y-b.y),mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+        if(pinch>0&&pinchMid){p.dx+=(mid.x-pinchMid.x)/cv.width;
+          p.dy+=(mid.y-pinchMid.y)/cv.height;
+          p.zoom=clamp(p.zoom*d/pinch,0.3,6);syncZoom(i);refresh();}
+        pinch=d;pinchMid=mid;}
       else{p.dx+=(cur.x-prev.x)/cv.width;p.dy+=(cur.y-prev.y)/cv.height;refresh();}});
-    const up=e=>{pointers.delete(e.pointerId);pinch=0;};
+    const up=e=>{pointers.delete(e.pointerId);pinch=0;pinchMid=null;};
     cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
   });
   drawExtraPreviews();
@@ -2168,8 +2280,8 @@ async function removeBackground(ed,prefix,infoEl,extra){
     ed.st.bg=bgValue(prefix);ed.st.showOriginal=false;
     ed.fit();ed.draw();
     if(prefix==="crop"){$("brushBox").style.display="";
-      $("cropCanvas").classList.add("brush");$("cropBeforeAfter").style.display="";}
-    infoEl.textContent="✅ AI बैकग्राउंड हट गया — रंग ऊपर से बदल सकते हैं, किनारा ब्रश से ठीक करें, Before/After से तुलना करें।";
+      $("cropBeforeAfter").style.display="";crop.setMode("move");}
+    infoEl.textContent="✅ AI बैकग्राउंड हट गया — ✋ Move से फ़ोटो घसीटें, +/− या pinch से zoom करें, किनारा ठीक करने के लिए 🧹 Erase / ↩️ Restore चुनें।";
   }catch(err){
     // honest fallback, clearly labelled
     try{
@@ -2178,7 +2290,7 @@ async function removeBackground(ed,prefix,infoEl,extra){
       ed.st.cutoutOrig=imgToCanvas(ed.st.cutout);
       ed.st.bg=bgValue(prefix);ed.fit();ed.draw();
       if(prefix==="crop"){$("brushBox").style.display="";
-        $("cropCanvas").classList.add("brush");$("cropBeforeAfter").style.display="";}
+        $("cropBeforeAfter").style.display="";crop.setMode("move");}
       console.error(err);
       infoEl.innerHTML='<span class="err">⚠️ AI मॉडल नहीं चला। इंटरनेट चालू करके 🎨 AI बैकग्राउंड हटाएँ बटन फिर दबाएँ।</span>'+
         "\nतब तक सादा बैकग्राउंड वाला ऑटो तरीका लगाया गया है — कई रंग वाले बैकग्राउंड पर यह सही नहीं होगा।";
@@ -2212,7 +2324,7 @@ const ROUTES={
  "reorder-pages":{tab:"pdf",pdf:"reorder-pages",title:"↕️ Reorder PDF Pages — क्रम बदलें"},
  "pdf-bw":{tab:"pdf",pdf:"pdf-bw",title:"⬛ PDF Black & White / Grayscale"},
  "pdf-watermark":{tab:"pdf",pdf:"pdf-watermark",title:"💧 PDF वॉटरमार्क / पेज नंबर"},
- "qr-scan":{tab:"qr"},"qr-make":{sec:"tab-qrmake"},
+ "qr-scan":{tab:"qr"},"qr-make":{sec:"tab-qrmake"},"age-calculator":{sec:"tab-age"},
  "size-converter":{sec:"tab-converter"},"collage":{sec:"tab-collage"},
  "image-convert":{sec:"tab-imgconvert",util:true},
  "watermark":{sec:"tab-watermark",util:true}};
@@ -2220,7 +2332,7 @@ const ALIAS={photo:"photo-editor",sign:"signature",sheet:"passport-sheet",
  pdf:"compress-pdf",batch:"bulk-compress",idcard:"id-card",qr:"qr-scan",utils:"size-converter"};
 const ALL_SECTIONS=["tab-photo","tab-sheet","tab-pdf","tab-batch","tab-idcard",
  "tab-scanner","tab-qr","tab-qrmake","tab-utils","tab-imgconvert","tab-watermark",
- "tab-converter","tab-collage","tab-compressjpg"];
+ "tab-converter","tab-collage","tab-compressjpg","tab-age"];
 function hideAllTools(){ALL_SECTIONS.forEach(id=>{const el=$(id);if(el)el.style.display="none";});
   document.querySelectorAll(".pdfview").forEach(v=>v.style.display="none");}
 function showHome(){
@@ -2245,6 +2357,7 @@ function openTool(route){
     if(slot)slot.appendChild($("pdfFileWrap"));
     const rslot=view.querySelector(".rangeslot");
     if(rslot)rslot.appendChild($("rangeWrap"));
+    $("pdfRange").value=""; // purane tool ki range naye tool me na ghuse
   }
   if(r.util){
     const slot=$(r.sec).querySelector(".utilslot");
@@ -2335,9 +2448,9 @@ $("qrMake").onclick=()=>{const t=$("qrText").value.trim();if(!t){alert("पह�
   if(typeof QRCode==="undefined"){alert("QR लाइब्रेरी लोड नहीं हुई — इंटरनेट जाँचकर पेज फिर खोलें।");return;}
   $("qrOut").innerHTML="";new QRCode($("qrOut"),{text:t,width:280,height:280,correctLevel:QRCode.CorrectLevel.M});
   $("qrDownload").disabled=false;};
-$("qrDownload").onclick=()=>{const img=$("qrOut").querySelector("img"),cv=$("qrOut").querySelector("canvas");
-  const a=document.createElement("a");a.download="my-qr.png";
-  a.href=cv?cv.toDataURL("image/png"):(img?img.src:"");if(a.href)a.click();};
+$("qrDownload").onclick=async()=>{const img=$("qrOut").querySelector("img"),cv=$("qrOut").querySelector("canvas");
+  if(cv)download(await blobOf(cv,"image/png"),"my-qr.png");
+  else if(img&&img.src)download(await (await fetch(img.src)).blob(),"my-qr.png");};
 
 
 /* ================================================================
@@ -2675,7 +2788,7 @@ function enhanceScan(canvas,mode){
 /* ---------- corner editor ---------- */
 function makeCornerEditor(canvasId,infoId,label,aspect){
   const cv=$(canvasId),info=$(infoId);
-  const ed={cv,src:null,pts:null,scale:1,label,
+  const ed={cv,src:null,pts:null,scale:1,label,viewZoom:1,
     async load(file){
       const bmp=await loadImageFile(file);
       ed.src=imgToCanvas(bmp,2200);
@@ -2710,20 +2823,58 @@ function makeCornerEditor(canvasId,infoId,label,aspect){
     warp(outW,outH){if(!ed.src)throw new Error(label+" photo pehle chunein.");
       return warpPerspective(ed.src,ed.pts,outW,outH);}
   };
-  let drag=-1;
+  // --- view zoom (display bada, kone ka hisaab pos() ke ratio se sahi rehta hai) ---
+  const wrap=document.createElement("div");wrap.className="cornerwrap";
+  cv.parentNode.insertBefore(wrap,cv);wrap.appendChild(cv);
+  const bar=document.createElement("div");bar.className="viewbar";
+  bar.innerHTML='<span style="font-weight:900">🔍 Zoom</span><span class="zoomctl" style="margin-left:0">'+
+    '<button type="button" class="chipbtn" data-z="out" aria-label="Zoom out">−</button>'+
+    '<span class="zoomlabel">100%</span>'+
+    '<button type="button" class="chipbtn" data-z="in" aria-label="Zoom in">+</button>'+
+    '<button type="button" class="chipbtn" data-z="fit" style="font-size:14px">⛶ Fit</button></span>'+
+    '<span class="modehint">Zoom karke kone aaram se ghaseetein — do ungli pinch se bhi zoom hoga, photo idhar-udhar scroll hogi।</span>';
+  wrap.parentNode.insertBefore(bar,wrap);
+  const zLabel=bar.querySelector(".zoomlabel");
+  function setViewZoom(z,cx,cy){
+    z=clamp(z,1,3);const old=ed.viewZoom;ed.viewZoom=z;
+    cv.style.maxWidth=z>1?"none":"100%";cv.style.width=(z*100)+"%";
+    zLabel.textContent=Math.round(z*100)+"%";
+    if(cx!=null&&old!==z){ // pinch wali jagah screen par wahi rahe
+      wrap.scrollLeft=(wrap.scrollLeft+cx)*(z/old)-cx;
+      wrap.scrollTop=(wrap.scrollTop+cy)*(z/old)-cy;}}
+  ed.setViewZoom=setViewZoom;
+  bar.querySelector('[data-z="in"]').onclick=()=>setViewZoom(ed.viewZoom*1.4);
+  bar.querySelector('[data-z="out"]').onclick=()=>setViewZoom(ed.viewZoom/1.4);
+  bar.querySelector('[data-z="fit"]').onclick=()=>{setViewZoom(1);wrap.scrollLeft=wrap.scrollTop=0;};
+  let drag=-1;const pointers=new Map();let pinch=0,pinchMid=null;
   const pos=e=>{const r=cv.getBoundingClientRect();
     return{x:(e.clientX-r.left)*cv.width/r.width/ed.scale,
            y:(e.clientY-r.top)*cv.height/r.height/ed.scale};};
-  cv.addEventListener("pointerdown",e=>{if(!ed.src)return;const p=pos(e);
-    let bd=1e18;ed.pts.forEach((q,i)=>{const d=(q.x-p.x)**2+(q.y-p.y)**2;
+  cv.addEventListener("pointerdown",e=>{if(!ed.src)return;
+    try{cv.setPointerCapture(e.pointerId);}catch(_){}
+    pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){drag=-1;const[a,b]=[...pointers.values()];
+      pinch=Math.hypot(a.x-b.x,a.y-b.y);
+      const r=wrap.getBoundingClientRect();
+      pinchMid={x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top};return;}
+    const p=pos(e);let bd=1e18;ed.pts.forEach((q,i)=>{const d=(q.x-p.x)**2+(q.y-p.y)**2;
       if(d<bd){bd=d;drag=i;}});
     if(Math.sqrt(bd)>70/ed.scale)drag=-1;
-    if(drag>=0){cv.setPointerCapture(e.pointerId);e.preventDefault();}});
-  cv.addEventListener("pointermove",e=>{if(drag<0||!ed.src)return;const p=pos(e);
+    if(drag>=0)e.preventDefault();});
+  cv.addEventListener("pointermove",e=>{
+    if(pointers.has(e.pointerId))pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pointers.size===2){const[a,b]=[...pointers.values()];
+      const d=Math.hypot(a.x-b.x,a.y-b.y),r=wrap.getBoundingClientRect();
+      const mid={x:(a.x+b.x)/2-r.left,y:(a.y+b.y)/2-r.top};
+      if(pinch>0){wrap.scrollLeft-=mid.x-pinchMid.x;wrap.scrollTop-=mid.y-pinchMid.y;
+        setViewZoom(ed.viewZoom*d/pinch,mid.x,mid.y);}
+      pinch=d;pinchMid=mid;e.preventDefault();return;}
+    if(drag<0||!ed.src)return;const p=pos(e);
     ed.pts[drag]={x:clamp(p.x,0,ed.src.width-1),y:clamp(p.y,0,ed.src.height-1)};
     ed.draw();});
-  cv.addEventListener("pointerup",()=>drag=-1);
-  cv.addEventListener("pointercancel",()=>drag=-1);
+  const upC=e=>{pointers.delete(e.pointerId);pinch=0;pinchMid=null;drag=-1;};
+  cv.addEventListener("pointerup",upC);
+  cv.addEventListener("pointercancel",upC);
   ed.draw();
   return ed;
 }
@@ -2871,6 +3022,30 @@ $("convPreset").onchange=e=>{if(!e.target.value)return;
   const[w,h]=e.target.value.split("x").map(Number);
   $("convUnit").value="mm";$("convW").value=w;$("convH").value=h;runConverter();};
 runConverter();
+/* ---------- Age Calculator ---------- */
+function ageCalc(){
+  const dob=$("ageDob").value,on=$("ageOn").value,out=$("ageOut");
+  if(!dob){out.textContent="पहले जन्म तिथि चुनें।";return;}
+  const d=new Date(dob+"T00:00:00"),o=on?new Date(on+"T00:00:00"):new Date();
+  if(isNaN(d)||isNaN(o)){out.textContent="तारीख़ सही डालें।";return;}
+  if(o<d){out.textContent="⚠️ Cutoff date जन्म तिथि से पहले की है — तारीख़ जाँचें।";return;}
+  let y=o.getFullYear()-d.getFullYear(),m=o.getMonth()-d.getMonth(),dd=o.getDate()-d.getDate();
+  if(dd<0){m--;dd+=new Date(o.getFullYear(),o.getMonth(),0).getDate();}
+  if(m<0){y--;m+=12;}
+  const totalDays=Math.floor((o-d)/86400000);
+  const fmt=x=>x.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+  out.innerHTML="🎂 <b>"+fmt(o)+"</b> को आपकी उम्र: <b>"+y+" साल "+m+" महीना "+dd+" दिन</b>"+
+    "<br>कुल दिन: "+totalDays.toLocaleString("en-IN")+
+    (y>=18?"<br>✅ 18 साल पूरे हैं।":"<br>ℹ️ 18 साल पूरे होने में अभी समय है।")+
+    "<br><span style='font-size:14px'>नोट: भर्ती की उम्र सीमा और cutoff date नोटिफ़िकेशन से ज़रूर मिलाएँ।</span>";}
+$("ageGo").onclick=ageCalc;
+["ageDob","ageOn"].forEach(id=>$(id).addEventListener("change",ageCalc));
+const ageSet=(y,m,dd)=>{const t=new Date();$("ageOn").value=
+  new Date(y==null?t.getFullYear():y,m,dd).toISOString().slice(0,10);ageCalc();};
+$("ageToday").onclick=()=>{$("ageOn").value=new Date().toISOString().slice(0,10);ageCalc();};
+$("ageJan1").onclick=()=>ageSet(null,0,1);
+$("ageAug1").onclick=()=>ageSet(null,7,1);
+$("ageOn").value=new Date().toISOString().slice(0,10);
 /* ---------- PDF Black & White / Grayscale ---------- */
 $("pdfFile").addEventListener("change",()=>{
   $("pdfBwGo").disabled=!(pdfFiles&&pdfFiles.length);});

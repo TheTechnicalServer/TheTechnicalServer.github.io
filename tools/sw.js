@@ -1,6 +1,6 @@
 // Student Tools PRO service worker — caches the tools page for offline reuse.
 // AI model files are cached by transformers.js itself (Cache API) after first load.
-const CACHE = "student-tools-v20261228c";
+const CACHE = "student-tools-v20261228d";
 const ASSETS = [
   "./?v=20261228c",
   "./manifest.webmanifest",

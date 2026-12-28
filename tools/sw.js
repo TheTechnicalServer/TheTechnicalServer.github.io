@@ -1,8 +1,8 @@
 // Student Tools PRO service worker — caches the tools page for offline reuse.
 // AI model files are cached by transformers.js itself (Cache API) after first load.
-const CACHE = "student-tools-v20261228b";
+const CACHE = "student-tools-v20261228c";
 const ASSETS = [
-  "./?v=20261228b",
+  "./?v=20261228c",
   "./manifest.webmanifest",
   "./vendor/pdf.min.js","./vendor/pdf.worker.min.js","./vendor/pdf-lib.min.js",
   "./vendor/jszip.min.js","./vendor/jsQR.js","./vendor/qrcode.min.js","./vendor/gifshot.min.js",
@@ -10,7 +10,7 @@ const ASSETS = [
   "../assets/wordmark.svg?v=20261222"
 ];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -24,6 +24,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   // Only cache our own origin; CDN/model requests go to network (transformers.js caches models itself).
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith("version.json")) return; // hamesha fresh version check
   e.respondWith(
     fetch(e.request)
       .then((res) => {
@@ -33,4 +34,8 @@ self.addEventListener("fetch", (e) => {
       })
       .catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
+});
+
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
 });

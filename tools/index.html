@@ -103,7 +103,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228b">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228c">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -113,7 +113,9 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>⬇️ Download naam</label><label style="font-weight:700"><input type="checkbox" id="renameToggle" checked> Download se pehle naam badlein (Rename)</label></div>
 <div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
-<p class="info" style="margin:2px 0">Version: <b>v20261228b</b> · Har tool alag-alag + ID Auto Crop fix</p>
+<p class="info" style="margin:2px 0">Version: <b id="appVersion">v20261228c</b> · AI Background fix + Auto-Update</p>
+<div id="updateBanner" style="display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:700">🆕 Naya update aa gaya hai! <button type="button" class="chipbtn" id="updateNowBtn">Abhi Update Karo</button> <button type="button" class="chipbtn" id="updateLaterBtn">Baad Me</button><div style="font-weight:400;font-size:13px">Update dabane par page reload hoga — pehle apna kaam download kar lein.</div></div>
+<p class="info" style="margin:4px 0"><button type="button" class="chipbtn" id="updateCheckBtn">🔄 Update Check Karo</button> <span id="updateStatus"></span></p>
 <div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
 <div class="subbar"><a class="yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe करें</a><a class="ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow करें</a></div>
 <div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="searchbox"><input type="search" id="toolSearch" placeholder="🔍 टूल खोजें… जैसे: pdf, photo, id card, compress"></div><p class="noresult" id="noResult">कोई टूल नहीं मिला — दूसरा शब्द लिखकर देखें।</p><div class="catblock"><div class="cathead">📷 फ़ोटो टूल्स (Photo Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="photo-editor" data-search="photo editor crop resize photo edit"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, साइज़ और Fix KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="signature" data-search="signature sign hastakshar"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, Fix KB</div></button><button type="button" class="toolcard" data-open="passport-sheet" data-search="passport sheet print a4 photo copy"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर कई फ़ोटो, प्रिंट तैयार</div></button><button type="button" class="toolcard" data-open="compress-jpg" data-search="compress jpg photo kb size chhota"><div class="ic">🗜️</div><div class="tt">Compress JPG</div><div class="dd">फ़ोटो को तय KB के अंदर करें</div></button><button type="button" class="toolcard" data-open="ai-bg-remove" data-search="ai background remove bg hataye"><div class="ic">🎨</div><div class="tt">AI बैकग्राउंड हटाएँ</div><div class="dd">फ़ोटो का बैकग्राउंड बदलें/हटाएँ</div></button><button type="button" class="toolcard" data-open="id-card" data-search="id card aadhaar auto crop print"><div class="ic">🪪</div><div class="tt">ID Card Studio</div><div class="dd">Auto Crop front-back, A4 print sheet</div></button><button type="button" class="toolcard" data-open="scanner" data-search="scanner scan document kagaz"><div class="ic">📠</div><div class="tt">Document Scanner</div><div class="dd">फ़ोटो से सीधा scan, B/W, PDF</div></button><button type="button" class="toolcard" data-open="collage" data-search="collage photo jodein"><div class="ic">🖼️</div><div class="tt">कोलाज मेकर</div><div class="dd">कई फ़ोटो एक साथ जोड़ें</div></button><button type="button" class="toolcard" data-open="image-convert" data-search="convert format dpi exif base64"><div class="ic">🔄</div><div class="tt">फ़ोटो कन्वर्ट / DPI</div><div class="dd">JPG-PNG-WebP, DPI, EXIF हटाएँ</div></button><button type="button" class="toolcard" data-open="watermark" data-search="watermark naam text"><div class="ic">💧</div><div class="tt">वॉटरमार्क लगाएँ</div><div class="dd">फ़ोटो पर अपना नाम/टेक्स्ट</div></button></div></div><div class="catblock"><div class="cathead">📄 PDF टूल्स (PDF Tools) — सब अलग-अलग</div><div class="toolgrid"><button type="button" class="toolcard" data-open="jpg-to-pdf" data-search="jpg to pdf photo se pdf image"><div class="ic">🖼️</div><div class="tt">JPG to PDF</div><div class="dd">फ़ोटो/JPG से PDF बनाएँ</div></button><button type="button" class="toolcard" data-open="pdf-to-jpg" data-search="pdf to jpg image page photo"><div class="ic">📄</div><div class="tt">PDF to JPG</div><div class="dd">PDF के पेज JPG फ़ोटो बनाएँ</div></button><button type="button" class="toolcard" data-open="compress-pdf" data-search="compress pdf kb size chhoti"><div class="ic">🗜️</div><div class="tt">Compress PDF</div><div class="dd">PDF तय KB के अंदर छोटी करें</div></button><button type="button" class="toolcard" data-open="merge-pdf" data-search="merge pdf jodein ek"><div class="ic">🔗</div><div class="tt">Merge PDF</div><div class="dd">कई PDF जोड़कर एक बनाएँ</div></button><button type="button" class="toolcard" data-open="split-pdf" data-search="split pdf page alag nikalein"><div class="ic">✂️</div><div class="tt">Split PDF</div><div class="dd">पेज अलग करें / चुने पेज निकालें</div></button><button type="button" class="toolcard" data-open="rotate-pdf" data-search="rotate pdf ghumayein tedha"><div class="ic">⟳</div><div class="tt">Rotate PDF</div><div class="dd">पेज 90°/180° घुमाएँ</div></button><button type="button" class="toolcard" data-open="delete-pages" data-search="delete page hatayein remove"><div class="ic">🗑️</div><div class="tt">Delete PDF Pages</div><div class="dd">चुने पेज हटाएँ</div></button><button type="button" class="toolcard" data-open="reorder-pages" data-search="reorder page kram order"><div class="ic">↕️</div><div class="tt">Reorder PDF Pages</div><div class="dd">पेज का क्रम बदलें</div></button><button type="button" class="toolcard" data-open="pdf-bw" data-search="pdf black white bw grayscale print"><div class="ic">⬛</div><div class="tt">PDF Black & White</div><div class="dd">PDF B/W या Grayscale करें</div></button><button type="button" class="toolcard" data-open="pdf-watermark" data-search="pdf watermark page number"><div class="ic">💧</div><div class="tt">PDF वॉटरमार्क</div><div class="dd">वॉटरमार्क / पेज नंबर लगाएँ</div></button></div></div><div class="catblock"><div class="cathead">🗂️ एक साथ कई फ़ाइल (Bulk)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="bulk-compress" data-search="bulk many files ek saath zip"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">कई PDF + फ़ोटो एक साथ, ZIP</div></button><button type="button" class="toolcard" data-open="folder-batch" data-search="folder batch poora folder zip"><div class="ic">📁</div><div class="tt">Folder Batch</div><div class="dd">पूरा folder चुनकर कंप्रेस + ZIP</div></button></div></div><div class="catblock"><div class="cathead">🧰 अन्य टूल्स (Other Tools)</div><div class="toolgrid"><button type="button" class="toolcard" data-open="size-converter" data-search="size converter px inch cm mm dpi"><div class="ic">📐</div><div class="tt">Size Converter</div><div class="dd">px / inch / cm / mm + DPI</div></button><button type="button" class="toolcard" data-open="qr-scan" data-search="qr scan camera padhein"><div class="ic">🔳</div><div class="tt">QR स्कैन करें</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें</div></button><button type="button" class="toolcard" data-open="qr-make" data-search="qr make banayein upi link"><div class="ic">✍️</div><div class="tt">QR बनाएँ</div><div class="dd">लिंक/टेक्स्ट/UPI का QR बनाएँ</div></button></div></div></div>
@@ -580,7 +582,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228b">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228c">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="renameModal"><div class="box"><h3 style="margin-top:0">⬇️ File ka naam</h3>
 <label>Download hone wali file ka naam likhein</label>
@@ -761,10 +763,54 @@ $("themeSel").onchange=applyTheme;applyTheme();
 let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
-if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  navigator.serviceWorker.register("sw.js").then(()=>{$("pwaInfo").textContent="✅ Offline तैयार (PWA)";})
-  .catch(()=>{$("pwaInfo").textContent="";});
+/* ---------- auto-update: naya version mile to banner, reload sirf user ke dabane par ---------- */
+const APP_VERSION="v20261228c";
+let swReg=null,updateReady=false;
+function showUpdateBanner(){$("updateBanner").style.display="";}
+async function checkForUpdate(manual){
+  const st=$("updateStatus");
+  if(manual)st.textContent="⏳ Update check ho raha hai…";
+  let found=false;
+  try{ if(swReg)await swReg.update(); }catch(e){}
+  try{
+    const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});
+    if(r.ok){const d=await r.json();
+      if(d.version&&d.version!==APP_VERSION)found=true;}
+  }catch(e){}
+  if(swReg&&swReg.waiting&&navigator.serviceWorker.controller)found=true;
+  if(found){updateReady=true;showUpdateBanner();
+    if(manual)st.textContent="🆕 Naya update mila hai — upar banner se update karein.";}
+  else if(manual)st.textContent="✅ Aapke paas sabse naya version hai ("+APP_VERSION+").";
+  return found;
 }
+$("updateCheckBtn").onclick=()=>checkForUpdate(true);
+$("updateLaterBtn").onclick=()=>{$("updateBanner").style.display="none";};
+$("updateNowBtn").onclick=async()=>{
+  $("updateStatus").textContent="⏳ Update ho raha hai…";
+  try{
+    if("caches" in window){const keys=await caches.keys();
+      await Promise.all(keys.filter(k=>k.startsWith("student-tools-")).map(k=>caches.delete(k)));}
+    if(swReg){await swReg.update().catch(()=>{});
+      if(swReg.waiting)swReg.waiting.postMessage({type:"SKIP_WAITING"});}
+  }catch(e){}
+  sessionStorage.setItem("tools-updated","1");
+  location.reload();
+};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  navigator.serviceWorker.register("sw.js").then(reg=>{
+    swReg=reg;$("pwaInfo").textContent="✅ Offline तैयार (PWA)";
+    if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner();
+    reg.addEventListener("updatefound",()=>{
+      const nw=reg.installing;if(!nw)return;
+      nw.addEventListener("statechange",()=>{
+        if(nw.state==="installed"&&navigator.serviceWorker.controller)showUpdateBanner();
+      });
+    });
+    checkForUpdate(false); // har khulne par background check
+  }).catch(()=>{$("pwaInfo").textContent="";checkForUpdate(false);});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.visibilityState==="visible")checkForUpdate(false);});
+}else{checkForUpdate(false);}
 /* ---------- exam presets (central config; notification se confirm karein) ---------- */
 const EXAM_PRESETS=[
  {id:"",label:"— परीक्षा चुनें (वैकल्पिक) —"},
@@ -2008,20 +2054,25 @@ $("collageGo").onclick=async()=>{
    code also never wired the new handlers, so flood-fill ran silently and
    looked broken on multi-colour backgrounds. Fix: ungated Xenova/modnet
    (Apache-2.0, portrait matting) pinned to WASM (WebGPU masks reported
-   blotchy for MODNet), real download progress, errors shown to the user. */
+   blotchy for MODNet), real download progress, errors shown to the user.
+   FIX v20261228c: purani pinned @huggingface/transformers@3.0.2 me na
+   "background-removal" pipeline tha, na MODNet model type support — phone
+   par "Unsupported pipeline" error aata tha (headless test me pakda).
+   Ab pinned @huggingface/transformers@4.3.2 (dist file) +
+   "image-segmentation" pipeline; output [{mask}] aata hai, mask alpha
+   banta hai. Version pin hai taaki CDN badalne se phir na toote. */
 let bgPipePromise=null;
 async function getBgPipe(progressEl,infoEl){
   if(bgPipePromise)return bgPipePromise;
   bgPipePromise=(async()=>{
-    const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2/+esm");
+    const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js");
     if(T.env){
       T.env.allowLocalModels=false;
       // GitHub Pages par COOP/COEP header nahi milta — multithread WASM wahan
       // fail/hang hota hai. Single-thread pakka chalega (thoda slow, lekin chalega).
       try{
         const wasm=T.env.backends&&T.env.backends.onnx&&T.env.backends.onnx.wasm;
-        if(wasm){wasm.numThreads=1;wasm.proxy=false;
-          wasm.wasmPaths="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";}
+        if(wasm){wasm.numThreads=1;wasm.proxy=false;} // wasmPaths library khud apne pinned version se leti hai
       }catch(e){}
     }
     const onProgress=p=>{
@@ -2036,7 +2087,7 @@ async function getBgPipe(progressEl,infoEl){
     for(const opt of attempts){
       try{
         const pipe=await Promise.race([
-          T.pipeline("background-removal","Xenova/modnet",
+          T.pipeline("image-segmentation","Xenova/modnet",
             {...opt,progress_callback:onProgress}),
           new Promise((_,rej)=>setTimeout(()=>rej(new Error(
             "AI मॉडल लोड में बहुत समय लग रहा है — इंटरनेट धीमा हो सकता है, Wi-Fi पर फिर कोशिश करें।")),180000))
@@ -2044,8 +2095,8 @@ async function getBgPipe(progressEl,infoEl){
         return{pipe,RawImage:T.RawImage,device:opt.device};
       }catch(e){lastErr=e;}
     }
-    throw new Error("AI मॉडल लोड नहीं हुआ ("+(lastErr?lastErr.message:lastErr)+
-      ") — इंटरनेट चेक करके फिर कोशिश करें।");
+    console.error("AI model load failed:",lastErr);
+    throw new Error("AI मॉडल लोड नहीं हुआ। इंटरनेट चालू करके फिर कोशिश करें — पहली बार मॉडल डाउनलोड होता है, इसमें कुछ समय लग सकता है।");
   })();
   bgPipePromise.catch(()=>{bgPipePromise=null;});
   return bgPipePromise;
@@ -2098,7 +2149,8 @@ async function removeBackground(ed,prefix,infoEl,extra){
       const url=URL.createObjectURL(blob);
       try{out=await pipe(url);}finally{URL.revokeObjectURL(url);}
     }
-    const raw=Array.isArray(out)?out[0]:out;
+    let raw=Array.isArray(out)?out[0]:out;
+    if(raw&&raw.mask)raw=raw.mask; // image-segmentation: [{label,score,mask}]
     if(!raw||!raw.data)throw new Error("AI से कोई result नहीं आया।");
     const c=document.createElement("canvas");c.width=raw.width;c.height=raw.height;
     const ctx=c.getContext("2d");
@@ -2127,9 +2179,10 @@ async function removeBackground(ed,prefix,infoEl,extra){
       ed.st.bg=bgValue(prefix);ed.fit();ed.draw();
       if(prefix==="crop"){$("brushBox").style.display="";
         $("cropCanvas").classList.add("brush");$("cropBeforeAfter").style.display="";}
-      infoEl.innerHTML='<span class="err">⚠️ AI मॉडल नहीं चला: '+err.message+
-        "</span>\nसादा बैकग्राउंड वाला ऑटो तरीका लगाया गया है — कई रंग वाले बैकग्राउंड पर यह सही नहीं होगा। इंटरनेट ठीक करके AI फिर चलाएँ।";
-    }catch(e2){infoEl.innerHTML='<span class="err">❌ बैकग्राउंड नहीं हटा: '+err.message+"</span>";}
+      console.error(err);
+      infoEl.innerHTML='<span class="err">⚠️ AI मॉडल नहीं चला। इंटरनेट चालू करके 🎨 AI बैकग्राउंड हटाएँ बटन फिर दबाएँ।</span>'+
+        "\nतब तक सादा बैकग्राउंड वाला ऑटो तरीका लगाया गया है — कई रंग वाले बैकग्राउंड पर यह सही नहीं होगा।";
+    }catch(e2){console.error(e2);infoEl.innerHTML='<span class="err">❌ बैकग्राउंड नहीं हटा। इंटरनेट चालू करके फिर कोशिश करें।</span>';}
   }finally{
     btn.disabled=false;
     if(progressEl)progressEl.style.display="none";
@@ -2206,7 +2259,7 @@ function openTool(route){
   }
   if(r.bg){
     $("cropTitle").textContent="🎨 AI बैकग्राउंड हटाएँ — फ़ोटो चुनें, फिर AI बटन दबाएँ";
-    $("cropInfo").textContent="फ़ोटो चुनें, फिर नीचे 🎨 AI बैकग्राउंड हटाएँ बटन दबाएँ। बैकग्राउंड रंग ऊपर से चुन सकते हैं, फिर डाउनलोड करें।";
+    $("cropInfo").textContent="फ़ोटो चुनें, फिर नीचे 🎨 AI बैकग्राउंड हटाएँ बटन दबाएँ। पहली बार AI मॉडल इंटरनेट से डाउनलोड होगा (कुछ समय लगेगा), बाद में cache से तेज़ चलेगा। फ़ोटो कहीं अपलोड नहीं होती। बैकग्राउंड रंग ऊपर से चुन सकते हैं, फिर डाउनलोड करें।";
   }
   window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>{
@@ -2288,7 +2341,7 @@ $("qrDownload").onclick=()=>{const img=$("qrOut").querySelector("img"),cv=$("qrO
 
 
 /* ================================================================
-   ADVANCE PACK v20261228b — ID Card Studio, Document Scanner,
+   ADVANCE PACK v20261228c — ID Card Studio, Document Scanner,
    Size Converter, PDF B/W, Folder Batch, Rename download.
    Perspective warp pure-JS homography hai (koi bhaari library
    nahi, phone par tez). Auto-corner sirf koshish hai — kone
@@ -2903,6 +2956,11 @@ $("cjGo").onclick=async()=>{
 /* ---------- mazbooti: error dikhao, chup mat raho ---------- */
 addEventListener("error",e=>{console.error(e.message);});
 if("serviceWorker" in navigator){let reloaded=false;
-  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!reloaded){reloaded=true;location.reload();}});}
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{
+    if(sessionStorage.getItem("tools-updated")==="1"&&!reloaded){
+      reloaded=true;sessionStorage.removeItem("tools-updated");location.reload();}
+    else if(hadController)showUpdateBanner();
+  });}
 </script>
 </body></html>

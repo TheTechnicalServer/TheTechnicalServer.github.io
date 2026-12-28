@@ -1,0 +1,8 @@
+Student Tools PRO third-party libraries (served locally, run in browser only)
+- pdf-lib 1.17.1 — MIT License — https://github.com/Hopding/pdf-lib
+- PDF.js 3.11.174 — Apache License 2.0 — https://github.com/mozilla/pdf.js
+- JSZip 3.10.1 — MIT (dual MIT/GPLv3, used under MIT) — https://github.com/Stuk/jszip
+- jsQR 1.4.0 — Apache License 2.0 — https://github.com/cozmo/jsQR
+- qrcodejs 1.0.0 — MIT License — https://github.com/davidshimjs/qrcodejs
+- gifshot 0.3.2 — MIT License — https://github.com/yahoo/gifshot
+AI background removal loads @huggingface/transformers + Xenova/modnet (Apache-2.0) lazily from CDN on first use.

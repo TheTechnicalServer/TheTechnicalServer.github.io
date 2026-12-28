@@ -80,6 +80,13 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 #camModal{display:none;position:fixed;inset:0;background:#000d;z-index:99;padding:16px}
 #camModal .box{max-width:560px;margin:auto;background:var(--card);border-radius:14px;padding:16px}
 #camVideo,#qrVideo{width:100%;border-radius:10px;background:#000}
+.cornerwrap{position:relative;max-width:100%}
+canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:10px;touch-action:none;background:#111}
+#renameModal{display:none;position:fixed;inset:0;background:#000c;z-index:120;padding:16px}
+#renameModal .box{max-width:460px;margin:12vh auto;background:var(--card);color:var(--text);border-radius:14px;padding:18px}
+.thumbrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.thumbrow figure{margin:0;text-align:center;font-weight:800;font-size:13px}
+.thumbrow img{width:110px;height:150px;object-fit:cover;border:2px solid var(--border);border-radius:8px;background:#fff}
 .qrresult{word-break:break-all;background:var(--note);border:1.5px solid var(--noteb);border-radius:10px;padding:13px 15px;line-height:1.7;margin:12px 0;font-weight:700}
 </style></head>
 <body>
@@ -87,18 +94,20 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261223f">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228a">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
 <div class="row3">
 <div><label data-i18n="lang">भाषा / Language</label><select id="langSel"><option value="hi" selected>हिंदी</option><option value="en">English</option></select></div>
 <div><label data-i18n="theme">थीम / Theme</label><select id="themeSel"><option value="light" selected>Light (सफ़ेद)</option><option value="system">System</option><option value="dark">Dark</option></select></div>
+<div><label>⬇️ Download naam</label><label style="font-weight:700"><input type="checkbox" id="renameToggle" checked> Download se pehle naam badlein (Rename)</label></div>
 <div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
+<p class="info" style="margin:2px 0">Version: <b>v20261228a</b> · ID Card Studio + Document Scanner naya</p>
 <div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
 <div class="subbar"><a class="yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe करें</a><a class="ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow करें</a></div>
-<div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="toolgrid"><button type="button" class="toolcard" data-open="photo"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, AI बैकग्राउंड हटाएँ, Fix Size KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="sign"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, क्रॉप और Fix Size कंप्रेस</div></button><button type="button" class="toolcard" data-open="sheet"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर 42 फ़ोटो तक, प्रिंट के लिए तैयार</div></button><button type="button" class="toolcard" data-open="pdf"><div class="ic">📄</div><div class="tt">PDF टूल्स + JPG→PDF</div><div class="dd">PDF कंप्रेस/मर्ज/स्प्लिट और JPG फ़ोटो से PDF</div></button><button type="button" class="toolcard" data-open="batch"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">एक साथ कई PDF + फ़ोटो, हर फ़ाइल अलग डाउनलोड</div></button><button type="button" class="toolcard" data-open="qr"><div class="ic">🔳</div><div class="tt">QR स्कैन / QR बनाएँ</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें, अपना QR भी बनाएँ</div></button><button type="button" class="toolcard" data-open="utils"><div class="ic">🧰</div><div class="tt">अन्य टूल्स</div><div class="dd">कन्वर्टर, DPI, वॉटरमार्क, कोलाज, डॉक्यूमेंट</div></button></div></div>
+<div id="toolHome"><h2 class="sec dark">🛠️ टूल चुनें — जिस पर काम करना है, उसी पर क्लिक करें</h2><div class="toolgrid"><button type="button" class="toolcard" data-open="photo"><div class="ic">📷</div><div class="tt">फ़ोटो एडिटर</div><div class="dd">क्रॉप, AI बैकग्राउंड हटाएँ, Fix Size KB कंप्रेस</div></button><button type="button" class="toolcard" data-open="sign"><div class="ic">✍️</div><div class="tt">हस्ताक्षर एडिटर</div><div class="dd">हस्ताक्षर साफ़ करें, क्रॉप और Fix Size कंप्रेस</div></button><button type="button" class="toolcard" data-open="sheet"><div class="ic">🖨️</div><div class="tt">पासपोर्ट फ़ोटो शीट</div><div class="dd">A4 पर 42 फ़ोटो तक, प्रिंट के लिए तैयार</div></button><button type="button" class="toolcard" data-open="pdf"><div class="ic">📄</div><div class="tt">PDF टूल्स + JPG→PDF</div><div class="dd">PDF कंप्रेस/मर्ज/स्प्लिट और JPG फ़ोटो से PDF</div></button><button type="button" class="toolcard" data-open="batch"><div class="ic">🗂️</div><div class="tt">Bulk कंप्रेस</div><div class="dd">एक साथ कई PDF + फ़ोटो, हर फ़ाइल अलग डाउनलोड</div></button><button type="button" class="toolcard" data-open="idcard"><div class="ic">🪪</div><div class="tt">ID Card Studio</div><div class="dd">Aadhaar/ID front-back seedha karke A4 print sheet</div></button><button type="button" class="toolcard" data-open="scanner"><div class="ic">📠</div><div class="tt">Document Scanner</div><div class="dd">Photo se seedha scan, B/W saaf, kai page PDF</div></button><button type="button" class="toolcard" data-open="qr"><div class="ic">🔳</div><div class="tt">QR स्कैन / QR बनाएँ</div><div class="dd">कैमरा या फ़ोटो से QR पढ़ें, अपना QR भी बनाएँ</div></button><button type="button" class="toolcard" data-open="utils"><div class="ic">🧰</div><div class="tt">अन्य टूल्स</div><div class="dd">कन्वर्टर, DPI, वॉटरमार्क, कोलाज, डॉक्यूमेंट</div></button></div></div>
 <button type="button" class="backbtn" id="backHome" style="display:none">⬅️ सभी टूल्स पर वापस</button>
 <div class="tabs" id="mainTabs" style="display:none">
 <button data-tab="photo" class="on">📷 <span data-i18n="tabPhoto">फ़ोटो एडिटर</span></button>
@@ -106,7 +115,7 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <button data-tab="sheet">🖨️ <span data-i18n="tabSheet">पासपोर्ट फ़ोटो शीट</span></button>
 <button data-tab="pdf">📄 <span data-i18n="tabPdf">PDF टूल्स</span></button>
 <button data-tab="batch">🗂️ <span data-i18n="tabBatch">Bulk कंप्रेस (एक साथ कई)</span></button>
-<button data-tab="qr">🔳 QR</button><button data-tab="utils">🧰 <span data-i18n="tabUtils">अन्य टूल्स</span></button>
+<button data-tab="idcard">🪪 ID Card Studio</button><button data-tab="scanner">📠 Scanner</button><button data-tab="qr">🔳 QR</button><button data-tab="utils">🧰 <span data-i18n="tabUtils">अन्य टूल्स</span></button>
 </div>
 <!-- PHOTO / SIGN EDITOR -->
 <section id="tab-photo" style="display:none">
@@ -322,6 +331,10 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <div><label>वॉटरमार्क टेक्स्ट</label><input type="text" id="pdfWatermark" placeholder="जैसे: The Technical Server"></div>
 <div><label><input type="checkbox" id="pdfPageNum"> पेज नंबर लगाएँ</label></div>
 <button class="btn blue" id="pdfStamp" disabled>💧 वॉटरमार्क/नंबर लगाएँ</button>
+<h3 class="sub">⬛ PDF Black &amp; White / Grayscale करें</h3>
+<div class="row"><div><label>Mode</label><select id="pdfBwMode"><option value="bw" selected>Black &amp; White (print ke liye best, size chhota)</option><option value="gray">Grayscale (photo wali PDF ke liye)</option></select></div>
+<div><label>Quality (DPI)</label><select id="pdfBwDpi"><option value="150">150 DPI</option><option value="200" selected>200 DPI</option><option value="300">300 DPI (HD)</option></select></div></div>
+<button class="btn blue" id="pdfBwGo" disabled>⬛ PDF B/W karke download karein</button>
 </div>
 <h3 class="sub" id="jpgPdfHead">🖼️ JPG / फ़ोटो → PDF (Fix Size KB नियम के साथ) — यहीं से बनाएँ</h3>
 <label>📂 JPG / फ़ोटो चुनें (एक साथ कई भी — सब एक PDF में आएँगी)</label>
@@ -355,6 +368,8 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <h2 class="sec green">🗂️ Bulk कंप्रेस — एक साथ कई PDF + फ़ोटो (Fix Size KB)</h2>
 <label>कई फ़ाइल एक साथ चुनें — PDF, JPG, PNG, WebP सब चलेंगी (मिक्स भी)</label>
 <input type="file" id="batchFiles" accept="application/pdf,image/*,.heic,.heif" multiple>
+<label>📁 Ya poora Folder chunein (computer par; phone par upar se kai file chunein)</label>
+<input type="file" id="batchFolder" webkitdirectory directory multiple>
 <p class="info">हर फ़ाइल उसी Min–Max KB नियम से कंप्रेस होगी — जैसे फ़ोटो 30–50 KB, PDF 100–200 KB। हर फ़ाइल का पहले → बाद का साइज़ नीचे दिखेगा, अलग-अलग डाउनलोड भी होगा और सब एक ZIP में भी। फ़ाइल कहीं अपलोड नहीं होती।</p>
 <div class="row3">
 <div><label>तैयार नियम (Preset)</label><select id="batchPreset"><option value="custom" selected>अपना Min–Max लिखें</option><option value="30-50">फ़ोटो 30–50 KB</option><option value="20-50">फ़ोटो 20–50 KB</option><option value="10-20">हस्ताक्षर 10–20 KB</option><option value="50-100">फ़ोटो 50–100 KB</option><option value="100-200">PDF/दस्तावेज़ 100–200 KB</option><option value="200-500">PDF 200–500 KB</option><option value="0-100">सिर्फ़ 100 KB के अंदर</option></select></div>
@@ -375,6 +390,56 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </section>
 
 <!-- QR -->
+
+<section id="tab-idcard" style="display:none">
+<h2 class="sec blue">🪪 ID Card Studio — Front + Back, A4 Print Sheet</h2>
+<div class="note">1️⃣ Card ke <b>aage (front)</b> aur <b>peeche (back)</b> ki photo chunein. 2️⃣ Photo par <b>4 kone (corner)</b> card ke kono par ghaseetein — tedha card bhi seedha ho jayega. 3️⃣ A4 sheet banakar print karein (Actual Size / 100%). Card size asal ID card jitna: <b>85.6×54 mm</b>.</div>
+<div class="row">
+<div><h3 class="sub">🪪 Front (Aage wala hissa)</h3>
+<input type="file" id="idFrontFile" accept="image/*,.heic,.heif">
+<canvas class="corner" id="idFrontCanvas" width="640" height="420"></canvas>
+<button type="button" class="chipbtn" id="idFrontAuto">🤖 Auto corner dhundhein</button>
+<p class="info" id="idFrontInfo">Front photo chunein.</p></div>
+<div><h3 class="sub">🪪 Back (Peeche wala hissa)</h3>
+<input type="file" id="idBackFile" accept="image/*,.heic,.heif">
+<canvas class="corner" id="idBackCanvas" width="640" height="420"></canvas>
+<button type="button" class="chipbtn" id="idBackAuto">🤖 Auto corner dhundhein</button>
+<p class="info" id="idBackInfo">Back photo chunein (na ho to khali chhodein).</p></div>
+</div>
+<div class="row"><div><label>A4 sheet par layout</label><select id="idLayout">
+<option value="pair1">Front + Back — 1 set</option>
+<option value="pair2" selected>Front + Back — 2 set (kul 4 card)</option>
+<option value="side2">Front | Back side-by-side — 2 set</option>
+<option value="front4">Sirf Front — 4 copy</option>
+<option value="back4">Sirf Back — 4 copy</option></select></div>
+<div><label>Kinara (Border)</label><select id="idBorder"><option value="1" selected>Kaale kinare ki line (kaatne me asaan)</option><option value="0">Bina line</option></select></div></div>
+<canvas class="prev" id="idSheetCanvas" style="display:none;width:min(420px,100%)"></canvas>
+<p class="info" id="idInfo"></p>
+<button class="btn" id="idMake">🪪 A4 Sheet banayein</button>
+<div class="row"><button class="btn blue" id="idDlJpg" disabled>⬇️ Sheet JPG download</button>
+<button class="btn blue" id="idDlPdf" disabled>⬇️ Sheet PDF download (Exact Size)</button></div>
+<div class="row"><button class="btn" id="idDlFront" disabled>⬇️ Sirf Front JPG</button>
+<button class="btn" id="idDlBack" disabled>⬇️ Sirf Back JPG</button></div>
+</section>
+
+<section id="tab-scanner" style="display:none">
+<h2 class="sec green">📠 Document Scanner — Photo se Seedha Scan</h2>
+<div class="note">Document ki photo chunein, <b>4 kone</b> kagaz ke kono par ghaseetein, phir page jodein. Kai page jodkar ek PDF ban jayegi — form ke saath document bhejne ke liye perfect.</div>
+<input type="file" id="scanFile" accept="image/*,.heic,.heif">
+<canvas class="corner" id="scanCanvas" width="640" height="460"></canvas>
+<button type="button" class="chipbtn" id="scanAuto">🤖 Auto corner dhundhein</button>
+<div class="row3">
+<div><label>Page size</label><select id="scanSize"><option value="a4" selected>A4 (210×297 mm)</option><option value="a5">A5 (148×210 mm)</option><option value="id">ID Card (85.6×54 mm)</option><option value="orig">Photo ke anupaat me</option></select></div>
+<div><label>Scan mode</label><select id="scanMode"><option value="color" selected>Color saaf</option><option value="gray">Grayscale</option><option value="bw">Black &amp; White</option></select></div>
+<div><label>Quality</label><select id="scanDpi"><option value="150">150 DPI</option><option value="200" selected>200 DPI</option><option value="300">300 DPI (HD)</option></select></div></div>
+<p class="info" id="scanInfo">Document ki photo chunein.</p>
+<button class="btn" id="scanAdd">➕ Ye page jodein (Add Page)</button>
+<div class="thumbrow" id="scanPages"></div>
+<div class="row"><button class="btn blue" id="scanPdf" disabled>⬇️ Sab page ki PDF download</button>
+<button class="btn blue" id="scanJpg" disabled>⬇️ Aakhiri page JPG download</button></div>
+<button type="button" class="chipbtn" id="scanClear">🗑️ Sab page hatayein</button>
+</section>
+
 <section id="tab-qr" style="display:none">
 <h2 class="sec blue">🔳 QR स्कैन करें / QR बनाएँ</h2>
 <h3 class="sub">📷 कैमरा से QR स्कैन</h3>
@@ -413,6 +478,14 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 <button type="button" class="chipbtn" id="utilDoc">📄 B/W डॉक्यूमेंट साफ़ करें</button>
 </div>
 <textarea id="utilBase64Out" rows="4" placeholder="Base64 यहाँ आएगा" style="display:none"></textarea>
+<h3 class="sub">📐 Size Converter — px / inch / cm / mm + DPI</h3>
+<div class="row3">
+<div><label>Preset size</label><select id="convPreset"><option value="">— preset chunein —</option><option value="35x45">Passport photo 35×45 mm</option><option value="85.6x54">ID Card 85.6×54 mm</option><option value="210x297">A4 210×297 mm</option><option value="148x210">A5 148×210 mm</option><option value="101.6x152.4">4×6 inch photo</option><option value="127x178">5×7 inch photo</option><option value="20x30">Signature 20×30 mm</option></select></div>
+<div><label>DPI</label><select id="convDpi"><option>72</option><option>150</option><option>200</option><option selected>300</option><option>600</option></select></div>
+<div><label>Unit</label><select id="convUnit"><option value="mm" selected>mm</option><option value="cm">cm</option><option value="in">inch</option><option value="px">px</option></select></div></div>
+<div class="row"><div><label>Chaudai (Width)</label><input type="number" id="convW" value="35" step="any" min="0"></div>
+<div><label>Unchai (Height)</label><input type="number" id="convH" value="45" step="any" min="0"></div></div>
+<p class="info" id="convOut"></p>
 <h3 class="sub">🖼️ कोलाज मेकर (Collage)</h3>
 <label>कई फ़ोटो चुनें</label>
 <input type="file" id="collageFiles" accept="image/*" multiple>
@@ -431,25 +504,52 @@ footer{background:#111827;color:#d1d5db;padding:26px 14px;margin-top:24px}.foot{
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261223f">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228a">Student Tools PRO</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
+<div id="renameModal"><div class="box"><h3 style="margin-top:0">⬇️ File ka naam</h3>
+<label>Download hone wali file ka naam likhein</label>
+<input type="text" id="renameInput">
+<p class="info" id="renameInfo"></p>
+<div class="row"><button type="button" class="btn" id="renameOk" style="margin-top:6px">⬇️ Isi naam se download</button>
+<button type="button" class="btn red" id="renameCancel" style="margin-top:6px">✖️ Radd karein</button></div>
+<label style="font-weight:700"><input type="checkbox" id="renameOff"> Aage se bina pooche download karo</label>
+</div></div>
 <div id="camModal"><div class="box"><h3 style="margin-top:0">📸 कैमरा — फ़ोटो खींचें</h3><video id="camVideo" playsinline muted></video><p class="info" id="camInfo"></p><div class="row"><button type="button" class="btn" id="camShot">📸 फ़ोटो खींचें</button><button type="button" class="btn red" id="camClose">✖️ बंद करें</button></div><div class="row"><button type="button" class="chipbtn" id="camFlip">🔄 कैमरा बदलें (आगे/पीछे)</button></div></div></div>
 <div id="printArea"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gifshot/0.3.2/gifshot.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script src="vendor/gifshot.min.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script src="vendor/qrcode.min.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const kb=b=>Math.max(1,Math.round(b/1024));
-function download(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+function rawDownload(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();
   setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},120000);}
+/* Rename-before-download: har tool ke download par naam badalne ka mauka.
+   Upar wala toggle band karne par seedha download hota hai. */
+let renameQueue=[];
+function download(blob,name){
+  const t=$("renameToggle");
+  if(!t||!t.checked||window.__noRename){rawDownload(blob,name);return;}
+  renameQueue.push({blob,name});
+  if(renameQueue.length===1)showRename();
+}
+function showRename(){
+  const cur=renameQueue[0];if(!cur)return;
+  $("renameInput").value=cur.name;
+  $("renameInfo").textContent="Size: "+kb(cur.blob.size)+" KB";
+  $("renameOff").checked=false;
+  $("renameModal").style.display="block";
+  setTimeout(()=>{try{$("renameInput").focus();$("renameInput").select();}catch(e){}},60);
+}
+function closeRename(){$("renameModal").style.display="none";renameQueue.shift();
+  if(renameQueue.length)showRename();}
 /* Real <a download> link: user ka seedha tap = browser download pakka chalta hai.
    (Async JS click kuch mobile/in-app browser me chup-chaap block ho jata tha.) */
 function downloadLink(blob,name,label){
@@ -460,7 +560,7 @@ function downloadLink(blob,name,label){
 async function ensureJSZip(){
   if(window.JSZip)return window.JSZip;
   await new Promise((res,rej)=>{const sc=document.createElement("script");
-    sc.src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js";
+    sc.src="vendor/jszip.min.js";
     sc.onload=res;sc.onerror=()=>rej(new Error("ZIP लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके फिर कोशिश करें।"));
     document.head.appendChild(sc);});
   if(!window.JSZip)throw new Error("ZIP लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके फिर कोशिश करें।");
@@ -626,7 +726,7 @@ $("mainTabs").querySelectorAll("button[data-tab]").forEach(b=>b.onclick=()=>{
   $("mainTabs").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on");
   const t=b.dataset.tab;
-  ["photo","sheet","pdf","batch","qr","utils"].forEach(k=>{
+  ["photo","sheet","pdf","batch","idcard","scanner","qr","utils"].forEach(k=>{
     $("tab-"+k).style.display=(t===k||(t==="sign"&&k==="photo"))?"":"none";});
   if(t==="sign"||t==="photo"){
     mode=t;
@@ -1330,7 +1430,7 @@ async function loadFirstPdf(){
 async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
   if(!window.pdfjsLib||!window.PDFLib)throw new Error("PDF लाइब्रेरी लोड नहीं हुई — इंटरनेट चेक करके पेज refresh करें।");
   pdfjsLib.GlobalWorkerOptions.workerSrc=
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    "vendor/pdf.worker.min.js";
   if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
   const minB=(minKB||0)*1024,target=maxKB?maxKB*1024:Infinity;
   const src=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
@@ -1501,7 +1601,7 @@ $("pdfToImg").onclick=async()=>{
   const btn=$("pdfToImg");btn.disabled=true;
   try{
     pdfjsLib.GlobalWorkerOptions.workerSrc=
-      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      "vendor/pdf.worker.min.js";
     const fmt=$("pdfImgFormat").value,dpi=+$("pdfImgDpi").value||300;
     const mime=fmt==="png"?"image/png":fmt==="webp"?"image/webp":"image/jpeg";
     const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
@@ -1972,10 +2072,10 @@ function openTool(t){const b=document.querySelector('#mainTabs button[data-tab="
   try{history.replaceState(null,"","#"+t);}catch(e){}
   window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>openTool(c.dataset.open));
-$("backHome").onclick=()=>{["photo","sheet","pdf","batch","qr","utils"].forEach(k=>$("tab-"+k).style.display="none");
+$("backHome").onclick=()=>{["photo","sheet","pdf","batch","idcard","scanner","qr","utils"].forEach(k=>$("tab-"+k).style.display="none");
   $("toolHome").style.display="";$("backHome").style.display="none";stopQrCam();
   try{history.replaceState(null,"","#");}catch(e){}window.scrollTo({top:0,behavior:"smooth"});};
-(function(){const h=(location.hash||"").replace("#","");if(["photo","sign","sheet","pdf","batch","qr","utils"].includes(h))openTool(h);})();
+(function(){const h=(location.hash||"").replace("#","");if(["photo","sign","sheet","pdf","batch","idcard","scanner","qr","utils"].includes(h))openTool(h);})();
 
 /* ---------- camera direct photo ---------- */
 let camStream=null,camFacing="environment";
@@ -2033,6 +2133,375 @@ $("qrMake").onclick=()=>{const t=$("qrText").value.trim();if(!t){alert("पह�
 $("qrDownload").onclick=()=>{const img=$("qrOut").querySelector("img"),cv=$("qrOut").querySelector("canvas");
   const a=document.createElement("a");a.download="my-qr.png";
   a.href=cv?cv.toDataURL("image/png"):(img?img.src:"");if(a.href)a.click();};
+
+
+/* ================================================================
+   ADVANCE PACK v20261228a — ID Card Studio, Document Scanner,
+   Size Converter, PDF B/W, Folder Batch, Rename download.
+   Perspective warp pure-JS homography hai (koi bhaari library
+   nahi, phone par tez). Auto-corner sirf koshish hai — kone
+   haath se ghaseetkar pakka karein, yahi sabse bharosemand hai.
+   ================================================================ */
+$("renameOk").onclick=()=>{
+  const cur=renameQueue[0];if(!cur)return;
+  let name=($("renameInput").value||"").trim()||cur.name;
+  name=name.replace(/[\\/:*?"<>|]/g,"-");
+  const ext=(cur.name.match(/\.[^.]+$/)||[""])[0];
+  if(ext&&!/\.[^.]+$/.test(name))name+=ext;
+  if($("renameOff").checked)$("renameToggle").checked=false;
+  rawDownload(cur.blob,name);closeRename();};
+$("renameCancel").onclick=()=>closeRename();
+$("renameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("renameOk").click();});
+
+/* ---------- homography perspective warp ---------- */
+function solveHomography(src,dst){
+  // src/dst: 4 points {x,y}; returns 3x3 matrix mapping src->dst
+  const A=[],b=[];
+  for(let i=0;i<4;i++){const{x,y}=src[i],{x:u,y:v}=dst[i];
+    A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);
+    A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v);}
+  const n=8;
+  for(let c=0;c<n;c++){
+    let piv=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[piv][c]))piv=r;
+    if(Math.abs(A[piv][c])<1e-12)throw new Error("Kone sahi jagah par nahi hain — chaaron kone alag-alag rakhein.");
+    [A[c],A[piv]]=[A[piv],A[c]];[b[c],b[piv]]=[b[piv],b[c]];
+    for(let r=0;r<n;r++){if(r===c)continue;const f=A[r][c]/A[c][c];
+      for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c];}}
+  const h=b.map((v,i)=>v/A[i][i]);
+  return[h[0],h[1],h[2],h[3],h[4],h[5],h[6],h[7],1];
+}
+function warpPerspective(srcCanvas,pts,outW,outH){
+  const dst=[{x:0,y:0},{x:outW-1,y:0},{x:outW-1,y:outH-1},{x:0,y:outH-1}];
+  const H=solveHomography(dst,pts); // output -> source (inverse mapping)
+  const sctx=srcCanvas.getContext("2d");
+  const sd=sctx.getImageData(0,0,srcCanvas.width,srcCanvas.height);
+  const out=document.createElement("canvas");out.width=outW;out.height=outH;
+  const octx=out.getContext("2d");const od=octx.createImageData(outW,outH);
+  const SW=srcCanvas.width,SH=srcCanvas.height,sp=sd.data,op=od.data;
+  for(let y=0;y<outH;y++)for(let x=0;x<outW;x++){
+    const w=H[6]*x+H[7]*y+H[8];
+    const sx=(H[0]*x+H[1]*y+H[2])/w, sy=(H[3]*x+H[4]*y+H[5])/w;
+    const oi=(y*outW+x)*4;
+    if(sx<0||sy<0||sx>SW-1||sy>SH-1){op[oi]=op[oi+1]=op[oi+2]=255;op[oi+3]=255;continue;}
+    const x0=Math.floor(sx),y0=Math.floor(sy);
+    const x1=Math.min(SW-1,x0+1),y1=Math.min(SH-1,y0+1);
+    const fx=sx-x0,fy=sy-y0;
+    for(let c=0;c<3;c++){
+      const v00=sp[(y0*SW+x0)*4+c],v10=sp[(y0*SW+x1)*4+c];
+      const v01=sp[(y1*SW+x0)*4+c],v11=sp[(y1*SW+x1)*4+c];
+      op[oi+c]=(v00*(1-fx)+v10*fx)*(1-fy)+(v01*(1-fx)+v11*fx)*fy;}
+    op[oi+3]=255;}
+  octx.putImageData(od,0,0);return out;
+}
+function autoCorners(canvas){
+  // Otsu threshold par sabse bade chamak/gehre hisse ke kone dhundho.
+  const small=imgToCanvas(canvas,420);
+  const ctx=small.getContext("2d");
+  const d=ctx.getImageData(0,0,small.width,small.height).data;
+  const W=small.width,H=small.height,gray=new Float32Array(W*H);
+  // Background rang se doori: card ka rang-biranga header bhi pakda jata hai
+  let br=0,bgc=0,bb=0;const corners=[[2,2],[W-3,2],[2,H-3],[W-3,H-3]];
+  corners.forEach(([x,y])=>{const i=(y*W+x)*4;br+=d[i];bgc+=d[i+1];bb+=d[i+2];});
+  br/=4;bgc/=4;bb/=4;
+  const hist=new Array(256).fill(0);
+  for(let i=0;i<W*H;i++){
+    const dist=Math.sqrt((d[i*4]-br)**2+(d[i*4+1]-bgc)**2+(d[i*4+2]-bb)**2);
+    gray[i]=Math.min(255,dist*1.4);hist[gray[i]|0]++;}
+  let sum=0;for(let i=0;i<256;i++)sum+=i*hist[i];
+  let sumB=0,wB=0,maxVar=0,thr=127;
+  for(let i=0;i<256;i++){wB+=hist[i];if(!wB)continue;const wF=W*H-wB;if(!wF)break;
+    sumB+=i*hist[i];const mB=sumB/wB,mF=(sum-sumB)/wF;
+    const v=wB*wF*(mB-mF)*(mB-mF);if(v>maxVar){maxVar=v;thr=i;}}
+  let best=null;
+  for(const bright of[true,false]){
+    let tl=null,tr=null,br=null,bl=null,count=0;
+    for(let y=2;y<H-2;y++)for(let x=2;x<W-2;x++){
+      const g=gray[y*W+x];if(bright?g<=thr:g>thr)continue;count++;
+      if(!tl||x+y<tl.x+tl.y)tl={x,y};
+      if(!br||x+y>br.x+br.y)br={x,y};
+      if(!tr||x-y>tr.x-tr.y)tr={x,y};
+      if(!bl||x-y<bl.x-bl.y)bl={x,y};}
+    const frac=count/(W*H);
+    if(tl&&frac>0.10&&frac<0.88){
+      const q=[tl,tr,br,bl];let poly=0;
+      for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];poly+=a.x*b.y-b.x*a.y;}
+      poly=Math.abs(poly)/2;
+      const fill=poly/Math.max(1,count); // asal card/kagaz me ~1
+      const score=-Math.abs(fill-1)-Math.abs(frac-0.45)*0.3;
+      if(poly>W*H*0.08&&(!best||score>best.score))best={pts:q,score,frac};}}
+  if(!best)return null;
+  const sx=canvas.width/W,sy=canvas.height/H;
+  return best.pts.map(p=>({x:p.x*sx,y:p.y*sy}));
+}
+function enhanceScan(canvas,mode){
+  if(mode==="color"){
+    const ctx=canvas.getContext("2d");
+    const id=ctx.getImageData(0,0,canvas.width,canvas.height),d=id.data;
+    for(let i=0;i<d.length;i+=4)for(let c=0;c<3;c++){
+      let v=d[i+c];v=(v-128)*1.12+128+8;d[i+c]=clamp(v,0,255);}
+    ctx.putImageData(id,0,0);return canvas;}
+  const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+  const id=ctx.getImageData(0,0,W,H),d=id.data;
+  const gray=new Float32Array(W*H);
+  for(let i=0;i<W*H;i++)gray[i]=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];
+  if(mode==="gray"){
+    for(let i=0;i<W*H;i++){const v=clamp((gray[i]-128)*1.15+140,0,255);
+      d[i*4]=d[i*4+1]=d[i*4+2]=v;}
+  }else{ // adaptive threshold (integral image) — parchaai me bhi saaf
+    const integ=new Float64Array((W+1)*(H+1));
+    for(let y=0;y<H;y++){let row=0;for(let x=0;x<W;x++){row+=gray[y*W+x];
+      integ[(y+1)*(W+1)+x+1]=integ[y*(W+1)+x+1]+row;}}
+    const R=Math.max(12,Math.round(W/40)),C=12;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const x0=Math.max(0,x-R),x1=Math.min(W-1,x+R),y0=Math.max(0,y-R),y1=Math.min(H-1,y+R);
+      const s=integ[(y1+1)*(W+1)+x1+1]-integ[y0*(W+1)+x1+1]
+             -integ[(y1+1)*(W+1)+x0]+integ[y0*(W+1)+x0];
+      const mean=s/((x1-x0+1)*(y1-y0+1));
+      const v=gray[y*W+x]<mean-C?0:255;
+      const i=(y*W+x)*4;d[i]=d[i+1]=d[i+2]=v;}}
+  ctx.putImageData(id,0,0);return canvas;
+}
+/* ---------- corner editor ---------- */
+function makeCornerEditor(canvasId,infoId,label){
+  const cv=$(canvasId),info=$(infoId);
+  const ed={cv,src:null,pts:null,scale:1,label,
+    async load(file){
+      const bmp=await loadImageFile(file);
+      ed.src=imgToCanvas(bmp,2200);
+      const W=ed.src.width,H=ed.src.height,mx=0.08;
+      ed.pts=[{x:W*mx,y:H*mx},{x:W*(1-mx),y:H*mx},{x:W*(1-mx),y:H*(1-mx)},{x:W*mx,y:H*(1-mx)}];
+      const auto=autoCorners(ed.src);
+      if(auto)ed.pts=auto;
+      ed.draw();
+      info.textContent="✅ "+label+" photo lagi ("+W+"×"+H+"). "+
+        (auto?"Auto kone mile — check karke ghaseetkar sahi karein.":"Kone haath se card/kagaz ke kono par ghaseetein.");
+    },
+    draw(){
+      const ctx=cv.getContext("2d");
+      if(!ed.src){ctx.fillStyle="#1f2937";ctx.fillRect(0,0,cv.width,cv.height);
+        ctx.fillStyle="#fbbf24";ctx.font="bold 22px sans-serif";ctx.textAlign="center";
+        ctx.fillText("📷 Photo chunein",cv.width/2,cv.height/2);return;}
+      const maxW=cv.parentElement?Math.min(680,cv.parentElement.clientWidth||680):680;
+      ed.scale=Math.min(1,maxW/ed.src.width);
+      cv.width=Math.round(ed.src.width*ed.scale);
+      cv.height=Math.round(ed.src.height*ed.scale);
+      ctx.drawImage(ed.src,0,0,cv.width,cv.height);
+      ctx.strokeStyle="#f59e0b";ctx.lineWidth=3;ctx.beginPath();
+      ed.pts.forEach((p,i)=>{const x=p.x*ed.scale,y=p.y*ed.scale;
+        i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
+      ctx.closePath();ctx.stroke();
+      ed.pts.forEach((p,i)=>{const x=p.x*ed.scale,y=p.y*ed.scale;
+        ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fillStyle="#dc2626";ctx.fill();
+        ctx.lineWidth=3;ctx.strokeStyle="#fff";ctx.stroke();
+        ctx.fillStyle="#fff";ctx.font="bold 15px sans-serif";ctx.textAlign="center";
+        ctx.textBaseline="middle";ctx.fillText(String(i+1),x,y);});
+    },
+    warp(outW,outH){if(!ed.src)throw new Error(label+" photo pehle chunein.");
+      return warpPerspective(ed.src,ed.pts,outW,outH);}
+  };
+  let drag=-1;
+  const pos=e=>{const r=cv.getBoundingClientRect();
+    return{x:(e.clientX-r.left)*cv.width/r.width/ed.scale,
+           y:(e.clientY-r.top)*cv.height/r.height/ed.scale};};
+  cv.addEventListener("pointerdown",e=>{if(!ed.src)return;const p=pos(e);
+    let bd=1e18;ed.pts.forEach((q,i)=>{const d=(q.x-p.x)**2+(q.y-p.y)**2;
+      if(d<bd){bd=d;drag=i;}});
+    if(Math.sqrt(bd)>70/ed.scale)drag=-1;
+    if(drag>=0){cv.setPointerCapture(e.pointerId);e.preventDefault();}});
+  cv.addEventListener("pointermove",e=>{if(drag<0||!ed.src)return;const p=pos(e);
+    ed.pts[drag]={x:clamp(p.x,0,ed.src.width-1),y:clamp(p.y,0,ed.src.height-1)};
+    ed.draw();});
+  cv.addEventListener("pointerup",()=>drag=-1);
+  cv.addEventListener("pointercancel",()=>drag=-1);
+  ed.draw();
+  return ed;
+}
+/* ---------- ID Card Studio ---------- */
+const idFront=makeCornerEditor("idFrontCanvas","idFrontInfo","Front");
+const idBack=makeCornerEditor("idBackCanvas","idBackInfo","Back");
+$("idFrontFile").onchange=async e=>{const f=e.target.files[0];if(f)try{await idFront.load(f);}catch(err){$("idFrontInfo").textContent="❌ "+err.message;}};
+$("idBackFile").onchange=async e=>{const f=e.target.files[0];if(f)try{await idBack.load(f);}catch(err){$("idBackInfo").textContent="❌ "+err.message;}};
+$("idFrontAuto").onclick=()=>{if(!idFront.src)return;const a=autoCorners(idFront.src);
+  if(a){idFront.pts=a;idFront.draw();$("idFrontInfo").textContent="🤖 Auto kone lage — check karke ghaseetein.";}
+  else $("idFrontInfo").textContent="Auto kone nahi mile — haath se ghaseetein.";};
+$("idBackAuto").onclick=()=>{if(!idBack.src)return;const a=autoCorners(idBack.src);
+  if(a){idBack.pts=a;idBack.draw();$("idBackInfo").textContent="🤖 Auto kone lage — check karke ghaseetein.";}
+  else $("idBackInfo").textContent="Auto kone nahi mile — haath se ghaseetein.";};
+const ID_W=1011,ID_H=638; // 85.6x54mm @300dpi
+let idSheet=null,idFrontCard=null,idBackCard=null;
+function buildIdSheet(){
+  if(!idFront.src&&!idBack.src)throw new Error("Pehle Front ya Back photo chunein.");
+  idFrontCard=idFront.src?idFront.warp(ID_W,ID_H):null;
+  idBackCard=idBack.src?idBack.warp(ID_W,ID_H):null;
+  const layout=$("idLayout").value,border=$("idBorder").value==="1";
+  const PW=2480,PH=3508; // A4 @300dpi
+  const sheet=document.createElement("canvas");sheet.width=PW;sheet.height=PH;
+  const ctx=sheet.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,PW,PH);
+  const cards=[];
+  if(layout==="pair1")cards.push(idFrontCard,idBackCard);
+  else if(layout==="pair2")cards.push(idFrontCard,idBackCard,idFrontCard,idBackCard);
+  else if(layout==="front4")cards.push(idFrontCard,idFrontCard,idFrontCard,idFrontCard);
+  else if(layout==="back4")cards.push(idBackCard,idBackCard,idBackCard,idBackCard);
+  const list=cards.filter(Boolean);
+  if(layout==="side2"){
+    if(!idFrontCard||!idBackCard)throw new Error("Side-by-side ke liye Front aur Back dono chahiye.");
+    const gap=70,rows=2,totalH=rows*ID_H+(rows-1)*gap;
+    const x0=(PW-(2*ID_W+gap))/2,y0=(PH-totalH)/2;
+    for(let r=0;r<rows;r++){
+      ctx.drawImage(idFrontCard,x0,y0+r*(ID_H+gap));
+      ctx.drawImage(idBackCard,x0+ID_W+gap,y0+r*(ID_H+gap));
+      if(border){ctx.strokeStyle="#111";ctx.lineWidth=3;ctx.setLineDash([14,10]);
+        ctx.strokeRect(x0,y0+r*(ID_H+gap),ID_W,ID_H);
+        ctx.strokeRect(x0+ID_W+gap,y0+r*(ID_H+gap),ID_W,ID_H);ctx.setLineDash([]);}}
+  }else{
+    if(!list.length)throw new Error("Is layout ke liye photo nahi hai.");
+    const gap=70,totalH=list.length*ID_H+(list.length-1)*gap;
+    const x0=(PW-ID_W)/2,y0=Math.max(120,(PH-totalH)/2);
+    list.forEach((c,i)=>{const y=y0+i*(ID_H+gap);ctx.drawImage(c,x0,y);
+      if(border){ctx.strokeStyle="#111";ctx.lineWidth=3;ctx.setLineDash([14,10]);
+        ctx.strokeRect(x0,y,ID_W,ID_H);ctx.setLineDash([]);}});
+  }
+  return sheet;
+}
+$("idMake").onclick=()=>{
+  try{idSheet=buildIdSheet();
+    const pv=$("idSheetCanvas");pv.style.display="";
+    pv.width=620;pv.height=877;
+    pv.getContext("2d").drawImage(idSheet,0,0,620,877);
+    $("idDlJpg").disabled=$("idDlPdf").disabled=false;
+    $("idDlFront").disabled=!idFrontCard;$("idDlBack").disabled=!idBackCard;
+    $("idInfo").textContent="✅ A4 sheet taiyaar hai (2480×3508, 300 DPI). Card asal size 85.6×54 mm ka hai. Print par Actual Size / 100% chunein.";
+  }catch(e){$("idInfo").textContent="❌ "+e.message;}
+};
+$("idDlJpg").onclick=async()=>{if(idSheet)download(await setJpegDpi(await blobOf(idSheet,"image/jpeg",0.94),300),"id-card-a4-sheet.jpg");};
+$("idDlFront").onclick=async()=>{if(idFrontCard)download(await setJpegDpi(await blobOf(idFrontCard,"image/jpeg",0.95),300),"id-card-front.jpg");};
+$("idDlBack").onclick=async()=>{if(idBackCard)download(await setJpegDpi(await blobOf(idBackCard,"image/jpeg",0.95),300),"id-card-back.jpg");};
+$("idDlPdf").onclick=async()=>{
+  if(!idSheet||!window.PDFLib)return;
+  try{const doc=await PDFLib.PDFDocument.create();
+    const jpg=await doc.embedJpg(await (await blobOf(idSheet,"image/jpeg",0.94)).arrayBuffer());
+    const page=doc.addPage([595.28,841.89]); // A4 points
+    page.drawImage(jpg,{x:0,y:0,width:595.28,height:841.89});
+    download(new Blob([await doc.save()],{type:"application/pdf"}),"id-card-a4-sheet.pdf");
+  }catch(e){$("idInfo").textContent="❌ PDF nahi bani: "+e.message;}
+};
+/* ---------- Document Scanner ---------- */
+const scanner=makeCornerEditor("scanCanvas","scanInfo","Document");
+let scanPages=[];
+$("scanFile").onchange=async e=>{const f=e.target.files[0];if(f)try{await scanner.load(f);}catch(err){$("scanInfo").textContent="❌ "+err.message;}};
+$("scanAuto").onclick=()=>{if(!scanner.src)return;const a=autoCorners(scanner.src);
+  if(a){scanner.pts=a;scanner.draw();$("scanInfo").textContent="🤖 Auto kone lage — check karke ghaseetein.";}
+  else $("scanInfo").textContent="Auto kone nahi mile — haath se ghaseetein.";};
+function scanDims(){
+  const dpi=+$("scanDpi").value,size=$("scanSize").value;
+  const mm={a4:[210,297],a5:[148,210],id:[85.6,54]}[size];
+  if(mm)return{w:Math.round(mm[0]/25.4*dpi),h:Math.round(mm[1]/25.4*dpi),
+    pw:mm[0]/25.4*72,ph:mm[1]/25.4*72};
+  const p=scanner.pts;
+  const wpx=Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y);
+  const hpx=Math.hypot(p[3].x-p[0].x,p[3].y-p[0].y);
+  const w=Math.round(clamp(wpx,400,2480)),h=Math.round(w*hpx/Math.max(1,wpx));
+  return{w,h,pw:595.28,ph:595.28*h/w};
+}
+$("scanAdd").onclick=()=>{
+  try{const d=scanDims();
+    let page=scanner.warp(d.w,d.h);
+    page=enhanceScan(page,$("scanMode").value);
+    scanPages.push({canvas:page,pw:d.pw,ph:d.ph});
+    renderScanPages();
+    $("scanInfo").textContent="✅ Page "+scanPages.length+" jud gaya ("+d.w+"×"+d.h+" px). Aur page jodein ya PDF download karein.";
+  }catch(e){$("scanInfo").textContent="❌ "+e.message;}
+};
+function renderScanPages(){
+  const box=$("scanPages");box.innerHTML="";
+  scanPages.forEach((pg,i)=>{
+    const fig=document.createElement("figure");
+    const img=document.createElement("img");img.src=pg.canvas.toDataURL("image/jpeg",0.7);
+    const cap=document.createElement("figcaption");cap.textContent="Page "+(i+1);
+    const del=document.createElement("button");del.type="button";del.className="chipbtn";
+    del.textContent="🗑️ Hatayein";
+    del.onclick=()=>{scanPages.splice(i,1);renderScanPages();};
+    fig.append(img,cap,del);box.appendChild(fig);});
+  $("scanPdf").disabled=$("scanJpg").disabled=!scanPages.length;
+}
+$("scanClear").onclick=()=>{scanPages=[];renderScanPages();
+  $("scanInfo").textContent="Sab page hata diye.";};
+$("scanJpg").onclick=async()=>{
+  const pg=scanPages[scanPages.length-1];if(!pg)return;
+  download(await setJpegDpi(await blobOf(pg.canvas,"image/jpeg",0.92),+$("scanDpi").value),
+    "scan-page-"+scanPages.length+".jpg");};
+$("scanPdf").onclick=async()=>{
+  if(!scanPages.length||!window.PDFLib)return;
+  try{const doc=await PDFLib.PDFDocument.create();
+    for(const pg of scanPages){
+      const jpg=await doc.embedJpg(await (await blobOf(pg.canvas,"image/jpeg",0.9)).arrayBuffer());
+      const page=doc.addPage([pg.pw,pg.ph]);
+      page.drawImage(jpg,{x:0,y:0,width:pg.pw,height:pg.ph});}
+    download(new Blob([await doc.save()],{type:"application/pdf"}),"document-scan.pdf");
+    $("scanInfo").textContent="✅ "+scanPages.length+" page ki PDF download ho rahi hai.";
+  }catch(e){$("scanInfo").textContent="❌ PDF nahi bani: "+e.message;}
+};
+/* ---------- Size Converter ---------- */
+function runConverter(){
+  const dpi=+$("convDpi").value,unit=$("convUnit").value;
+  const toMm=v=>unit==="mm"?v:unit==="cm"?v*10:unit==="in"?v*25.4:v/dpi*25.4;
+  const wMm=toMm(+$("convW").value||0),hMm=toMm(+$("convH").value||0);
+  const f=(v,n)=>v.toFixed(n).replace(/\.?0+$/,"");
+  $("convOut").textContent=
+    "📐 "+f(wMm,2)+" × "+f(hMm,2)+" mm  =  "+f(wMm/10,2)+" × "+f(hMm/10,2)+" cm  =  "+
+    f(wMm/25.4,3)+" × "+f(hMm/25.4,3)+" inch\n"+
+    "🖼️ "+dpi+" DPI par pixel: "+Math.round(wMm/25.4*dpi)+" × "+Math.round(hMm/25.4*dpi)+" px"+
+    "  ·  150 DPI: "+Math.round(wMm/25.4*150)+" × "+Math.round(hMm/25.4*150)+
+    "  ·  72 DPI: "+Math.round(wMm/25.4*72)+" × "+Math.round(hMm/25.4*72);
+}
+["convW","convH","convDpi","convUnit"].forEach(id=>$(id).addEventListener("input",runConverter));
+$("convPreset").onchange=e=>{if(!e.target.value)return;
+  const[w,h]=e.target.value.split("x").map(Number);
+  $("convUnit").value="mm";$("convW").value=w;$("convH").value=h;runConverter();};
+runConverter();
+/* ---------- PDF Black & White / Grayscale ---------- */
+$("pdfFile").addEventListener("change",()=>{
+  $("pdfBwGo").disabled=!(pdfFiles&&pdfFiles.length);});
+$("pdfBwGo").onclick=async()=>{
+  if(!pdfFiles.length)return;
+  const btn=$("pdfBwGo");btn.disabled=true;
+  try{
+    if(!window.pdfjsLib||!window.PDFLib)throw new Error("PDF library load nahi hui — internet check karke page refresh karein.");
+    pdfjsLib.GlobalWorkerOptions.workerSrc=
+      "vendor/pdf.worker.min.js";
+    const dpi=+$("pdfBwDpi").value,mode=$("pdfBwMode").value;
+    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
+    const doc=await PDFLib.PDFDocument.create();
+    for(let i=1;i<=src.numPages;i++){
+      $("pdfInfo").textContent="⏳ B/W ho raha hai — page "+i+"/"+src.numPages+"…";
+      const page=await src.getPage(i);
+      const vp1=page.getViewport({scale:1});
+      const vp=page.getViewport({scale:dpi/72});
+      const c=document.createElement("canvas");
+      c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+      const ctx=c.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);
+      await page.render({canvasContext:ctx,viewport:vp}).promise;
+      enhanceScan(c,mode==="bw"?"bw":"gray");
+      const jpg=await doc.embedJpg(await (await blobOf(c,"image/jpeg",mode==="bw"?0.85:0.88)).arrayBuffer());
+      const p=doc.addPage([vp1.width,vp1.height]);
+      p.drawImage(jpg,{x:0,y:0,width:vp1.width,height:vp1.height});}
+    const blob=new Blob([await doc.save()],{type:"application/pdf"});
+    download(blob,pdfFiles[0].name.replace(/\.pdf$/i,"")+(mode==="bw"?"-bw.pdf":"-grayscale.pdf"));
+    $("pdfInfo").textContent="✅ PDF "+(mode==="bw"?"Black & White":"Grayscale")+" ho gayi — "+src.numPages+" page, "+kb(blob.size)+" KB. Note: text image ban gaya hai (search nahi hoga).";
+  }catch(e){$("pdfInfo").textContent="❌ "+e.message;}
+  btn.disabled=false;
+};
+/* ---------- Folder batch ---------- */
+$("batchFolder").onchange=e=>{
+  const all=[...e.target.files];
+  const files=all.filter(f=>/\.pdf$/i.test(f.name)||/^image\//.test(f.type)||/\.hei[cf]$/i.test(f.name));
+  if(!files.length){$("batchInfo").textContent="Folder me photo/PDF nahi mili.";return;}
+  batchFiles=files;$("batchGo").disabled=false;
+  const pdfs=files.filter(f=>/\.pdf$/i.test(f.name)).length;
+  $("batchInfo").textContent="📁 Folder se "+files.length+" file mili ("+pdfs+" PDF, "+
+    (files.length-pdfs)+" photo) — kul "+kb(files.reduce((a,f)=>a+f.size,0))+
+    " KB. Min–Max KB niyam chunakar Bulk compress dabayein, phir ZIP download karein.";
+};
 
 /* ---------- mazbooti: error dikhao, chup mat raho ---------- */
 addEventListener("error",e=>{console.error(e.message);});

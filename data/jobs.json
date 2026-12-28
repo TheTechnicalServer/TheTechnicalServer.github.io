@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-27",
+  "last_updated": "2026-12-28",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -2067,6 +2067,20 @@
     }
   ],
   "results": [
+    {
+      "id": "rrb-technician-grade1-signal-cen02-2026-result",
+      "title": "RRB Technician Grade-I Signal Result 2026 (CEN 02/2026) — DV Shortlist Out, Scorecard 11 Jan Tak",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "result_date": "2026-12-28",
+      "job_id": null,
+      "instagram_post": null,
+      "note": "Railway Recruitment Boards ne Technician Grade-I Signal (CEN 02/2026, 323 posts) ka CBT result 28 Dec 2026 ko jaari kar diya hai — Bengaluru, Siliguri, Thiruvananthapuram aur Ajmer RRB par DV + Medical Examination ke liye shortlist aur cut-off marks aa gaye hain, baaki boards apni list alag se jaari karenge. Scorecard aur normalized marks www.rrbapply.gov.in par 28 Dec 2026 subah 11 baje se 11 Jan 2027 raat 11:59 tak login karke dekhe ja sakte hain. Shortlist hue candidate DV se pehle https://oirms-ir.gov.in/rrbdv par latest colour photo upload karein; DV ki date/venue alag notice + SMS/email se milegi. Technician Grade-III (7,002 posts) ka result abhi nahi aaya hai.",
+      "notification_url": "https://rrb.indianrailways.gov.in/-/image/179843458881828122026_publish_14-BANGALORE-RRB-Tech-1-2026-Formatted-Files-v1.pdf/examsDocuments",
+      "official_url": "https://rrb.indianrailways.gov.in/getdata?loc=bengaluru&cenum=02/2026&category=Exam%20Results",
+      "official_website": "https://rrb.indianrailways.gov.in/",
+      "login_url": "https://www.rrbapply.gov.in/"
+    },
     {
       "id": "mp-police-asi-hc-computer-final-result-2026",
       "title": "MP Police ASI / Head Constable (Computer) Final Result 2026 — 89 Posts, Sab Allotted",

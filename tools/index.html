@@ -2,6 +2,8 @@
 <html lang="hi" data-theme="light"><head><meta charset="UTF-8">
 <meta name="google-adsense-account" content="ca-pub-5562782321944165">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5562782321944165" crossorigin="anonymous"></script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-9Ygr7/Upzq/HybkleUmV2VCf/4APn9YCJl72a7ibv3M=' https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in; worker-src 'self' blob:; child-src 'self' blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Tools PRO — Photo, Signature &amp; PDF Studio | The Technical Server</title>
 <meta name="description" content="Free Student Tools PRO: AI background remove, photo crop/compress fix size KB, signature editor, passport photo sheet A4 print, PDF compress/merge/split. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
@@ -112,7 +114,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
-<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228d">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
+<nav><div class="n"><a href="../">🏠 Home</a><a href="../#/jobs">Latest Jobs</a><a href="../#/admit">Admit Card</a><a href="../#/results">Results</a><a href="../#/answer">Answer Key</a><a href="./?v=20261228e">🛠️ Student Tools</a><a href="https://www.youtube.com/@TheTechnicalServer" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">Instagram</a></div></nav>
 <main class="wrap">
 <div class="card">
 <h1>🛠️ <span data-i18n="title">स्टूडेंट टूल्स PRO — फ़ोटो, हस्ताक्षर और PDF स्टूडियो</span></h1>
@@ -122,8 +124,9 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 <div><label>⬇️ Download naam</label><label style="font-weight:700"><input type="checkbox" id="renameToggle" checked> Download se pehle naam badlein (Rename)</label></div>
 <div><label>PWA</label><button class="chipbtn" id="installBtn" style="display:none;width:100%">📲 <span data-i18n="install">ऐप इंस्टॉल करें</span></button><p class="info" id="pwaInfo" style="margin:4px 0"></p></div>
 </div>
-<p class="info" style="margin:2px 0">Version: <b id="appVersion">v20261228d</b> · Move + Zoom in/out + Erase/Restore mode</p>
+<p class="info" style="margin:2px 0">Version: <b id="appVersion">v20261228e</b> · Move + Zoom in/out + Erase/Restore mode</p>
 <div id="updateBanner" style="display:none;background:#fff3cd;border:2px solid #f0ad00;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:700">🆕 Naya update aa gaya hai! <button type="button" class="chipbtn" id="updateNowBtn">Abhi Update Karo</button> <button type="button" class="chipbtn" id="updateLaterBtn">Baad Me</button><div style="font-weight:400;font-size:13px">Update dabane par page reload hoga — pehle apna kaam download kar lein.</div></div>
+<div id="errorBanner" role="alert" style="display:none;background:#fef2f2;border:2px solid #dc2626;border-radius:10px;padding:10px 12px;margin:8px 0;font-weight:700">⚠️ <span id="errorBannerText">Kuchh gadbad ho gayi.</span> <button type="button" class="chipbtn" id="errorUpdateBtn">🔄 Update karke phir try karo</button> <button type="button" class="chipbtn" id="errorCloseBtn">Band karo</button><div style="font-weight:400;font-size:13px">Purana cache aksar wajah hota hai — update se naya version aa jayega. Pehle apna bana kaam download kar lein.</div></div>
 <p class="info" style="margin:4px 0"><button type="button" class="chipbtn" id="updateCheckBtn">🔄 Update Check Karo</button> <span id="updateStatus"></span></p>
 <div class="note" data-i18n="note">फ़ोटो, हस्ताक्षर और PDF कहीं अपलोड नहीं होता — सब काम आपके फ़ोन/कंप्यूटर के ब्राउज़र में ही होता है। नीचे टूल चुनें 👇</div>
 <div class="subbar"><a class="yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe करें</a><a class="ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow करें</a></div>
@@ -620,7 +623,8 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 </main>
 <footer><div class="foot"><div style="background:#fff;border-radius:12px;padding:10px;text-align:center;margin-bottom:16px"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server" style="max-width:min(480px,90vw);width:100%"></div>
 <b style="color:#fff">The Technical Server — Sarkari Rojgar</b><br>
-<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228d">Student Tools PRO</a>
+<a href="../">Home</a> · <a href="../#/jobs">Latest Jobs</a> · <a href="../#/admit">Admit Card</a> · <a href="../#/results">Results</a> · <a href="./?v=20261228e">Student Tools PRO</a><br>
+<a href="../about/">About Us</a> · <a href="../privacy-policy/">Privacy Policy</a> · <a href="../terms-and-conditions/">Terms &amp; Conditions</a> · <a href="../disclaimer/">Disclaimer</a> · <a href="../cookie-policy/">Cookie Policy</a> · <a href="../dmca/">DMCA</a> · <a href="../contact/">Contact Us</a>
 <p>© 2026 The Technical Server · Be technical &amp; change the world.</p></div></footer>
 <div id="renameModal"><div class="box"><h3 style="margin-top:0">⬇️ File ka naam</h3>
 <label>Download hone wali file ka naam likhein</label>
@@ -644,7 +648,57 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const kb=b=>Math.max(1,Math.round(b/1024));
-function rawDownload(blob,name){const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+/* ---------- security: escape, safe naam, upload jaanch, error par update ---------- */
+const escHtml=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function safeFileName(name,fallback){
+  let n=String(name||fallback||"file").split(/[\\/]/).pop()
+    .replace(/[\u0000-\u001f\u007f<>:"|?*]/g,"").replace(/^\.+/, "").trim().slice(0,120);
+  const okExt=/\.(jpe?g|png|webp|bmp|gif|pdf|zip|txt)$/i;
+  const fbExt=(String(fallback||"").match(/\.[a-z0-9]+$/i)||[""])[0];
+  if(!okExt.test(n))n=n.replace(/\.[^.]*$/,"")+(fbExt||"");
+  return n||fallback||"file";}
+let __errShownAt=0;
+function showErrorBanner(msg){
+  const now=Date.now();if(now-__errShownAt<4000)return;__errShownAt=now;
+  try{$("errorBannerText").textContent=msg||"Kuchh gadbad ho gayi — page band nahi hua hai.";
+    $("errorBanner").style.display="";
+    $("errorBanner").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}}
+addEventListener("error",e=>{
+  if(e&&e.message&&!/ResizeObserver|Script error/i.test(e.message))
+    showErrorBanner("Kuchh gadbad ho gayi — page band nahi hua hai.");});
+addEventListener("unhandledrejection",()=>{
+  showErrorBanner("Ek kaam pura nahi hua — page band nahi hua hai.");});
+document.addEventListener("DOMContentLoaded",()=>{
+  const eb=$("errorUpdateBtn");if(eb)eb.onclick=()=>{const b=$("updateNowBtn");if(b)b.click();};
+  const ec=$("errorCloseBtn");if(ec)ec.onclick=()=>{$("errorBanner").style.display="none";};});
+/* Upload jaanch: sirf photo/PDF, size/count limit — galat file page ko hang/crash na kare.
+   Capture phase me chalta hai, tool ke handler se pehle file list saaf ho jati hai. */
+const MAX_FILE_MB=50,MAX_TOTAL_MB=300,MAX_FILES=200;
+function fileKindOk(f){
+  const n=(f.name||"").toLowerCase(),t=(f.type||"").toLowerCase();
+  if(/\.(svg|html?|js|mjs|exe|bat|cmd|sh|zip|rar|7z)$/.test(n))return false;
+  if(t==="application/pdf"||/\.pdf$/.test(n))return true;
+  if(/^image\/(jpeg|png|webp|bmp|gif|heic|heif|avif|tiff?)$/.test(t))return true;
+  if(!t&&/\.(jpe?g|png|webp|bmp|gif|hei[cf]|avif|tiff?)$/.test(n))return true;
+  return false;}
+document.addEventListener("change",e=>{
+  const inp=e.target;
+  if(!inp||inp.tagName!=="INPUT"||inp.type!=="file"||!inp.files||!inp.files.length)return;
+  const all=[...inp.files];let total=0;const good=[];let bad=0,big=0;
+  for(const f of all){
+    if(good.length>=MAX_FILES){bad++;continue;}
+    if(!fileKindOk(f)){bad++;continue;}
+    if(f.size>MAX_FILE_MB*1024*1024){big++;continue;}
+    if(total+f.size>MAX_TOTAL_MB*1024*1024){big++;continue;}
+    total+=f.size;good.push(f);}
+  if(bad||big){
+    try{const dt=new DataTransfer();good.forEach(f=>dt.items.add(f));inp.files=dt.files;}catch(err){}
+    showErrorBanner((bad?bad+" file photo/PDF nahi thi, hatayi gayi. ":"")+
+      (big?big+" file bahut badi thi (ek file "+MAX_FILE_MB+" MB, kul "+MAX_TOTAL_MB+" MB tak), hatayi gayi.":""));
+  }
+},true);
+
+function rawDownload(blob,name){name=safeFileName(name,name);const a=document.createElement("a");a.href=URL.createObjectURL(blob);
   a.download=name;a.rel="noopener";document.body.appendChild(a);a.click();
   setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href);},120000);}
 /* Rename-before-download: har tool ke download par naam badalne ka mauka.
@@ -669,7 +723,7 @@ function closeRename(){$("renameModal").style.display="none";renameQueue.shift()
 /* Real <a download> link: user ka seedha tap = browser download pakka chalta hai.
    (Async JS click kuch mobile/in-app browser me chup-chaap block ho jata tha.) */
 function downloadLink(blob,name,label){
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  name=safeFileName(name,name);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
   a.rel="noopener";a.textContent=label||("⬇️ डाउनलोड: "+name);
   a.style.cssText="display:inline-block;border:2px solid var(--accent);background:var(--green,#047857);color:#fff;font-weight:900;padding:9px 13px;border-radius:9px;text-decoration:none";
   return a;}
@@ -802,7 +856,7 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
 /* ---------- auto-update: naya version mile to banner, reload sirf user ke dabane par ---------- */
-const APP_VERSION="v20261228d";
+const APP_VERSION="v20261228e";
 let swReg=null,updateReady=false;
 function showUpdateBanner(){$("updateBanner").style.display="";}
 async function checkForUpdate(manual){
@@ -1248,7 +1302,7 @@ async function loadCropFile(f){
     $("cropInfo").textContent="✅ फ़ोटो तैयार है — ज़ूम/घसीटकर सही जगह रखें, फिर डाउनलोड करें।";
     $("cropFileInfo").textContent="असली फ़ाइल: "+f.name+" · "+kb(f.size)+" KB · "+
       crop.st.img.width+"×"+crop.st.img.height+" px";
-  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+e.message+"</span>";}
+  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+escHtml(e.message)+"</span>";}
 }
 $("cropFile").onchange=e=>loadCropFile(e.target.files[0]);
 $("cropCamera").onchange=e=>loadCropFile(e.target.files[0]);
@@ -1279,7 +1333,7 @@ function wireEditor(prefix,ed,infoEl,extra){
         infoEl.textContent="✨ एन्हांस हो गया — रोशनी, रंग, सफ़ेदी और शार्पनेस बढ़ गई, चेहरा नहीं बदला। 👁 असली फ़ोटो बटन से पहले/बाद तुलना करें।";
         const ba=$(prefix+"BeforeAfter");if(ba)ba.style.display="";
       }else infoEl.textContent="पहले फ़ोटो चुनें।";
-    }catch(e){infoEl.innerHTML='<span class="err">❌ एन्हांस नहीं हुआ: '+e.message+"</span>";}};
+    }catch(e){infoEl.innerHTML='<span class="err">❌ एन्हांस नहीं हुआ: '+escHtml(e.message)+"</span>";}};
   $(prefix+"Bg").onchange=()=>{$(prefix+"BgCustom").style.display=
     $(prefix+"Bg").value==="custom"?"":"none";ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
   $(prefix+"BgCustom").oninput=()=>{ed.st.bg=bgValue(prefix);ed.draw();if(extra)extra();};
@@ -1372,7 +1426,7 @@ $("cropDownload").onclick=async()=>{
       blob=r.blob;note=r.note;
       if((fmt==="jpg"||fmt==="jpeg")&&blob.type==="image/jpeg")blob=await setJpegDpi(blob,dpi);
     }
-  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+e.message+"</span>";return;}
+  }catch(e){$("cropInfo").innerHTML='<span class="err">❌ '+escHtml(e.message)+"</span>";return;}
   const ext=fmt;
   download(blob,name+"."+ext);
   const orig=crop.st.origFile?crop.st.origFile.size:0;
@@ -1396,7 +1450,7 @@ $("sheetFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   try{await sheet.load(f);
     ["sheetJpg","sheetPng","sheetPdf","sheetPrint"].forEach(id=>$(id).disabled=false);
     previewSheet();
-  }catch(err){$("sheetInfo").innerHTML='<span class="err">❌ '+err.message+"</span>";}};
+  }catch(err){$("sheetInfo").innerHTML='<span class="err">❌ '+escHtml(err.message)+"</span>";}};
 const extraPhotos=[]; // {canvas,name,copies,zoom,dx,dy} — dx/dy frame ke fraction me
 $("sheetExtraFiles").onchange=async e=>{
   for(const f of e.target.files){
@@ -1424,7 +1478,7 @@ function drawExtraPreviews(){
 function renderExtraList(){
   $("sheetExtraList").innerHTML=extraPhotos.map((p,i)=>
     '<div style="margin:10px 0;padding:10px;border:1px solid #d1d5db;border-radius:10px">'+
-    "🖼️ "+p.name+' — कॉपी <input type="number" min="0" max="200" value="'+p.copies+
+    "🖼️ "+escHtml(p.name)+' — कॉपी <input type="number" min="0" max="200" value="'+p.copies+
     '" data-extra="'+i+'" style="width:80px;display:inline-block"> '+
     '<button type="button" class="chipbtn" data-del="'+i+'">हटाएँ</button>'+
     '<label>✋ फ़ोटो घसीटकर सही जगह रखें · ज़ूम — पिंच/स्क्रॉल या +/− बटन</label>'+
@@ -1667,7 +1721,7 @@ async function compressPdfFile(file,minKB,maxKB,quality,onProgress){
     "vendor/pdf.worker.min.js";
   if(maxKB&&minKB>maxKB)[minKB,maxKB]=[maxKB,minKB];
   const minB=(minKB||0)*1024,target=maxKB?maxKB*1024:Infinity;
-  const src=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  const src=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise;
   // smart start: target chhota/pages zyada to seedha chhote scale se shuru —
   // pehle 7 full render phone par hang jaisa lagta tha.
   let scale=1.7,q=quality||0.7,out=null;
@@ -1838,7 +1892,7 @@ $("pdfToImg").onclick=async()=>{
       "vendor/pdf.worker.min.js";
     const fmt=$("pdfImgFormat").value,dpi=+$("pdfImgDpi").value||300;
     const mime=fmt==="png"?"image/png":fmt==="webp"?"image/webp":"image/jpeg";
-    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
+    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise;
     const base=pdfFiles[0].name.replace(/\.pdf$/i,"");
     const zip=src.numPages>1?new JSZip():null;
     for(let i=1;i<=src.numPages;i++){
@@ -2083,7 +2137,7 @@ $("utilFile").onchange=async e=>{
     $("utilInfo").textContent="📄 "+utilFile.name+"\nसाइज़: "+kb(utilFile.size)+" KB · "+
       utilImg.width+"×"+utilImg.height+" px · Type: "+(utilFile.type||"unknown")+
       "\nEXIF हटाने के लिए नीचे वाला बटन दबाएँ (re-encode से metadata साफ़ हो जाता है)।";
-  }catch(err){$("utilInfo").innerHTML='<span class="err">❌ '+err.message+"</span>";}
+  }catch(err){$("utilInfo").innerHTML='<span class="err">❌ '+escHtml(err.message)+"</span>";}
 };
 function needUtil(){if(!utilImg){$("utilInfo").textContent="पहले फ़ोटो चुनें।";return false;}return true;}
 $("utilConvert").onclick=async()=>{if(!needUtil())return;
@@ -2400,7 +2454,7 @@ let camStream=null,camFacing="environment";
 async function startCam(){stopCam();$("camInfo").textContent="कैमरा खुल रहा है… अनुमति माँगे तो Allow करें।";
   try{camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:camFacing},audio:false});
     $("camVideo").srcObject=camStream;await $("camVideo").play();$("camInfo").textContent="✅ कैमरा चालू है — फ़ोटो खींचें दबाएँ।";}
-  catch(e){$("camInfo").innerHTML="❌ कैमरा नहीं खुला ("+e.name+")। ब्राउज़र में कैमरा अनुमति Allow करें, या नीचे वाले कैमरा बटन से फ़ोटो चुनें।";}}
+  catch(e){$("camInfo").textContent="❌ कैमरा नहीं खुला — ब्राउज़र में कैमरा अनुमति Allow करें, या नीचे वाले कैमरा बटन से फ़ोटो चुनें।";if(false)$("camInfo").innerHTML="("+escHtml(e.name)+")। ब्राउज़र में कैमरा अनुमति Allow करें, या नीचे वाले कैमरा बटन से फ़ोटो चुनें।";}}
 function stopCam(){if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}}
 $("camOpen").onclick=()=>{$("camModal").style.display="block";startCam();};
 $("camClose").onclick=()=>{stopCam();$("camModal").style.display="none";};
@@ -2467,7 +2521,7 @@ $("renameOk").onclick=()=>{
   const ext=(cur.name.match(/\.[^.]+$/)||[""])[0];
   if(ext&&!/\.[^.]+$/.test(name))name+=ext;
   if($("renameOff").checked)$("renameToggle").checked=false;
-  rawDownload(cur.blob,name);closeRename();};
+  rawDownload(cur.blob,safeFileName(name,cur.name));closeRename();};
 $("renameCancel").onclick=()=>closeRename();
 $("renameInput").addEventListener("keydown",e=>{if(e.key==="Enter")$("renameOk").click();});
 
@@ -3057,7 +3111,7 @@ $("pdfBwGo").onclick=async()=>{
     pdfjsLib.GlobalWorkerOptions.workerSrc=
       "vendor/pdf.worker.min.js";
     const dpi=+$("pdfBwDpi").value,mode=$("pdfBwMode").value;
-    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer()}).promise;
+    const src=await pdfjsLib.getDocument({data:await pdfFiles[0].arrayBuffer(),isEvalSupported:false,enableScripting:false}).promise;
     const doc=await PDFLib.PDFDocument.create();
     for(let i=1;i<=src.numPages;i++){
       $("pdfInfo").textContent="⏳ B/W ho raha hai — page "+i+"/"+src.numPages+"…";
@@ -3129,7 +3183,7 @@ $("cjGo").onclick=async()=>{
   btn.disabled=false;};
 
 /* ---------- mazbooti: error dikhao, chup mat raho ---------- */
-addEventListener("error",e=>{console.error(e.message);});
+/* global error handler upar security hisse me hai */
 if("serviceWorker" in navigator){let reloaded=false;
   const hadController=!!navigator.serviceWorker.controller;
   navigator.serviceWorker.addEventListener("controllerchange",()=>{

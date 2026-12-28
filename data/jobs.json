@@ -5,6 +5,30 @@
   "youtube": "The Technical Server",
   "jobs": [
     {
+      "added_date": "2026-12-28",
+      "age": "Detailed advertisement PDF official site par abhi khul nahi raha (server error), isliye age official se confirm nahi - form bharne se pehle psc.wb.gov.in par detailed advt jarur dekhein.",
+      "apply_url": "https://psc.wb.gov.in/current-application.jsp",
+      "category": "State Govt",
+      "exam_date": null,
+      "fee": "Detailed PDF official site par khul nahi raha, fee official se confirm nahi - apply karte samay portal par fee jarur check karein.",
+      "id": "wbpsc-veterinary-officer-2026",
+      "last_date": "2026-12-29",
+      "last_date_time": "29 Dec 2026 (apply from 9 Dec 2026; listing me time nahi diya)",
+      "login_url": "https://psc.wb.gov.in/",
+      "notification_date": "2026-11-30",
+      "notification_no": "Advt. No. 07/2026",
+      "notification_url": "https://psc.wb.gov.in/Download?param1=An_20261130144920_Indicative_Advt-Veterinary_Officer.pdf&param2=advertisement",
+      "official_website": "https://psc.wb.gov.in/",
+      "organisation": "West Bengal Public Service Commission (WBPSC)",
+      "posts": null,
+      "qualification": "Veterinary Officer / Block Livestock Development Officer / Assistant Director (ARD) posts, West Bengal Animal Husbandry & Veterinary Service. Detailed eligibility official detailed advertisement me hai jo abhi site par khul nahi raha.",
+      "region": "West Bengal",
+      "selection": "Written examination / Personality Test - date WBPSC website par alag se notify hogi.",
+      "source": "psc.wb.gov.in",
+      "title": "WBPSC Veterinary Officer / BLDO / Assistant Director Recruitment 2026 — Last Date 29 Dec",
+      "title_hi": "WBPSC वेटरिनरी ऑफिसर भर्ती 2026"
+    },
+    {
       "added_date": "2026-12-11",
       "age": "Male 18–22 years; Female 18–25 years, as on 1 Jul 2026.",
       "apply_url": "https://uppbpb.gov.in/",
@@ -1353,6 +1377,20 @@
     }
   ],
   "admit_cards": [
+    {
+      "exam_date": "2026-12-31",
+      "id": "jkssb-constable-telecommunication-2026-admit",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://jkssb.nic.in/",
+      "note": "Notification No. 15 of 2025, Item No. 325: Constable (Telecommunication), Home Department ka OMR written exam 27 Dec 2026 se badhkar ab 31 Dec 2026 (Thursday) ko hoga (JKSSB postponement notice dated 24.12.2026). Admit card jkssb.nic.in par 28 Dec 2026 se milna tha, lekin 28 Dec subah check me DOWNLOAD ADMITCARD menu me Telecommunication link abhi dikhai nahi diya - site par baar-baar check karein, purani date par centre na jayein. Naya admit card hi exam time/centre batayega.",
+      "notification_url": "https://jkssb.nic.in/Pdf/POSTPONEMENT_NOTICE_CONSTABLE_TELECOM_24122026.pdf",
+      "official_url": "https://jkssb.nic.in/",
+      "official_website": "https://jkssb.nic.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "JKSSB Constable (Telecommunication) 2026 — Exam 31 Dec, Admit Card Update"
+    },
     {
       "admit_card_date": "2026-12-25",
       "exam_date": "2026-12-28",

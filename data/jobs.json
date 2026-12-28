@@ -1457,7 +1457,7 @@
       "instagram_post": "https://www.instagram.com/reel/DhMZdgSw9J3/",
       "job_id": null,
       "login_url": "https://apply.upessc.org/login",
-      "note": "Uttar Pradesh Education Service Selection Commission (UPESSC) Advt. No. 07/2026 Assistant Teacher (Trained Graduate Teacher / TGT) 17,735 posts ka admit card 20 Dec 2026 se official candidate portal apply.upessc.org par jaari hai. Written exam 23 aur 24 Dec 2026 ko 36 districts me do shifts me hoga (9:30 AM-11:30 AM aur 2:30 PM-4:30 PM). Admit card OTR ID / registered mobile / email + password se sign in karke Admit Card tab se download karein. 12 Dec wali district/city slip admit card NAHI hai. Centre par printed admit card, 3 photographs aur original photo ID + uski photocopy le jayein; admit card par 'e-KYC Required at Exam Centre' likha ho to original Aadhaar card bhi le jayein.",
+      "note": "Uttar Pradesh Education Service Selection Commission (UPESSC) Advt. No. 07/2026 Assistant Teacher (Trained Graduate Teacher / TGT) 17,735 posts ka admit card 20 Dec 2026 se official candidate portal apply.upessc.org par jaari hai. Written exam 23 aur 24 Dec 2026 ko 36 districts me do shifts me hoga (9:30 AM-11:30 AM aur 2:30 PM-4:30 PM). Admit card OTR ID / registered mobile / email + password se sign in karke Admit Card tab se download karein. 12 Dec wali district/city slip admit card NAHI hai. Centre par printed admit card, 3 photographs aur original photo ID + uski photocopy le jayein; admit card par 'e-KYC Required at Exam Centre' likha ho to original Aadhaar card bhi le jayein. UPDATE 27 Dec 2026: Provisional answer key 25 Dec 2026 ko jaari (Notice No. 4088), objection online 1 Jan 2027 raat 11:59 PM tak, fee Rs 100 per objection - poori jaankari answer key page par.",
       "notification_url": "https://upessc.up.gov.in/Notice/5520-7034-4820-d1bb-554c.pdf",
       "official_url": "https://apply.upessc.org/admit-card",
       "official_website": "https://upessc.up.gov.in/",
@@ -2584,6 +2584,19 @@
     }
   ],
   "answer_keys": [
+    {
+      "exam_date": "2026-12-23",
+      "id": "up-tgt-2026-answer-key",
+      "job_id": null,
+      "login_url": "https://www.upessc.net/upesscdec2026tgtqc/login.aspx",
+      "note": "UPESSC Advt. No. 07/2026 Assistant Teacher (TGT) 17,735 posts ke written exam (23-24 Dec 2026, 36 districts, roz 2 shifts) ki master-set provisional answer key 25 Dec 2026 ko upessc.up.gov.in par jaari ho gayi hai (Notice No. 4088 dated 25.12.2026). Question objection sirf online hoga, last date 1 Jan 2027 raat 11:59 PM tak, uske baad facility apne aap band ho jayegi. Objection fee Rs 100 per objection, online payment. Login: Roll Number + Date of Birth (DDMMYYYY). Daak/representation se objection nahi chalega. Ye provisional key hai, final nahi - result final key ke baad aayega.",
+      "notification_url": "https://upessc.up.gov.in/Notice/637e-c292-4689-79b9-f811.pdf",
+      "official_url": "https://www.upessc.net/upesscdec2026tgtqc/login.aspx",
+      "official_website": "https://upessc.up.gov.in/",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak"
+    },
     {
       "exam_date": "2026-12-20",
       "id": "upsssc-mains-answer-keys-dec-2026",

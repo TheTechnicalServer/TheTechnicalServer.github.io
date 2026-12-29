@@ -2132,7 +2132,9 @@
       "result_date": "2026-12-28",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB Technician Grade-I Signal Result 2026 (CEN 02/2026) — DV Shortlist Out, Scorecard 11 Jan Tak"
+      "title": "RRB Technician Grade-I Signal Result 2026 (CEN 02/2026) — DV Shortlist Out, Scorecard 11 Jan Tak",
+      "deadline_date": "2027-01-11",
+      "deadline_label": "Scorecard Last Date"
     },
     {
       "id": "mp-police-asi-hc-computer-final-result-2026",
@@ -2158,7 +2160,9 @@
       "result_date": "2026-12-24",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "DSSSB Junior Assistant / LDC / Stenographer Skill Test Result 2026 — 3,050 Posts, e-Dossier 5-19 Jan 2027"
+      "title": "DSSSB Junior Assistant / LDC / Stenographer Skill Test Result 2026 — 3,050 Posts, e-Dossier 5-19 Jan 2027",
+      "deadline_date": "2027-01-19",
+      "deadline_label": "e-Dossier Last Date"
     },
     {
       "id": "uiic-ao-mains-result-2026",
@@ -2249,7 +2253,9 @@
       "result_date": "2026-12-23",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "SSC Hindi Translator (CHT) 2025 Paper-II Marks Jaari — 22 Jan 2027 Tak Check Karein"
+      "title": "SSC Hindi Translator (CHT) 2025 Paper-II Marks Jaari — 22 Jan 2027 Tak Check Karein",
+      "deadline_date": "2027-01-22",
+      "deadline_label": "Marks Check Last Date"
     },
     {
       "id": "delhi-high-court-jja-restorer-mains-result-2026",
@@ -2310,7 +2316,9 @@
       "result_date": "2026-12-21",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec"
+      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec",
+      "deadline_date": "2026-12-30",
+      "deadline_label": "DV Last Date"
     },
     {
       "id": "upsssc-lekhpal-final-result-2026",
@@ -2403,7 +2411,9 @@
       "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Pre Result 2026"
+      "title": "IBPS Clerk (CSA) XVI Pre Result 2026",
+      "deadline_date": "2026-12-30",
+      "deadline_label": "Score Check Last Date"
     },
     {
       "id": "kvs-nvs-final-result-2026",
@@ -2636,7 +2646,9 @@
       "official_website": "https://www.aiimsexams.ac.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027"
+      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027",
+      "deadline_date": "2027-01-13",
+      "deadline_label": "Skill Test Date"
     },
     {
       "id": "rrb-je-cen-04-2026-cbt1-result",
@@ -2647,7 +2659,9 @@
       "official_website": "https://rrb.indianrailways.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027"
+      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027",
+      "deadline_date": "2027-01-19",
+      "deadline_label": "CBT-2 Date"
     },
     {
       "id": "iaf-agniveervayu-intake-02-2027-phase1-result",
@@ -2714,7 +2728,9 @@
       "source": "ugcnet.nta.nic.in",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UGC NET December 2026 Provisional Answer Key — Challenge Aaj 29 Dec Raat 11:50 Tak"
+      "title": "UGC NET December 2026 Provisional Answer Key — Challenge Aaj 29 Dec Raat 11:50 Tak",
+      "deadline_date": "2026-12-29",
+      "deadline_label": "Objection Last Date"
     },
     {
       "exam_date": "2026-12-23",
@@ -2727,7 +2743,9 @@
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak"
+      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak",
+      "deadline_date": "2027-01-01",
+      "deadline_label": "Objection Last Date"
     },
     {
       "exam_date": "2026-12-20",
@@ -2740,7 +2758,9 @@
       "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Mains Answer Key 2026 — 5 Exam Ki Provisional Key Jaari, 30 Dec Tak"
+      "title": "UPSSSC Mains Answer Key 2026 — 5 Exam Ki Provisional Key Jaari, Key 30 Dec Tak Dekh Sakte Hain",
+      "deadline_date": "2026-12-30",
+      "deadline_label": "Key Dekhne Ki Last Date"
     },
     {
       "exam_date": "2026-12-15",
@@ -2753,7 +2773,9 @@
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak"
+      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak",
+      "deadline_date": "2026-12-25",
+      "deadline_label": "Objection Last Date"
     },
     {
       "exam_date": "2026-12-06",
@@ -2765,7 +2787,9 @@
       "official_website": "https://rpsc.rajasthan.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RPSC RAS Pre 2026 — Model Answer Key"
+      "title": "RPSC RAS Pre 2026 — Model Answer Key",
+      "deadline_date": "2026-12-09",
+      "deadline_label": "Objection Last Date"
     },
     {
       "exam_date": "2026-12-20",

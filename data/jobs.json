@@ -2006,13 +2006,15 @@
       "id": "htet-2026-admit",
       "instagram_post": null,
       "job_id": null,
-      "login_url": "https://htet2026.org/admitCard.aspx",
-      "note": "Board of School Education Haryana (BSEH) HTET-2026 admit card 19 Dec 2026 se bseh.org.in / htet2026.org par download ho raha hai. Exam: Level-3 PGT 26 Dec 2026 (3:00-5:30 PM), Level-2 TGT 27 Dec 2026 (10:00 AM-12:30 PM), Level-1 PRT 27 Dec 2026 (3:00-5:30 PM). Centre copy + Candidate copy dono colour print, photo chipka kar self-attest karein; centre par samay se pehle pahunchein.",
-      "official_url": "https://htet2026.org/admitCard.aspx",
+      "login_url": "https://bseh.org.in/levelwise",
+      "note": "Board of School Education Haryana (BSEH) ne HTET-2026 ki Draft Answer Key 27 Dec 2026 shaam ko jaari kar di hai — Level-1 PRT, Level-2 TGT aur Level-3 PGT, sabhi subjects. Exam 26-27 Dec 2026 ko hua tha. Kisi question/answer par objection hai to 28 se 30 Dec 2026 shaam 5:00 baje tak online objection karein; fee Rs 1,000 per question hai, objection sahi nikla to result ke 3 mahine ke andar fee wapas hogi. 30 Dec 5 PM ke baad koi objection nahi liya jayega. Answer key bseh.org.in par dekhein, objection official portal se hi karein. Ye draft/provisional key hai, final nahi. Admit card update: HTET-2026 admit card 19 Dec 2026 se download ho raha tha; exam Level-3 PGT 26 Dec, Level-2 TGT aur Level-1 PRT 27 Dec 2026 ko hua.",
+      "official_url": "https://bseh.org.in/levelanswerkey26",
       "official_website": "https://bseh.org.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "HTET 2026 (Haryana TET) — Admit Card"
+      "title": "HTET 2026 (Haryana TET) — Draft Answer Key Jaari, Objection 30 Dec 5 PM Tak",
+      "answer_key_url": "https://bseh.org.in/levelanswerkey26",
+      "notification_url": "https://bseh.org.in/uploads/files/e704dda9f1901af44a713b3f79af9800.pdf"
     },
     {
       "admit_card_date": "2026-12-11",
@@ -2802,6 +2804,19 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "UPSC EPFO APFC Answer Key 2026 — 80 Posts, Provisional Key Jaari"
+    },
+    {
+      "id": "mp-mspstet-2026-answer-key",
+      "job_id": null,
+      "title": "MP MSPSTET Answer Key 2026 — Objection AAJ 29 Dec Tak, In-Service Teachers",
+      "exam_date": "2026-12-20",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "note": "Madhya Pradesh Primary and Middle School Teacher Eligibility Test (MSPSTET) December 2026 ki answer key par objection calling shuru hai — objection ki AAKHIRI DATE AAJ 29 Dec 2026 hai. Ye test primary/middle school ke in-service (sevarat) teachers ke liye hai, nayi direct bharti nahi hai. Official Chayan Portal (chayan.mponline.gov.in) par Application No. aur Date of Birth se login karke apni answer key/responses dekhein aur galat lage to aaj hi online objection submit karein. Official page par closing time aur objection fee public roop se nahi dikhi — login ke baad portal par dikhne wale instructions/fee dhyaan se padhein, aur aakhiri samay ka intezaar na karein.",
+      "official_url": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
+      "official_website": "https://esb.mp.gov.in/",
+      "login_url": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
+      "instagram_post": null
     }
   ],
   "admissions": []

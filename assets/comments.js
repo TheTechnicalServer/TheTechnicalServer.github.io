@@ -21,7 +21,8 @@
     ".tts-c button:disabled{opacity:.55;cursor:wait}" +
     ".tts-c .tts-msg{font-weight:800;margin:10px 0;line-height:1.6}" +
     ".tts-c .tts-empty{color:#4b5563;font-weight:700;padding:8px 0}" +
-    ".tts-c .tts-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}" +
+    ".tts-c .tts-hp{display:none!important}" +
+    ".tts-c .tts-label{display:block;font-weight:900;margin:0 0 6px;color:#111827}" +
     ".tts-c .tts-reply{margin:8px 0 0 22px;border:1px solid #fde68a;border-left:5px solid #d97706;border-radius:10px;padding:10px 12px;background:#fffbeb}" +
     ".tts-c .tts-author-name{font-weight:900;color:#92400e}" +
     ".tts-c .tts-badge{display:inline-block;background:#b45309;color:#fff;font-size:11.5px;font-weight:900;border-radius:20px;padding:2px 9px;margin-left:7px;vertical-align:1px}";
@@ -31,7 +32,9 @@
   root.innerHTML =
     '<div class="tts-list" id="ttsList"><p class="tts-empty">⏳ Comments load ho rahe hain…</p></div>' +
     '<form id="ttsForm" autocomplete="off">' +
-    '<input type="text" id="ttsName" maxlength="40" placeholder="आपका नाम (Your Name)" aria-label="आपका नाम">' +
+    '<label class="tts-label" for="ttsName">👤 आपका नाम</label>' +
+    '<input type="text" id="ttsName" maxlength="40" placeholder="Yahan apna naam likho" aria-label="आपका नाम">' +
+    '<label class="tts-label" for="ttsText">💬 आपका Comment / सवाल</label>' +
     '<textarea id="ttsText" maxlength="1000" placeholder="अपनी राय / सवाल लिखें…" aria-label="अपनी राय / सवाल लिखें"></textarea>' +
     '<input type="text" id="ttsHp" class="tts-hp" tabindex="-1" aria-hidden="true" placeholder="website">' +
     '<button type="submit" id="ttsBtn">💬 Comment करें</button>' +

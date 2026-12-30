@@ -99,7 +99,7 @@
       var v = translateText(node.nodeValue);
       if (v !== node.nodeValue) node.nodeValue = v;
     });
-    document.querySelectorAll("input[placeholder]").forEach(function (el) {
+    document.querySelectorAll('input[type="search"][placeholder]:not(#adminSearch)').forEach(function (el) {
       el.placeholder = lang === "en"
         ? "Search jobs — SSC, Railway, Police, Bank, UP..."
         : "नौकरी खोजो — SSC, Railway, Police, Bank, UP...";

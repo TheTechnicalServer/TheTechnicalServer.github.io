@@ -3,7 +3,7 @@
 <meta name="google-adsense-account" content="ca-pub-5562782321944165">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5562782321944165" crossorigin="anonymous"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-cfQ/nl4bs8PysdAZh+MXB0T2Tbb3sI60QriZhcntnv4=' https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in; worker-src 'self' blob:; child-src 'self' blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6SNKrKFncfqKwTtxUDQsFdfbN9WkTwTlB1l2tBFXsFU=' https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in; worker-src 'self' blob:; child-src 'self' blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Tools PRO — Photo, Signature &amp; PDF Studio | The Technical Server</title>
 <meta name="description" content="Free Student Tools PRO: AI background remove, photo crop/compress fix size KB, signature editor, passport photo sheet A4 print, PDF compress/merge/split. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
@@ -135,7 +135,7 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 </style></head>
 <body>
 <div class="topbar">✅ Free Student Tools PRO &nbsp;|&nbsp; <span data-i18n="privacy">फ़ोटो/हस्ताक्षर/PDF कहीं अपलोड नहीं होता — सब आपके फ़ोन में ही बनता है</span></div>
-<div class="topbar">✅ सत्यापित सरकारी जानकारी &nbsp;|&nbsp; आवेदन हमेशा आधिकारिक वेबसाइट से करें<span class="langsel"><label for="langSel">Language</label><select id="langSel" aria-label="Language"><option value="hi" selected>हिंदी</option><option value="en">English</option></select></span></div>
+<div class="topbar">✅ सत्यापित सरकारी जानकारी &nbsp;|&nbsp; आवेदन हमेशा आधिकारिक वेबसाइट से करें<span class="langsel"><label for="langSel">Language</label><select id="langSel" aria-label="Language"><option value="hi">हिंदी</option><option value="en" selected>English</option></select></span></div>
 <header><div class="head"><img src="../assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><div class="t">The Technical Server</div><div class="s">सरकारी नौकरी • एडमिट कार्ड • रिजल्ट • Student Tools PRO</div></div></div></header>
 <div class="wordmark"><img src="../assets/wordmark.svg?v=20261222" alt="The Technical Server — Be technical &amp; change the world"></div>
@@ -881,7 +881,7 @@ function applyLang(v){const d=I18N[v]||I18N.hi;
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k];});
   document.documentElement.lang=v;try{localStorage.setItem("tts-lang",v);}catch(e){}}
 $("langSel").onchange=e=>applyLang(e.target.value);
-try{const savedLang=localStorage.getItem("tts-lang");if(savedLang==="en"||savedLang==="hi"){$("langSel").value=savedLang;applyLang(savedLang);}}catch(e){}
+try{const savedLang=localStorage.getItem("tts-lang")||"en";$("langSel").value=savedLang;applyLang(savedLang);}catch(e){applyLang("en");}
 function applyTheme(){const v=$("themeSel").value;
   const dark=v==="dark"||(v==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.dataset.theme=dark?"dark":"light";}

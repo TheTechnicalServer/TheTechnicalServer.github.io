@@ -1479,6 +1479,23 @@
   ],
   "admit_cards": [
     {
+      "id": "mp-nhm-staff-nurse-2026-admit",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "MP NHM Contractual Staff Nurse Admit Card 2026 — Exam 13 Jan 2027, Download Live",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2027-01-13",
+      "note": "National Health Mission (NHM), Madhya Pradesh ke Contractual Staff Nurse online CBT exam (13 January 2027) ka admit card official MPOnline iForms portal par jaari ho gaya hai. Admit card 30 Dec 2026 se 14 Jan 2027 tak download ho sakta hai (Exam ID 288). Login ke liye Application Number / Registration Number + Password + Captcha lagega. Exam centre, shift aur reporting time apne admit card par hi dekhein — print nikaal kar exam day par saath le jayein.",
+      "official_url": "https://iforms.mponline.gov.in/Notifications/Index?ExamID=288",
+      "official_website": "https://iforms.mponline.gov.in/",
+      "admit_card_url": "https://iforms.mponline.gov.in/",
+      "login_url": "https://cdn3.digialm.com//EForms/configuredHtml/2552/104164/eWLhbnOHOfRBVS6JTO/login.html",
+      "source": "iforms.mponline.gov.in",
+      "trending": true,
+      "trending_score": 30
+    },
+    {
       "exam_date": "2026-12-31",
       "id": "jkssb-constable-telecommunication-2026-admit",
       "instagram_post": null,
@@ -2228,6 +2245,21 @@
     }
   ],
   "results": [
+    {
+      "id": "hpsc-ada-skt-marks-2026",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "HPSC Assistant District Attorney Marks 2026 — SKT Roll No. Wise Marks Out (Advt 18/2025)",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "result_date": "2026-12-30",
+      "note": "Haryana Public Service Commission (HPSC) ne Assistant District Attorney (Group-B), Prosecution Department, Haryana (Advt. No. 18/2025) ke Subject Knowledge Test (11 May 2026 ko hua tha) ke roll number wise marks official website hpsc.gov.in par jaari kar diye hain. Marks list Annexure-I me hai — SKT marks (120 me se), normalized marks (70 me se), Interview/Viva-Voce marks (30 me se) aur Total (100 me se). Dhyaan dein: jinhone ADA aur Superintendent (Legal) dono posts ke liye apply kiya tha, unke marks is list me nahi hain — woh Superintendent (Legal) ke final result ke baad alag se jaari honge.",
+      "official_url": "https://hpsc.gov.in/Portals/0/Ann_Marks_SKT_ADA_except_supdt_legal_30_12_2026.pdf",
+      "official_website": "https://hpsc.gov.in/en-us/",
+      "result_url": "https://hpsc.gov.in/Portals/0/Ann_Marks_SKT_ADA_except_supdt_legal_30_12_2026.pdf",
+      "login_url": "https://hpsc.gov.in/en-us/",
+      "source": "hpsc.gov.in"
+    },
     {
       "id": "dsssb-je-mechanical-54-24-result-2026",
       "job_id": null,

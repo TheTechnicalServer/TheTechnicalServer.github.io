@@ -1,5 +1,5 @@
 /* The Technical Server — ek hi Language selector (upar), poori site ki bhasha badle.
-   Default: Hindi (Devanagari labels). English select karne par UI labels English.
+   Default: English (ARIPH 30 Dec). Hindi select karne par UI labels Devanagari Hindi.
    Job titles/data jaise hain waise rehte hain. Pasand localStorage me save hoti hai. */
 (function () {
   var PAIRS = [
@@ -66,9 +66,9 @@
     ["Aaj Last Date!", "Last Date Today!", "आज अंतिम तिथि!"],
     ["Aaj Exam!", "Exam Today!", "आज परीक्षा!"]
   ];
-  var lang = "hi";
-  try { lang = localStorage.getItem("tts-lang") || "hi"; } catch (e) {}
-  if (lang !== "en") lang = "hi";
+  var lang = "en";
+  try { lang = localStorage.getItem("tts-lang") || "en"; } catch (e) {}
+  if (lang !== "hi") lang = "en";
   document.documentElement.lang = lang;
 
   function translateText(t) {

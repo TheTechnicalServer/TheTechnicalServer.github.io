@@ -102,11 +102,22 @@ details.archive li{padding:8px 2px;border-bottom:1px dotted #d1d5db}
 .promo b{font-size:19px;display:block;margin-bottom:5px}
 .promo span{color:#4b5563;font-weight:600;line-height:1.5;display:block}
 @media(max-width:700px){.nav{flex-wrap:wrap;overflow-x:visible}.nav a{padding:10px 9px;font-size:13.5px}}
+
+.toolbar{max-width:1180px;margin:14px auto 0;display:flex;gap:10px;align-items:stretch}
+.toolbar .search{flex:1}
+.topbtns{display:flex;gap:10px}
+.topbtns a{display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;padding:0 18px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.topbtns a:hover{text-decoration:none;filter:brightness(1.12)}
+.btn-yt{background:#c00}.btn-ig{background:linear-gradient(45deg,#5b21b6,#be123c 55%,#b45309);text-shadow:0 1px 3px #0009}
+.langsel{display:inline-flex;gap:6px;align-items:center;margin-left:10px;font-weight:800}
+.langsel select{font:inherit;font-weight:800;border-radius:7px;border:1px solid #f59e0b;padding:3px 6px;background:#fff;color:#111827;cursor:pointer}
+.ticker .move a{color:#9a3412;font-weight:800}
+@media(max-width:760px){.toolbar{flex-direction:column}.topbtns a{flex:1;min-width:0;padding:12px 6px;font-size:13.5px;white-space:normal;text-align:center;line-height:1.35}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.head img{width:60px;height:60px}}
 </style>
 </head>
 <body>
-<div class="topbar">✅ Verified Sarkari Jaankari &nbsp;|&nbsp; Last Update: 30 December 2026 &nbsp;|&nbsp; Apply hamesha official website se karein</div>
+<div class="topbar">✅ Verified Sarkari Jaankari &nbsp;|&nbsp; Last Update: 30 December 2026 &nbsp;|&nbsp; Apply hamesha official website se karein<span class="langsel"><label for="langSelTop">Language</label><select id="langSelTop" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option></select></span></div>
 <header><div class="head">
 <img src="assets/logo.svg?v=20261222" alt="The Technical Server logo">
 <div><h1>The Technical Server</h1><p>Sarkari Naukri • Admit Card • Result • Answer Key</p></div>
@@ -115,14 +126,12 @@ details.archive li{padding:8px 2px;border-bottom:1px dotted #d1d5db}
 <nav><div class="nav">
 <a href="#/" data-nav="home">🏠 Home</a><a href="#/jobs" data-nav="jobs">Latest Jobs</a>
 <a href="#/admit" data-nav="admit">Admit Card</a><a href="#/results" data-nav="results">Results</a>
-<a href="#/answer" data-nav="answer">Answer Key</a><a href="#/admission" data-nav="admission">Admission</a><a href="tools/?v=20261228e">🛠️ Student Tools</a>
+<a href="#/answer" data-nav="answer">Answer Key</a><a href="#/admission" data-nav="admission">Admission</a><a href="tools/?v=20261230a">🛠️ Student Tools</a>
 <a href="https://thetechnicalserver.blogspot.com" target="_blank" rel="noopener">Tech Blog</a>
 <a href="#/archive" data-nav="archive">🗄️ Archive</a>
 </div></nav>
 <main class="wrap">
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin:14px 0"><a href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center;background:#c00;color:#fff;font-weight:900;font-size:16px;padding:14px;border-radius:10px;text-decoration:none">▶️ YouTube Subscribe Karo</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener" style="flex:1;min-width:200px;text-align:center;background:linear-gradient(45deg,#5b21b6,#be123c 55%,#b45309);color:#fff;text-shadow:0 1px 3px #0009;font-weight:900;font-size:16px;padding:14px;border-radius:10px;text-decoration:none">📸 Instagram Follow Karo</a></div>
-
-<form class="search" id="searchForm"><input id="q" type="search" placeholder="Job search karo — SSC, Railway, Police, Bank, UP..." aria-label="Search"><button>Search</button></form>
+<div class="toolbar"><form class="search" id="searchForm"><input id="q" type="search" placeholder="Job search karo — SSC, Railway, Police, Bank, UP..." aria-label="Search"><button>Search</button></form><div class="topbtns"><a class="btn-yt" href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Subscribe Karo</a><a class="btn-ig" href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Follow Karo</a></div></div>
 <div id="app"><p style="padding:24px;text-align:center;font-weight:700">⏳ Jaankari load ho rahi hai…</p></div><noscript><p style="padding:16px">Jaankari dekhne ke liye browser me JavaScript on karein.</p></noscript>
 </main>
 <section class="wrap" style="padding-top:0"><div class="detail">
@@ -138,10 +147,10 @@ details.archive li{padding:8px 2px;border-bottom:1px dotted #d1d5db}
 <a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.81s-.01 3.54-.07 4.81c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.54 2.2 15.16 2.2 12s.01-3.54.07-4.81C2.42 3.96 3.94 2.42 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>Instagram</a>
 </div></div>
 <div><h3>Sarkari Jaankari</h3><a href="#/jobs">💼 Latest Jobs</a><a href="#/admit">🎫 Admit Card</a><a href="#/results">🏆 Results</a><a href="#/answer">📝 Answer Key</a><a href="#/admission">🎓 Admission</a><a href="#/archive">🗄️ Archive (Expire)</a></div>
-<div><h3>Student Ke Liye</h3><a href="tools/?v=20261228e">🛠️ Student Tools PRO</a><a href="https://thetechnicalserver.blogspot.com" target="_blank" rel="noopener">📰 Tech Blog</a><a href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Channel</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Page</a></div>
-<div><h3>Website Ke Baare Me</h3><a href="about/">About Us</a><a href="privacy-policy/">Privacy Policy</a><a href="terms-and-conditions/">Terms &amp; Conditions</a><a href="disclaimer/">Disclaimer</a><a href="cookie-policy/">Cookie Policy</a><a href="dmca/">DMCA</a><a href="contact/">Contact Us</a></div>
+<div><h3>विद्यार्थी के लिए टूल</h3><a href="tools/?v=20261230a">🛠️ Student Tools PRO</a><a href="https://thetechnicalserver.blogspot.com" target="_blank" rel="noopener">📰 Tech Blog</a><a href="https://www.youtube.com/@TheTechnicalServer?sub_confirmation=1" target="_blank" rel="noopener">▶️ YouTube Channel</a><a href="https://www.instagram.com/thetechnicalserver" target="_blank" rel="noopener">📸 Instagram Page</a></div>
+<div><h3>वेबसाइट के बारे में</h3><a href="about/">About Us</a><a href="privacy-policy/">Privacy Policy</a><a href="terms-and-conditions/">Terms &amp; Conditions</a><a href="disclaimer/">अस्वीकरण</a><a href="cookie-policy/">Cookie Policy</a><a href="dmca/">DMCA</a><a href="contact/">Contact Us</a></div>
 </div>
-<div class="legal"><b>Disclaimer:</b> Ye website kisi sarkari vibhag ki official website nahi hai. Jaankari official notification se verify karke di jati hai, phir bhi form bharne se pehle official website par notification zaroor padhein. Kisi ko form ke naam par paise na dein.
+<div class="legal"><b>अस्वीकरण:</b> Ye website kisi sarkari vibhag ki official website nahi hai. Jaankari official notification se verify karke di jati hai, phir bhi form bharne se pehle official website par notification zaroor padhein. Kisi ko form ke naam par paise na dein.
 <p style="margin:8px 0 0">© 2026 The Technical Server · Be technical &amp; change the world.</p></div>
 </div></footer>
 <script>
@@ -173,7 +182,7 @@ function home(){
  const expJobs=jobs.filter(jobExpired), expAdmits=admits.filter(admitExpired), expAnswers=answers.filter(answerExpired);
  const soon=activeJobs.filter(j=>days(j.last_date)!==null).sort((a,b)=>days(a.last_date)-days(b.last_date)).slice(0,6);
  app.innerHTML=`
- <div class="ticker"><span class="tag">🔥 Taza Update</span><span class="track"><span class="move">${activeJobs.slice(0,5).map(j=>esc(j.title.split("—")[0].trim())).join(" &nbsp;&nbsp;•&nbsp;&nbsp; ")}</span></span></div>
+ <div class="ticker"><span class="tag">🔥 Taza Update</span><span class="track"><span class="move">${activeJobs.slice(0,8).map(j=>`<a href="${esc(j.id)}/">${esc(j.title.split("—")[0].trim())}</a>`).join(" &nbsp;&nbsp;•&nbsp;&nbsp; ")}</span></span></div>
  <div class="stats">
   <div class="stat"><b>${activeJobs.length}</b><span>Latest Jobs</span></div>
   <div class="stat" style="border-color:#047857"><b>${activeAdmits.length}</b><span>Admit Card</span></div>
@@ -191,7 +200,7 @@ function home(){
  <section class="section"><h2>📝 Answer Key</h2><div class="list"><ul style="list-style:none;margin:0;padding:0">${activeAnswers.map(answerLi).join("")||'<li class="empty">Abhi koi answer key nahi hai.</li>'}</ul></div></section>
  <div class="promo">
   <a href="#/admission"><b>🎓 Admission</b><span>${(DATA.admissions||[]).length?(DATA.admissions.length+" admission ki jaankari — form, last date aur official link."):"School/college admission ki jaankari yahan milegi — nayi admission aate hi update hoga."}</span></a>
-  <a href="tools/?v=20261228e"><b>🛠️ Student Tools PRO</b><span>Photo/signature exact KB me, passport sheet, ID card sheet, PDF tools — sab free, phone me hi banta hai, file upload nahi hoti.</span></a>
+  <a href="tools/?v=20261230a"><b>🛠️ Student Tools PRO</b><span>Photo/signature exact KB me, passport sheet, ID card sheet, PDF tools — sab free, phone me hi banta hai, file upload nahi hoti.</span></a>
   <a href="https://thetechnicalserver.blogspot.com" target="_blank" rel="noopener"><b>📰 Tech Blog</b><span>Nayi technology, AI aur mobile/computer tips — aasan Hindi me step-by-step guide.</span></a>
  </div>
  <details class="archive"><summary>🗄️ Archive Dekho — Expire Ho Chuki Jaankari (${expJobs.length+expAdmits.length+expAnswers.length}) &nbsp;▾</summary>
@@ -283,5 +292,6 @@ function route(){
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("#q").value.trim();if(q)location.hash="#/search/"+encodeURIComponent(q)});
 addEventListener("hashchange",route);route();
 </script>
+<script src="assets/lang.js?v=20261230"></script>
 </body>
 </html>

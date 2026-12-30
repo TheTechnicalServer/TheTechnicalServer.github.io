@@ -1,8 +1,6 @@
-/* The Technical Server — Comment Admin Panel (Supabase Auth + REST)
-   Sirf admin login se khulta hai. Token sessionStorage me rehta hai
-   (tab band = logout). Publishable key public hai; asal suraksha
-   Supabase RLS hai — authenticated policy sirf admin account ko hai,
-   aur naye signups band hain. */
+/* The Technical Server — Admin Panel (Supabase Auth + REST)
+   Token sirf memory me rehta hai: refresh = logout, 2 minute inactive = logout.
+   Publishable key public hai; asal suraksha Supabase RLS hai. */
 (function () {
   var SUPABASE_URL = "https://xuloynfnznxfmcelvnek.supabase.co";
   var SUPABASE_KEY = "sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9";
@@ -15,6 +13,19 @@
   var countEl = document.getElementById("adminCount");
   var searchEl = document.getElementById("adminSearch");
   var allRows = [];
+  var authToken = "";
+  var idleTimer = null;
+  var IDLE_MS = 2 * 60 * 1000;
+  /* Purane version ka stored token saaf karo — ab kuch store nahi hota. */
+  try { sessionStorage.removeItem("tts_admin_token"); sessionStorage.removeItem("tts_admin_email"); localStorage.removeItem("tts_admin_token"); localStorage.removeItem("tts_admin_email"); } catch (e) {}
+  function armIdle() {
+    if (!authToken) return;
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { logout("Logged out due to inactivity."); }, IDLE_MS);
+  }
+  ["mousemove", "keydown", "touchstart", "click", "scroll"].forEach(function (ev) {
+    document.addEventListener(ev, armIdle, { passive: true });
+  });
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -28,7 +39,7 @@
         ", " + d.toLocaleTimeString("hi-IN", { hour: "numeric", minute: "2-digit" });
     } catch (e) { return ""; }
   }
-  function token() { try { return sessionStorage.getItem("tts_admin_token") || ""; } catch (e) { return ""; } }
+  function token() { return authToken; }
   function headers(extra) {
     var h = { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + (token() || SUPABASE_KEY) };
     if (extra) for (var k in extra) h[k] = extra[k];
@@ -38,7 +49,7 @@
     opts = opts || {};
     opts.headers = headers(opts.headers);
     return fetch(SUPABASE_URL + path, opts).then(function (r) {
-      if (r.status === 401) { logout("Session khatam ho gaya — dobara login karo."); throw new Error("401"); }
+      if (r.status === 401) { logout("Session expired. Please login again."); throw new Error("401"); }
       if (!r.ok) throw new Error(r.status);
       return r.status === 204 ? null : r.json().catch(function () { return null; });
     });
@@ -47,16 +58,27 @@
   function showPanel(email) {
     loginBox.style.display = "none";
     panelBox.style.display = "block";
+    armIdle();
     document.getElementById("adminEmail").textContent = email || "";
     loadComments();
   }
   function logout(msg) {
-    try { sessionStorage.removeItem("tts_admin_token"); sessionStorage.removeItem("tts_admin_email"); } catch (e) {}
+    authToken = "";
+    clearTimeout(idleTimer);
     panelBox.style.display = "none";
     loginBox.style.display = "block";
     if (msg) { loginMsg.style.color = "#b91c1c"; loginMsg.textContent = msg; }
   }
-  document.getElementById("logoutBtn").addEventListener("click", function () { logout("Logout ho gaya."); });
+  document.getElementById("logoutBtn").addEventListener("click", function () { logout("Logged out."); });
+  var pwToggle = document.getElementById("pwToggle");
+  if (pwToggle) pwToggle.addEventListener("click", function () {
+    var pw = document.getElementById("adminLoginPassword");
+    var show = pw.type === "password";
+    pw.type = show ? "text" : "password";
+    pwToggle.textContent = show ? "🙈" : "👁️";
+    pwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    pw.focus();
+  });
 
   document.getElementById("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -65,7 +87,7 @@
     var btn = document.getElementById("loginBtn");
     btn.disabled = true;
     loginMsg.style.color = "#374151";
-    loginMsg.textContent = "Login ho raha hai…";
+    loginMsg.textContent = "Logging in…";
     fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
       method: "POST",
       headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
@@ -74,23 +96,20 @@
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (data) {
-      try {
-        sessionStorage.setItem("tts_admin_token", data.access_token);
-        sessionStorage.setItem("tts_admin_email", email);
-      } catch (err) {}
+      authToken = data.access_token;
       document.getElementById("adminLoginPassword").value = "";
       showPanel(email);
     }).catch(function () {
       loginMsg.style.color = "#b91c1c";
-      loginMsg.textContent = "Login nahi hua — email ya password galat hai.";
+      loginMsg.textContent = "Invalid email or password.";
     }).then(function () { btn.disabled = false; });
   });
 
   function loadComments() {
-    listEl.innerHTML = '<p class="empty">⏳ Comments load ho rahe hain…</p>';
+    listEl.innerHTML = '<p class="empty">⏳ Loading…</p>';
     api("/rest/v1/comments?select=id,parent_id,is_author,is_hidden,page_path,name,comment,created_at&order=created_at.desc&limit=500")
       .then(function (rows) { allRows = rows || []; render(); })
-      .catch(function () { listEl.innerHTML = '<p class="empty">Comments load nahi hue. Refresh karke dekho.</p>'; });
+      .catch(function () { listEl.innerHTML = '<p class="empty">Could not load comments. Please refresh.</p>'; });
   }
   document.getElementById("refreshBtn").addEventListener("click", loadComments);
   searchEl.addEventListener("input", render);
@@ -102,9 +121,9 @@
       return (r.name + " " + r.comment + " " + r.page_path).toLowerCase().indexOf(q) !== -1;
     });
     var hiddenCount = allRows.filter(function (r) { return r.is_hidden; }).length;
-    countEl.textContent = "Kul " + allRows.length + " comments (" + hiddenCount + " hidden)" +
-      (q ? " — search me " + rows.length + " mile" : "");
-    if (!rows.length) { listEl.innerHTML = '<p class="empty">Koi comment nahi mila.</p>'; return; }
+    countEl.textContent = allRows.length + " comments (" + hiddenCount + " hidden)" +
+      (q ? " — " + rows.length + " found" : "");
+    if (!rows.length) { listEl.innerHTML = '<p class="empty">No comments found.</p>'; return; }
     listEl.innerHTML = rows.map(function (r) {
       var badges = "";
       if (r.is_author) badges += '<span class="badge author">✔ Author reply</span>';
@@ -120,8 +139,8 @@
         '<button type="button" data-act="hide">' + (r.is_hidden ? "👁️ Unhide" : "🙈 Hide") + "</button>" +
         '<button type="button" data-act="delete" class="danger">🗑️ Delete</button></div>' +
         '<div class="reply-box" style="display:none">' +
-        '<textarea maxlength="1000" placeholder="Author reply likho…"></textarea>' +
-        '<button type="button" data-act="send-reply" class="primary">✔ Author Reply Bhejo</button>' +
+        '<textarea maxlength="1000" placeholder="Write a reply…"></textarea>' +
+        '<button type="button" data-act="send-reply" class="primary">✔ Send Reply</button>' +
         '<span class="reply-msg"></span></div></div>';
     }).join("");
   }
@@ -145,9 +164,9 @@
       var ta = item.querySelector(".reply-box textarea");
       var msg = item.querySelector(".reply-msg");
       var text = ta.value.trim();
-      if (!text) { msg.textContent = "Pehle reply likho."; return; }
+      if (!text) { msg.textContent = "Please write a reply."; return; }
       btn.disabled = true;
-      msg.textContent = "Bhej raha hai…";
+      msg.textContent = "Sending…";
       api("/rest/v1/comments", {
         method: "POST",
         headers: { "Content-Type": "application/json", "Prefer": "return=minimal" },
@@ -160,7 +179,7 @@
           comment: text
         })
       }).then(function () { loadComments(); })
-        .catch(function () { btn.disabled = false; msg.textContent = "Reply nahi gaya — dobara koshish karo."; });
+        .catch(function () { btn.disabled = false; msg.textContent = "Reply failed. Please try again."; });
       return;
     }
     if (act === "hide") {
@@ -169,21 +188,17 @@
         method: "PATCH",
         headers: { "Content-Type": "application/json", "Prefer": "return=minimal" },
         body: JSON.stringify({ is_hidden: !row.is_hidden })
-      }).then(loadComments).catch(function () { btn.disabled = false; alert("Hide/Unhide nahi hua — dobara koshish karo."); });
+      }).then(loadComments).catch(function () { btn.disabled = false; alert("Action failed. Please try again."); });
       return;
     }
     if (act === "delete") {
-      if (!confirm("Ye comment hamesha ke liye delete kar dein?\n\n" + row.name + ": " + row.comment.slice(0, 120))) return;
+      if (!confirm("Delete this comment permanently?\n\n" + row.name + ": " + row.comment.slice(0, 120))) return;
       btn.disabled = true;
       api("/rest/v1/comments?id=eq." + encodeURIComponent(id), { method: "DELETE" })
         .then(loadComments)
-        .catch(function () { btn.disabled = false; alert("Delete nahi hua — dobara koshish karo."); });
+        .catch(function () { btn.disabled = false; alert("Delete failed. Please try again."); });
     }
   });
 
-  if (token()) {
-    var savedEmail = "";
-    try { savedEmail = sessionStorage.getItem("tts_admin_email") || ""; } catch (e) {}
-    showPanel(savedEmail);
-  }
+  /* Refresh par hamesha login screen — token memory me hi rehta hai. */
 })();

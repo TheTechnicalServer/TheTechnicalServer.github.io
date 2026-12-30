@@ -30,16 +30,16 @@
 
   root.className = "tts-c";
   root.innerHTML =
-    '<div class="tts-list" id="ttsList"><p class="tts-empty">⏳ Comments load ho rahe hain…</p></div>' +
+    '<div class="tts-list" id="ttsList"><p class="tts-empty">⏳ Loading…</p></div>' +
     '<form id="ttsForm" autocomplete="off">' +
-    '<label class="tts-label" for="ttsName">👤 आपका नाम</label>' +
-    '<input type="text" id="ttsName" maxlength="40" placeholder="Yahan apna naam likho" aria-label="आपका नाम">' +
-    '<label class="tts-label" for="ttsText">💬 आपका Comment / सवाल</label>' +
-    '<textarea id="ttsText" maxlength="1000" placeholder="अपनी राय / सवाल लिखें…" aria-label="अपनी राय / सवाल लिखें"></textarea>' +
+    '<label class="tts-label" for="ttsName">Your Name</label>' +
+    '<input type="text" id="ttsName" maxlength="40" placeholder="Your name" aria-label="Your Name">' +
+    '<label class="tts-label" for="ttsText">Comment</label>' +
+    '<textarea id="ttsText" maxlength="1000" placeholder="Write your comment…" aria-label="Comment"></textarea>' +
     '<input type="text" id="ttsHp" class="tts-hp" tabindex="-1" aria-hidden="true" placeholder="website">' +
-    '<button type="submit" id="ttsBtn">💬 Comment करें</button>' +
+    '<button type="submit" id="ttsBtn">💬 Comment</button>' +
     '<p class="tts-msg" id="ttsMsg" role="status"></p></form>' +
-    '<p style="color:#4b5563;font-size:13.5px;line-height:1.6">Login ki zaroorat nahi hai — naam likhkar seedha comment karo. Apna mobile number, OTP ya password comment me kabhi na likhein. Galat/spam comment admin hata dega.</p>';
+    '<p style="color:#4b5563;font-size:13.5px;line-height:1.6">लॉगिन आवश्यक नहीं है। मोबाइल नंबर, OTP या पासवर्ड न लिखें।</p>';
 
   var listEl = document.getElementById("ttsList");
   var msgEl = document.getElementById("ttsMsg");
@@ -73,7 +73,7 @@
   function render(rows) {
     var top = rows.filter(function (r) { return !r.parent_id; });
     if (!top.length) {
-      listEl.innerHTML = '<p class="tts-empty">Abhi tak koi comment nahi hai — pehla comment aap karo! 👇</p>';
+      listEl.innerHTML = '<p class="tts-empty">अभी कोई टिप्पणी नहीं है।</p>';
       return;
     }
     var replies = {};
@@ -94,7 +94,7 @@
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(render)
       .catch(function () {
-        listEl.innerHTML = '<p class="tts-empty">Comments abhi load nahi ho paaye. Page refresh karke phir dekho.</p>';
+        listEl.innerHTML = '<p class="tts-empty">टिप्पणियाँ लोड नहीं हो सकीं। पृष्ठ पुनः लोड करें।</p>';
       });
   }
   load();
@@ -111,18 +111,18 @@
     var hp = document.getElementById("ttsHp").value.trim();
     var btn = document.getElementById("ttsBtn");
     msgEl.style.color = "#b91c1c";
-    if (hp) { msgEl.textContent = "Comment nahi gaya. Dobara koshish karo."; return; }
-    if (name.length < 1 || name.length > 40) { msgEl.textContent = "Pehle apna naam likho (40 akshar tak)."; return; }
-    if (text.length < 1 || text.length > 1000) { msgEl.textContent = "Comment likho (1000 akshar tak)."; return; }
+    if (hp) { msgEl.textContent = "टिप्पणी नहीं भेजी जा सकी। पुनः प्रयास करें।"; return; }
+    if (name.length < 1 || name.length > 40) { msgEl.textContent = "कृपया अपना नाम लिखें।"; return; }
+    if (text.length < 1 || text.length > 1000) { msgEl.textContent = "कृपया टिप्पणी लिखें।"; return; }
     var links = (text.match(/https?:\/\/|www\./gi) || []).length;
-    if (links > 1) { msgEl.textContent = "Comment me zyada link nahi chalenge. Link hatakar phir bhejo."; return; }
+    if (links > 1) { msgEl.textContent = "टिप्पणी में एक से अधिक लिंक न डालें।"; return; }
     var last = 0;
     try { last = +localStorage.getItem("tts_last_comment") || 0; } catch (err) {}
     var wait = Math.ceil((30000 - (Date.now() - last)) / 1000);
-    if (last && wait > 0) { msgEl.textContent = "Thoda ruko — agla comment " + wait + " second baad kar sakte ho."; return; }
+    if (last && wait > 0) { msgEl.textContent = "कृपया " + wait + " सेकंड प्रतीक्षा करें।"; return; }
     btn.disabled = true;
     msgEl.style.color = "#374151";
-    msgEl.textContent = "Comment bhej raha hai…";
+    msgEl.textContent = "भेजा जा रहा है…";
     fetch(SUPABASE_URL + "/rest/v1/comments", {
       method: "POST",
       headers: headers({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
@@ -135,11 +135,11 @@
       } catch (err) {}
       document.getElementById("ttsText").value = "";
       msgEl.style.color = "#047857";
-      msgEl.textContent = "✅ Comment ho gaya! Neeche dikh raha hai.";
+      msgEl.textContent = "✅ टिप्पणी प्रकाशित हो गई।";
       return load();
     }).catch(function () {
       msgEl.style.color = "#b91c1c";
-      msgEl.textContent = "Comment nahi gaya — internet check karke dobara koshish karo.";
+      msgEl.textContent = "टिप्पणी नहीं भेजी जा सकी। पुनः प्रयास करें।";
     }).then(function () { btn.disabled = false; });
   });
 })();

@@ -1,9 +1,32 @@
 {
   "site": "The Technical Server — Sarkari Rojgar",
-  "last_updated": "2026-12-29",
+  "last_updated": "2026-12-30",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
+    {
+      "added_date": "2026-12-30",
+      "age": "18-37 years as on 01.01.2026 (relaxation Punjab Govt niyamon ke anusar).",
+      "apply_url": "https://www.pspcl.in/",
+      "category": "Punjab Govt / Power",
+      "fee": "All categories (SC/PwD chhodkar): Rs 1,416 (Rs 1,200 + 18% GST); SC / PwD: Rs 885 (Rs 750 + GST). Bank charges alag lag sakte hain.",
+      "id": "pspcl-clerk-2026",
+      "last_date": "2027-01-18",
+      "last_date_time": "Apply 29 Dec 2026 se 18 Jan 2027 tak; fee deposit ki aakhri date 23 Jan 2027",
+      "login_url": "https://www.pspcl.in/",
+      "notification_date": "2026-12-23",
+      "notification_no": "CRA 319/2026, dated 23.12.2026",
+      "notification_url": "https://www.pspcl.in/Otherlinks/CRA-319-2026/CRA%20319-26%20Clerk%20advertisement%2023.12.26%20(website).pdf",
+      "official_website": "https://www.pspcl.in/",
+      "organisation": "Punjab State Power Corporation Limited (PSPCL), Patiala",
+      "posts": 450,
+      "qualification": "Bachelor's Degree + 120 hours computer course (ya O Level / graduation me computer subject) + Matric tak Punjabi pass. Probation me English/Punjabi typing 30 wpm pass karna hoga.",
+      "region": "Punjab",
+      "selection": "450 Clerk posts (439 naye + 11 backlog, 159 women reserved). Minimum pay Rs 19,900 (3 saal probation). Apply sirf online pspcl.in par — Recruitment tab me 'Recruitment of Clerks against CRA 319/2026' link. Fee jama kiye bina application complete nahi mana jayega.",
+      "source": "pspcl.in",
+      "title": "PSPCL Clerk Recruitment 2026 — 450 Posts, Graduate, Last Date 18 Jan 2027",
+      "title_hi": "PSPCL क्लर्क भर्ती 2026 — 450 पद"
+    },
     {
       "added_date": "2026-12-29",
       "age": "Detailed advertisement me dekhein (jkssb.nic.in).",
@@ -1587,17 +1610,21 @@
       "title": "JKSSB Police Constable (Armed/IRP/SDRF) 2026 — Admit Card"
     },
     {
-      "exam_date": "2026-12-18",
+      "deadline_date": "2027-01-07",
+      "deadline_label": "PST Aakhri Din",
+      "exam_date": "2027-01-01",
       "id": "hssc-haryana-police-pmt-2026-admit",
       "instagram_post": "https://www.instagram.com/p/DhAoYrPCU5v/",
       "job_id": null,
       "login_url": "https://adv012026.hryssc.com/",
-      "note": "HSSC public notice 15 Dec 2026 (Advt. 01/2026, Cat. 01/02/03): 95,503 registration numbers provisionally shortlisted for PMT (Male GD 72,886 + Female GD 10,908 + Male GRP 11,709) against 5,500 constable posts. Provisional admit card download 16 Dec se adv012026.hryssc.com par (login). Male PMT schedule 18-24 Dec 2026, 4 batches/day (8 AM, 10 AM, 12 PM, 2 PM reporting); female/remaining schedule baad me hssc.gov.in par. Shortlisting provisional hai, court case ke final outcome par nirbhar.",
+      "note": "UPDATE 29 Dec 2026: HSSC ne Male Constable (GD) Cat 01 aur Male Constable (GRP) Cat 03 (Advt 01/2026) ke PMT qualified candidates ki list jaari kar di hai. PMT 18-28 Dec 2026 ko hua tha. Qualified candidates ka Physical Screening Test (PST) 1 Jan 2027 se 7 Jan 2027 tak registration number ranges ke hisaab se hoga — apni date Annexure-A me dekhein. Batch reporting: 1st 8 AM, 2nd 10 AM, 3rd 12 PM, 4th 2 PM (30 minute baad entry band). PST admit card adv012026.hryssc.com se download karein. Notice me qualified count aur PST venue print nahi hai, isliye yahan claim nahi. Female constable ki list is notice me nahi hai. Pehle ki jaankari: 15 Dec notice me 95,503 registration numbers PMT ke liye provisionally shortlisted the (Male GD 72,886 + Female GD 10,908 + Male GRP 11,709), kul 5,500 constable posts ke against.",
+      "notification_url": "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice",
       "official_url": "https://adv012026.hryssc.com/",
       "official_website": "https://hssc.gov.in/",
+      "result_url": "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Haryana Police Constable PMT 2026 — Provisional Admit Card"
+      "title": "Haryana Police Constable 2026 — PMT Result Jaari, PST 1 Jan 2027 Se"
     },
     {
       "exam_date": "2027-01-18",
@@ -2025,19 +2052,19 @@
       "title": "IBPS Clerk (CSA) XVI Mains — Call Letter, Vacancies Updated + Pre Scorecard"
     },
     {
+      "answer_key_url": "https://bseh.org.in/levelanswerkey26",
       "exam_date": "2026-12-26",
       "id": "htet-2026-admit",
       "instagram_post": null,
       "job_id": null,
       "login_url": "https://bseh.org.in/levelwise",
       "note": "Board of School Education Haryana (BSEH) ne HTET-2026 ki Draft Answer Key 27 Dec 2026 shaam ko jaari kar di hai — Level-1 PRT, Level-2 TGT aur Level-3 PGT, sabhi subjects. Exam 26-27 Dec 2026 ko hua tha. Kisi question/answer par objection hai to 28 se 30 Dec 2026 shaam 5:00 baje tak online objection karein; fee Rs 1,000 per question hai, objection sahi nikla to result ke 3 mahine ke andar fee wapas hogi. 30 Dec 5 PM ke baad koi objection nahi liya jayega. Answer key bseh.org.in par dekhein, objection official portal se hi karein. Ye draft/provisional key hai, final nahi. Admit card update: HTET-2026 admit card 19 Dec 2026 se download ho raha tha; exam Level-3 PGT 26 Dec, Level-2 TGT aur Level-1 PRT 27 Dec 2026 ko hua.",
+      "notification_url": "https://bseh.org.in/uploads/files/e704dda9f1901af44a713b3f79af9800.pdf",
       "official_url": "https://bseh.org.in/levelanswerkey26",
       "official_website": "https://bseh.org.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "HTET 2026 (Haryana TET) — Draft Answer Key Jaari, Objection 30 Dec 5 PM Tak",
-      "answer_key_url": "https://bseh.org.in/levelanswerkey26",
-      "notification_url": "https://bseh.org.in/uploads/files/e704dda9f1901af44a713b3f79af9800.pdf"
+      "title": "HTET 2026 (Haryana TET) — Draft Answer Key Jaari, Objection 30 Dec 5 PM Tak"
     },
     {
       "admit_card_date": "2026-12-11",
@@ -2098,19 +2125,22 @@
       "title": "UPSC Assistant Public Prosecutor Admit Card 2026 — 140 Posts, Exam 9 Jan 2027"
     },
     {
-      "exam_city_url": "https://rrb.indianrailways.gov.in/",
+      "admit_card_url": "https://rrb.digialm.com/EForms/configuredHtml/33126/96884/login.html",
+      "deadline_date": "2027-01-11",
+      "deadline_label": "CBT-1 Aakhri Din",
+      "exam_city_url": "https://rrb.digialm.com/EForms/configuredHtml/33126/96873/login.html",
       "exam_date": "2027-01-02",
       "id": "rrb-ntpc-undergraduate-2026-city-slip",
       "job_id": null,
       "login_url": "https://www.rrbapply.gov.in/",
-      "note": "Exam City Intimation link 25 Dec 2026 ko official RRB listing (CEN 07/2026) par jaari — apni exam date se 10 din pehle phase-wise live hoga, rrb.indianrailways.gov.in se check karein. CBT-1 tentative 2, 4, 5, 6, 7, 8, 9, 11 Jan 2027, kul 1,688 Undergraduate (10+2) posts. City slip admit card nahi hai — e-Call Letter exam date se 4 din pehle download hoga.",
+      "note": "UPDATE 29 Dec 2026: Official RRB portal par CEN 07/2026 ke liye 'Link for downloading E-Call Letter for CBT-1' jaari ho gaya hai (portal date 29-12-2026). E-Call Letter har candidate ki exam date se 4 din pehle khulta hai — 2 Jan walo ka pehle. CBT-1 tentative dates: 2, 4, 5, 6, 7, 8, 9, 11 Jan 2027, kul 1,688 Undergraduate (10+2) posts. Exam City intimation link exam se 10 din pehle live hota hai. Dhyaan dein: 30 Dec raat check me e-call login page (DigiALM) par 404 dikha — link official portal rrb.indianrailways.gov.in se hi kholein, thodi der baad phir try karein, kisi dusri site ko paisa na dein. City slip admit card nahi hai, printed e-call letter + original photo ID le jayein.",
       "notification_url": "https://rrb.indianrailways.gov.in/-/image/1796730171756Tentative_schedule_notice_for_CBT-1_under_CEN__07-2026__English_(1).pdf/examsDocuments",
       "official_url": "https://rrb.indianrailways.gov.in/",
       "official_website": "https://rrb.indianrailways.gov.in/",
       "source": "rrb.indianrailways.gov.in",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB NTPC Undergraduate (CEN 07/2026) — Exam City Intimation Slip, CBT-1 2 Jan Se"
+      "title": "RRB NTPC Undergraduate (CEN 07/2026) — Admit Card (E-Call Letter) Link Jaari, CBT-1 2 Jan Se"
     },
     {
       "admit_card_url": "https://ibpsreg.ibps.in/rrvunljun26/joecla_nov26/login.php?appid=a71bd986aac4e5fd76e48fcd32480228",
@@ -2162,6 +2192,8 @@
   ],
   "results": [
     {
+      "deadline_date": "2027-01-11",
+      "deadline_label": "Scorecard Last Date",
       "id": "rrb-technician-grade1-signal-cen02-2026-result",
       "instagram_post": null,
       "job_id": null,
@@ -2173,9 +2205,7 @@
       "result_date": "2026-12-28",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB Technician Grade-I Signal Result 2026 (CEN 02/2026) — DV Shortlist Out, Scorecard 11 Jan Tak",
-      "deadline_date": "2027-01-11",
-      "deadline_label": "Scorecard Last Date"
+      "title": "RRB Technician Grade-I Signal Result 2026 (CEN 02/2026) — DV Shortlist Out, Scorecard 11 Jan Tak"
     },
     {
       "id": "mp-police-asi-hc-computer-final-result-2026",
@@ -2191,6 +2221,8 @@
       "title": "MP Police ASI / Head Constable (Computer) Final Result 2026 — 89 Posts, Sab Allotted"
     },
     {
+      "deadline_date": "2027-01-19",
+      "deadline_label": "e-Dossier Last Date",
       "id": "dsssb-junior-assistant-stenographer-result-2026",
       "instagram_post": null,
       "job_id": null,
@@ -2201,9 +2233,7 @@
       "result_date": "2026-12-24",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "DSSSB Junior Assistant / LDC / Stenographer Skill Test Result 2026 — 3,050 Posts, e-Dossier 5-19 Jan 2027",
-      "deadline_date": "2027-01-19",
-      "deadline_label": "e-Dossier Last Date"
+      "title": "DSSSB Junior Assistant / LDC / Stenographer Skill Test Result 2026 — 3,050 Posts, e-Dossier 5-19 Jan 2027"
     },
     {
       "id": "uiic-ao-mains-result-2026",
@@ -2284,6 +2314,8 @@
       "title": "UPSSSC Sports Directorate Result 2026 — 1,192 Mains Ke Liye Shortlisted, 108 Posts"
     },
     {
+      "deadline_date": "2027-01-22",
+      "deadline_label": "Marks Check Last Date",
       "id": "ssc-cht-2025-paper2-marks-2026",
       "instagram_post": null,
       "job_id": null,
@@ -2294,9 +2326,7 @@
       "result_date": "2026-12-23",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "SSC Hindi Translator (CHT) 2025 Paper-II Marks Jaari — 22 Jan 2027 Tak Check Karein",
-      "deadline_date": "2027-01-22",
-      "deadline_label": "Marks Check Last Date"
+      "title": "SSC Hindi Translator (CHT) 2025 Paper-II Marks Jaari — 22 Jan 2027 Tak Check Karein"
     },
     {
       "id": "delhi-high-court-jja-restorer-mains-result-2026",
@@ -2347,6 +2377,8 @@
       "title": "MPPSC ADPO Written Result 2026 — 343 Shortlisted, 107 Posts"
     },
     {
+      "deadline_date": "2026-12-30",
+      "deadline_label": "DV Last Date",
       "exam_date": "2026-12-29",
       "id": "canara-bank-graduate-apprentice-dv-shortlist-2026",
       "instagram_post": null,
@@ -2357,9 +2389,7 @@
       "result_date": "2026-12-21",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec",
-      "deadline_date": "2026-12-30",
-      "deadline_label": "DV Last Date"
+      "title": "Canara Bank Graduate Apprentice 2026 — DV Shortlist Out, DV 29-30 Dec"
     },
     {
       "id": "upsssc-lekhpal-final-result-2026",
@@ -2444,6 +2474,8 @@
       "title": "RRC Northern Railway Apprentice 2026 — Merit List / Result"
     },
     {
+      "deadline_date": "2026-12-30",
+      "deadline_label": "Score Check Last Date",
       "id": "ibps-clerk-pre-2026-result",
       "job_id": "ibps-clerk-2026",
       "note": "Result Status of Online Preliminary Examination for CRP-CSA-XVI official ibps.in par 17 Dec 2026 ko jaari. UPDATE 24 Dec 2026: Prelims scores 23 Dec se 30 Dec 2026 tak official login se dekhe ja sakte hain, aur IBPS ne 23 Dec 2026 corrigendum se indicative vacancies update kar di hain (state/bank-wise list official Annexure-I me; kul total printed nahi). Mains exam 27 Dec 2026. Source: ibps.in first-hand verified 24 Dec 2026.",
@@ -2452,9 +2484,7 @@
       "official_website": "https://www.ibps.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "IBPS Clerk (CSA) XVI Pre Result 2026",
-      "deadline_date": "2026-12-30",
-      "deadline_label": "Score Check Last Date"
+      "title": "IBPS Clerk (CSA) XVI Pre Result 2026"
     },
     {
       "id": "kvs-nvs-final-result-2026",
@@ -2678,6 +2708,8 @@
       "title": "RPSC RAS Pre 2026 Result — 12,744 Qualified for Mains, Cut-off 70.69"
     },
     {
+      "deadline_date": "2027-01-13",
+      "deadline_label": "Skill Test Date",
       "id": "aiims-cre5-group3-2026-result",
       "instagram_post": null,
       "job_id": null,
@@ -2687,11 +2719,11 @@
       "official_website": "https://www.aiimsexams.ac.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027",
-      "deadline_date": "2027-01-13",
-      "deadline_label": "Skill Test Date"
+      "title": "AIIMS CRE-5 Group 3 Result 2026 — DEO/JAA/LDC/UDC, Skill Test 13 Jan 2027"
     },
     {
+      "deadline_date": "2027-01-19",
+      "deadline_label": "CBT-2 Date",
       "id": "rrb-je-cen-04-2026-cbt1-result",
       "instagram_post": null,
       "job_id": null,
@@ -2700,9 +2732,7 @@
       "official_website": "https://rrb.indianrailways.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027",
-      "deadline_date": "2027-01-19",
-      "deadline_label": "CBT-2 Date"
+      "title": "RRB JE CBT-1 Result 2026 (CEN 04/2026) — Zone-wise Out, CBT-2 19 Jan 2027"
     },
     {
       "id": "iaf-agniveervayu-intake-02-2027-phase1-result",
@@ -2773,6 +2803,8 @@
   ],
   "answer_keys": [
     {
+      "deadline_date": "2026-12-29",
+      "deadline_label": "Objection Last Date",
       "exam_date": "2026-12-14",
       "id": "ugc-net-dec-2026-answer-key",
       "job_id": null,
@@ -2784,11 +2816,11 @@
       "source": "ugcnet.nta.nic.in",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UGC NET December 2026 Provisional Answer Key — Challenge Aaj 29 Dec Raat 11:50 Tak",
-      "deadline_date": "2026-12-29",
-      "deadline_label": "Objection Last Date"
+      "title": "UGC NET December 2026 Provisional Answer Key — Challenge Aaj 29 Dec Raat 11:50 Tak"
     },
     {
+      "deadline_date": "2027-01-01",
+      "deadline_label": "Objection Last Date",
       "exam_date": "2026-12-23",
       "id": "up-tgt-2026-answer-key",
       "job_id": null,
@@ -2799,11 +2831,11 @@
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak",
-      "deadline_date": "2027-01-01",
-      "deadline_label": "Objection Last Date"
+      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak"
     },
     {
+      "deadline_date": "2026-12-30",
+      "deadline_label": "Key Dekhne Ki Last Date",
       "exam_date": "2026-12-20",
       "id": "upsssc-mains-answer-keys-dec-2026",
       "instagram_post": null,
@@ -2814,11 +2846,11 @@
       "official_website": "https://upsssc.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UPSSSC Mains Answer Key 2026 — 5 Exam Ki Provisional Key Jaari, Key 30 Dec Tak Dekh Sakte Hain",
-      "deadline_date": "2026-12-30",
-      "deadline_label": "Key Dekhne Ki Last Date"
+      "title": "UPSSSC Mains Answer Key 2026 — 5 Exam Ki Provisional Key Jaari, Key 30 Dec Tak Dekh Sakte Hain"
     },
     {
+      "deadline_date": "2026-12-25",
+      "deadline_label": "Objection Last Date",
       "exam_date": "2026-12-15",
       "id": "up-pgt-2026-answer-key",
       "job_id": null,
@@ -2829,11 +2861,11 @@
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak",
-      "deadline_date": "2026-12-25",
-      "deadline_label": "Objection Last Date"
+      "title": "UP PGT (Lecturer) 2026 — Provisional Answer Key, Objection 25 Dec Tak"
     },
     {
+      "deadline_date": "2026-12-09",
+      "deadline_label": "Objection Last Date",
       "exam_date": "2026-12-06",
       "id": "rpsc-ras-pre-2026-answer-key",
       "job_id": "rpsc-ras-2026",
@@ -2843,9 +2875,7 @@
       "official_website": "https://rpsc.rajasthan.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "RPSC RAS Pre 2026 — Model Answer Key",
-      "deadline_date": "2026-12-09",
-      "deadline_label": "Objection Last Date"
+      "title": "RPSC RAS Pre 2026 — Model Answer Key"
     },
     {
       "exam_date": "2026-12-20",
@@ -2860,17 +2890,17 @@
       "title": "UPSC EPFO APFC Answer Key 2026 — 80 Posts, Provisional Key Jaari"
     },
     {
-      "id": "mp-mspstet-2026-answer-key",
-      "job_id": null,
-      "title": "MP MSPSTET Answer Key 2026 — Objection AAJ 29 Dec Tak, In-Service Teachers",
       "exam_date": "2026-12-20",
-      "status": "released",
-      "status_hi": "जारी हो गया",
+      "id": "mp-mspstet-2026-answer-key",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
       "note": "Madhya Pradesh Primary and Middle School Teacher Eligibility Test (MSPSTET) December 2026 ki answer key par objection calling shuru hai — objection ki AAKHIRI DATE AAJ 29 Dec 2026 hai. Ye test primary/middle school ke in-service (sevarat) teachers ke liye hai, nayi direct bharti nahi hai. Official Chayan Portal (chayan.mponline.gov.in) par Application No. aur Date of Birth se login karke apni answer key/responses dekhein aur galat lage to aaj hi online objection submit karein. Official page par closing time aur objection fee public roop se nahi dikhi — login ke baad portal par dikhne wale instructions/fee dhyaan se padhein, aur aakhiri samay ka intezaar na karein.",
       "official_url": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
       "official_website": "https://esb.mp.gov.in/",
-      "login_url": "https://chayan.mponline.gov.in/PORTAL/Services/PMSTET/objection/ObjEntryForm.aspx",
-      "instagram_post": null
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "MP MSPSTET Answer Key 2026 — Objection AAJ 29 Dec Tak, In-Service Teachers"
     }
   ],
   "admissions": []

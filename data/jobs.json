@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Government Jobs",
-  "last_updated": "2026-12-30",
+  "last_updated": "2026-12-31",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -25,7 +25,9 @@
       "selection": "450 Clerk posts (439 naye + 11 backlog, 159 women reserved). Minimum pay Rs 19,900 (3 saal probation). Apply sirf online pspcl.in par — Recruitment tab me 'Recruitment of Clerks against CRA 319/2026' link. Fee jama kiye bina application complete nahi mana jayega.",
       "source": "pspcl.in",
       "title": "PSPCL Clerk Recruitment 2026 — 450 Posts, Graduate, Last Date 18 Jan 2027",
-      "title_hi": "PSPCL क्लर्क भर्ती 2026 — 450 पद"
+      "title_hi": "PSPCL क्लर्क भर्ती 2026 — 450 पद",
+      "trending": true,
+      "trending_score": 20
     },
     {
       "added_date": "2026-12-29",
@@ -96,7 +98,9 @@
       "selection": "Written exam (300 marks, 150 objective questions) + Document verification + PST / PET",
       "source": "uppbpb.gov.in",
       "title": "UP Police Constable 2026-27",
-      "title_hi": "यूपी पुलिस कांस्टेबल 2026-27"
+      "title_hi": "यूपी पुलिस कांस्टेबल 2026-27",
+      "trending": true,
+      "trending_score": 30
     },
     {
       "added_date": "2026-12-06",
@@ -217,7 +221,9 @@
       "selection": "Written exam + PET / PST + Document verification",
       "source": "uppbpb.gov.in",
       "title": "UP Police Sub-Inspector (SI) 2026",
-      "title_hi": "यूपी पुलिस सब-इंस्पेक्टर 2026"
+      "title_hi": "यूपी पुलिस सब-इंस्पेक्टर 2026",
+      "trending": true,
+      "trending_score": 25
     },
     {
       "added_date": "2026-12-06",
@@ -336,7 +342,9 @@
       "selection": "Prelims + Mains + Interview",
       "source": "bpsc.bihar.gov.in",
       "title": "BPSC Assistant Education Development Officer (AEDO) 2026",
-      "title_hi": "बीपीएससी सहायक शिक्षा विकास अधिकारी 2026"
+      "title_hi": "बीपीएससी सहायक शिक्षा विकास अधिकारी 2026",
+      "trending": true,
+      "trending_score": 10
     },
     {
       "added_date": "2026-12-06",
@@ -1464,7 +1472,9 @@
       "selection": "Uttarakhand Combined State Junior Engineer Service Exam-2026. Kul 289 vacant posts, branches Civil, Electrical, Mechanical, Agriculture aur Information Technology. Apply sirf online psc.uk.gov.in par. Short notification PDF: https://psc.uk.gov.in/public/uploads/recruitment/1261483955.pdf",
       "source": "psc.uk.gov.in",
       "title": "UKPSC Junior Engineer Recruitment 2026 — 289 Posts, Diploma Pass, Last Date 19 Jan 2027",
-      "title_hi": "UKPSC जूनियर इंजीनियर भर्ती 2026 — 289 पद"
+      "title_hi": "UKPSC जूनियर इंजीनियर भर्ती 2026 — 289 पद",
+      "trending": true,
+      "trending_score": 20
     }
   ],
   "admit_cards": [
@@ -1480,7 +1490,9 @@
       "official_website": "https://jkssb.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "JKSSB Constable (Telecommunication) 2026 — Exam 31 Dec, Admit Card Update"
+      "title": "JKSSB Constable (Telecommunication) 2026 — Exam 31 Dec, Admit Card Update",
+      "trending": true,
+      "trending_score": 25
     },
     {
       "admit_card_date": "2026-12-25",
@@ -1647,7 +1659,9 @@
       "result_url": "https://hssc.gov.in/file/ac1f23cd-a1e2-1e66-81a2-c259a107003b/publicNotice",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Haryana Police Constable 2026 — PMT Result Jaari, PST 1 Jan 2027 Se"
+      "title": "Haryana Police Constable 2026 — PMT Result Jaari, PST 1 Jan 2027 Se",
+      "trending": true,
+      "trending_score": 30
     },
     {
       "exam_date": "2027-01-18",
@@ -2870,7 +2884,9 @@
       "notification_url": "https://rrb.indianrailways.gov.in/-/image/1798546534431Result_and_Cut_Off_Marks_for_ALP_CBT_1_Under_CEN_01_2026.pdf/examsDocuments",
       "result_url": "https://rrb.indianrailways.gov.in/-/image/1798546534431Result_and_Cut_Off_Marks_for_ALP_CBT_1_Under_CEN_01_2026.pdf/examsDocuments",
       "login_url": "https://rrb.indianrailways.gov.in/",
-      "source": "rrb.indianrailways.gov.in"
+      "source": "rrb.indianrailways.gov.in",
+      "trending": true,
+      "trending_score": 35
     },
     {
       "id": "bsf-asi-steno-result-2026",
@@ -2885,7 +2901,9 @@
       "official_website": "https://bsf.mha.gov.in/",
       "notification_url": "https://d3t79nicn48uzj.cloudfront.net/bsf/custom/1798462643.pdf",
       "result_url": "https://d3t79nicn48uzj.cloudfront.net/bsf/custom/1798462643.pdf",
-      "source": "bsf.mha.gov.in"
+      "source": "bsf.mha.gov.in",
+      "trending": true,
+      "trending_score": 20
     },
     {
       "id": "rrb-technician-grade3-cen02-2026-result",
@@ -2901,7 +2919,9 @@
       "notification_url": "https://rrb.indianrailways.gov.in/-/image/1798622657014Publishing_Tech_3_numbers.pdf/examsDocuments",
       "result_url": "https://rrb.indianrailways.gov.in/",
       "login_url": "https://rrb.indianrailways.gov.in/",
-      "source": "rrb.indianrailways.gov.in"
+      "source": "rrb.indianrailways.gov.in",
+      "trending": true,
+      "trending_score": 40
     },
     {
       "id": "mpesb-subedar-asi-result-2026",
@@ -2916,7 +2936,9 @@
       "official_website": "https://esb.mp.gov.in/",
       "result_url": "https://esb.mp.gov.in/results/RESULT_26/Subedar_Steno_ASI_RES26/default_Results.asp",
       "login_url": "https://esb.mp.gov.in/results/RESULT_26/Subedar_Steno_ASI_RES26/default_Results.asp",
-      "source": "esb.mp.gov.in"
+      "source": "esb.mp.gov.in",
+      "trending": true,
+      "trending_score": 40
     }
   ],
   "answer_keys": [
@@ -2949,7 +2971,9 @@
       "official_website": "https://upessc.up.gov.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak"
+      "title": "UP TGT 2026 Answer Key — 17,735 Posts, Objection 1 Jan 2027 Tak",
+      "trending": true,
+      "trending_score": 15
     },
     {
       "deadline_date": "2026-12-30",

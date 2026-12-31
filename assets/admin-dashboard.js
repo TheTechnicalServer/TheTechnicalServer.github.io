@@ -124,9 +124,9 @@
     if (SP.ok && SP.isAdmin) {
       h += '<div class="okbox">✅ <b>SelfPrint admin login ho gaya</b> (' + esc(SP.email) + ") — dukaan info, order, payment, notification, password reset sab chalega.</div>";
     } else if (SP.ok) {
-      h += '<div class="warnbox">⚠️ <b>SelfPrint login ho gaya lekin ye account admin nahi hai</b> — sab dukaanon ki jaankari nahi dikhegi. Isi email ki dukaan par database me <b>is_admin</b> on karwana hai.</div>';
+      h += '<div class="warnbox">⚠️ <b>SelfPrint login ho gaya lekin ye account admin nahi hai</b> — sab dukaanon ki jaankari nahi dikhegi. Admin email thetechnicalserver@gmail.com se login karo.</div>';
     } else {
-      h += '<div class="warnbox">⚠️ <b>SelfPrint login nahi hua:</b> ' + esc(SP.err) + " — pehle SelfPrint par <b>isi email aur isi password</b> se dukaan account banao (signup), phir admin on karwao. Tab tak SelfPrint wale section khaali rahenge.</div>";
+      h += '<div class="warnbox">⚠️ <b>SelfPrint login nahi hua:</b> ' + esc(SP.err) + " — pehle SelfPrint par <b>isi email aur isi password</b> se dukaan account banao (signup), tab tak SelfPrint wale section khaali rahenge.</div>";
     }
     return h;
   }
@@ -134,7 +134,7 @@
   function openApp() {
     var checkAdmin = SP.ok
       ? api(SP, "/rest/v1/shops?owner_id=eq." + encodeURIComponent(SP.uid) + "&select=id,is_admin")
-          .then(function (rows) { SP.isAdmin = !!(rows && rows[0] && rows[0].is_admin); })
+          .then(function (rows) { SP.isAdmin = (SP.email || "").toLowerCase() === "thetechnicalserver@gmail.com" || !!(rows && rows[0] && rows[0].is_admin); })
           .catch(function () { SP.isAdmin = false; })
       : Promise.resolve();
     return checkAdmin.then(function () {
@@ -678,8 +678,8 @@
     $("settingsBox").innerHTML =
       "<p><b>Ek hi admin:</b> yehi page sab kaam ke liye hai — blog comments, AI Photo Enhance, SelfPrint dukaan/order/payment/notification/password reset. Multiple admin page ya login nahi.</p>" +
       "<p><b>Blog admin:</b> " + (BLOG.ok ? "✅ login hai (" + esc(BLOG.email) + ")" : "❌ login nahi — " + esc(BLOG.err)) + "</p>" +
-      "<p><b>SelfPrint admin:</b> " + (SP.ok ? (SP.isAdmin ? "✅ admin login hai (" + esc(SP.email) + ")" : "⚠️ login hai lekin admin nahi (" + esc(SP.email) + ") — is_admin on karwana hai") : "❌ login nahi — " + esc(SP.err)) + "</p>" +
-      "<p><b>Ek email/password dono jagah:</b> blog admin wala hi email/password SelfPrint par bhi rakho. SelfPrint par usi email/password se dukaan signup karo, phir us dukaan par <b>is_admin</b> on karwao — uske baad ek hi login se sab chalega.</p>" +
+      "<p><b>SelfPrint admin:</b> " + (SP.ok ? (SP.isAdmin ? "✅ admin login hai (" + esc(SP.email) + ")" : "⚠️ login hai lekin admin nahi (" + esc(SP.email) + ") — admin email se login karo") : "❌ login nahi — " + esc(SP.err)) + "</p>" +
+      "<p><b>Ek email/password dono jagah:</b> blog admin wala hi email/password SelfPrint par bhi rakho. SelfPrint par usi email/password se account rakho — admin email se login karte hi sab chalega, alag se kuch on nahi karwana.</p>" +
       "<p><b>Suraksha:</b> password kahin save nahi hota, refresh par logout, 15 minute inactive par logout, purana password kahin nahi dikhta, service key website me nahi hai.</p>" +
       '<p><a class="btn ghost" href="../zdmin/">Purana blog admin (/zdmin/)</a> ' +
       '<a class="btn ghost" href="../selfprint/admin.html">Purana SelfPrint admin</a></p>';

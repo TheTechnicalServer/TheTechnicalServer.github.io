@@ -13,6 +13,9 @@
   var idleTimer = null, IDLE_MS = 15 * 60 * 1000;
 
   function $(id) { return document.getElementById(id); }
+  /* Login se pehle sirf login page — dashboard poori tarah chhupa rahe */
+  $("app").hidden = true; $("app").style.display = "none";
+  $("loginWrap").hidden = false; $("loginWrap").style.display = "";
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -79,7 +82,8 @@
   function logout(msg) {
     BLOG.token = ""; SP.token = ""; BLOG.ok = SP.ok = false;
     clearTimeout(idleTimer);
-    $("app").hidden = true; $("loginWrap").hidden = false;
+    $("app").hidden = true; $("app").style.display = "none";
+    $("loginWrap").hidden = false; $("loginWrap").style.display = "";
     if (msg) { $("loginMsg").style.color = "#b91c1c"; $("loginMsg").textContent = msg; }
   }
   $("logoutBtn").onclick = function () { logout("Logout ho gaya."); };
@@ -107,6 +111,8 @@
       .then(function () {
         $("loginPassword").value = "";
         if (!BLOG.ok && !SP.ok) {
+          $("app").hidden = true; $("app").style.display = "none";
+          $("loginWrap").hidden = false; $("loginWrap").style.display = "";
           $("loginMsg").style.color = "#b91c1c";
           $("loginMsg").textContent = "Login nahi hua. Blog: " + BLOG.err + " · SelfPrint: " + SP.err;
           return;
@@ -138,7 +144,9 @@
           .catch(function () { SP.isAdmin = false; })
       : Promise.resolve();
     return checkAdmin.then(function () {
-      $("loginWrap").hidden = true; $("app").hidden = false;
+      $("loginWrap").hidden = true; $("loginWrap").style.display = "none";
+      $("app").hidden = false; $("app").style.display = "";
+      window.scrollTo(0, 0);
       $("whoEmail").textContent = BLOG.email || SP.email;
       addEyeIcons();
       armIdle();

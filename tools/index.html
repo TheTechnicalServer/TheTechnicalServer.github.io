@@ -685,6 +685,26 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const ENH_DEFAULTS={enabled:true,brightness:0.88,colour:1.28,contrast:1.08,sharpness:1.05,denoise:0.18,upscale:1.6};
 const ENH_RANGES={brightness:[0.7,1.1],colour:[1,1.6],contrast:[0.9,1.3],sharpness:[0,2],denoise:[0,0.5],upscale:[1,2]};
 let enhConfig={...ENH_DEFAULTS},enhLastCheck=0,enhChecking=null;
+/* ---------- AI Model update: admin naya model live kare to chup-chaap lag jaye ----------
+   Setting se alag asli model (AI Background Removal). User ko update ka koi
+   message nahi. Naya model galat/load-fail ho to purana default model chalega. */
+const MODEL_DEFAULT={enabled:true,model_id:"Xenova/modnet",model_version:"default",model_url:"https://huggingface.co/Xenova/modnet"};
+let modelConfig={...MODEL_DEFAULT};
+function modelCleanId(raw){
+  let s=String(raw||"").trim();
+  const m=s.match(/huggingface\.co\/([A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*)/);
+  if(m)s=m[1];
+  s=s.replace(/^\/+|\/+$/g,"");
+  if(!/^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)?$/.test(s)||s.includes(".."))return "";
+  return s.slice(0,140);
+}
+function modelValidate(raw){
+  if(!raw||typeof raw!=="object"||raw.enabled===false)return{...MODEL_DEFAULT};
+  const id=modelCleanId(raw.model_id)||modelCleanId(raw.model_url);
+  if(!id)return{...MODEL_DEFAULT};
+  const url=/^https:\/\//i.test(String(raw.model_url||""))?String(raw.model_url).slice(0,300):"";
+  return{enabled:true,model_id:id,model_version:String(raw.model_version||"1").slice(0,40),model_url:url};
+}
 function enhValidate(raw){
   if(!raw||typeof raw!=="object"||raw.enabled===false)return{...ENH_DEFAULTS};
   const out={enabled:true};
@@ -701,10 +721,13 @@ async function enhCheck(force){
   enhLastCheck=now;
   enhChecking=(async()=>{
     try{
-      const r=await fetch("https://xuloynfnznxfmcelvnek.supabase.co/rest/v1/tool_settings_published?key=eq.ai_photo_enhance&select=config",
+      const r=await fetch("https://xuloynfnznxfmcelvnek.supabase.co/rest/v1/tool_settings_published?key=in.(ai_photo_enhance,ai_model)&select=key,config",
         {headers:{apikey:"sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9",Authorization:"Bearer sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9"},cache:"no-store"});
       if(r.ok){const rows=await r.json();
-        if(rows&&rows.length)enhConfig=enhValidate(rows[0].config);}
+        if(rows&&rows.length)for(const row of rows){
+          if(row.key==="ai_photo_enhance")enhConfig=enhValidate(row.config);
+          else if(row.key==="ai_model")modelConfig=modelValidate(row.config);
+        }}
     }catch(e){/* chup-chaap default setting */}
     enhChecking=null;
     return enhConfig;
@@ -924,7 +947,7 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
 /* ---------- auto-update: naya version mile to banner, reload sirf user ke dabane par ---------- */
-const APP_VERSION="v20261231a";
+const APP_VERSION="v20261231b";
 let swReg=null,updateReady=false;
 function showUpdateBanner(){$("updateBanner").style.display="";}
 async function checkForUpdate(manual){
@@ -2298,9 +2321,12 @@ $("collageGo").onclick=async()=>{
    Ab pinned @huggingface/transformers@4.3.2 (dist file) +
    "image-segmentation" pipeline; output [{mask}] aata hai, mask alpha
    banta hai. Version pin hai taaki CDN badalne se phir na toote. */
-let bgPipePromise=null;
+let bgPipePromise=null,bgPipeModelId="";
 async function getBgPipe(progressEl,infoEl){
-  if(bgPipePromise)return bgPipePromise;
+  await enhCheck(false); /* naya model live ho to chup-chaap wahi use ho */
+  const wantedModel=modelConfig.model_id||MODEL_DEFAULT.model_id;
+  if(bgPipePromise&&bgPipeModelId===wantedModel)return bgPipePromise;
+  bgPipeModelId=wantedModel;
   bgPipePromise=(async()=>{
     const T=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js");
     if(T.env){
@@ -2320,11 +2346,14 @@ async function getBgPipe(progressEl,infoEl){
       }};
     // WASM pinned: MODNet WebGPU masks reported blotchy/holed; WASM is clean.
     const attempts=[{device:"wasm",dtype:"q8"},{device:"wasm",dtype:"fp32"}];
+    /* Pehle admin wala naya model, fail ho to purana default — user ko
+       update/error ka message nahi, kaam chup-chaap ho jata hai. */
+    const modelIds=wantedModel===MODEL_DEFAULT.model_id?[wantedModel]:[wantedModel,MODEL_DEFAULT.model_id];
     let lastErr=null;
-    for(const opt of attempts){
+    for(const modelId of modelIds)for(const opt of attempts){
       try{
         const pipe=await Promise.race([
-          T.pipeline("image-segmentation","Xenova/modnet",
+          T.pipeline("image-segmentation",modelId,
             {...opt,progress_callback:onProgress}),
           new Promise((_,rej)=>setTimeout(()=>rej(new Error(
             "AI मॉडल लोड में बहुत समय लग रहा है — इंटरनेट धीमा हो सकता है, Wi-Fi पर फिर कोशिश करें।")),180000))

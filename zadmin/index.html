@@ -107,7 +107,8 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   <nav id="sideNav">
     <button data-sec="overview" class="active">📊 Overview</button>
     <button data-sec="comments">💬 Blog Comments</button>
-    <button data-sec="enhance">✨ AI Photo Enhance</button>
+    <button data-sec="model">🤖 AI Model Update</button>
+    <button data-sec="enhance">✨ AI Photo Enhance Setting</button>
     <button data-sec="shops">🏪 Dukaan User Info</button>
     <button data-sec="orders">📋 Orders</button>
     <button data-sec="payments">💰 Payments</button>
@@ -143,6 +144,25 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
       <input type="search" id="commentSearch" placeholder="🔎 Naam, comment ya page se khojo">
       <p class="small" id="commentCount" style="margin:12px 0"></p>
       <div id="commentList"></div>
+    </div>
+  </section>
+
+  <section data-panel="model" hidden>
+    <div class="panel"><h2>🤖 AI Model Update</h2>
+      <p class="small">Ye <b>asli AI model</b> badalne ki jagah hai (slider wali setting se alag). Naya model live karte hi Student Tools ke AI Background Removal me apne aap naya model chalega — user ko update ka koi message nahi jayega. Naya model load na ho to purana default model (Xenova/modnet) apne aap chal jayega, site nahi tootegi.</p>
+      <div id="modelLiveBox" class="okbox">⏳ Live model check ho raha hai…</div>
+      <p id="modelStatus" role="status" style="font-weight:800;line-height:1.6"></p>
+      <label for="modelId">Model naam / ID (Hugging Face wala)</label>
+      <input id="modelId" maxlength="140" placeholder="jaise Xenova/modnet">
+      <label for="modelVersion">Model version (apni pehchan ke liye)</label>
+      <input id="modelVersion" maxlength="40" placeholder="jaise 1.0 ya 2026-12">
+      <label for="modelUrl">Model page ka link (chaaho to, Hugging Face wala)</label>
+      <input id="modelUrl" maxlength="300" placeholder="jaise https://huggingface.co/Xenova/modnet">
+      <label class="checkrow"><input type="checkbox" id="modelEnabled" checked> Naya model chalu rakho (band karne par purana default model chalega)</label>
+      <p><button class="btn ghost" id="modelDraftBtn">💾 Draft save karo</button>
+      <button class="btn" id="modelLiveBtn">🚀 Ek click me naya model live karo</button>
+      <button class="btn ghost" id="modelResetBtn">↩️ Purana default model (Xenova/modnet) bharo</button></p>
+      <p class="small">Dhyan do: model wahi chalega jo browser me chalne wala ho (transformers.js / ONNX image-segmentation type, jaise Xenova/modnet). Galat model live ho jaye to bhi user ko error nahi dikhega — purana model chal jayega, phir yahan se sahi model live kar do.</p>
     </div>
   </section>
 
@@ -237,6 +257,6 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   </section>
 </main>
 </div>
-<script src="../assets/zadmin.js?v=b6ef8a6bf6" defer></script>
+<script src="../assets/zadmin.js?v=38fdbc353a" defer></script>
 </body>
 </html>

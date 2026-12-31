@@ -119,7 +119,7 @@
   function statusHtml() {
     var h = "";
     h += BLOG.ok
-      ? '<div class="okbox">✅ <b>Blog admin login ho gaya</b> (' + esc(BLOG.email) + ") — comments aur AI Photo Enhance setting chalegi.</div>"
+      ? '<div class="okbox">✅ <b>Blog admin login ho gaya</b> (' + esc(BLOG.email) + ") — comments, AI Model Update aur AI Photo Enhance setting chalegi.</div>"
       : '<div class="warnbox">⚠️ <b>Blog admin login nahi hua:</b> ' + esc(BLOG.err) + " — blog comments/AI setting nahi chalegi. Wahi email/password rakho jo blog admin ka hai.</div>";
     if (SP.ok && SP.isAdmin) {
       h += '<div class="okbox">✅ <b>SelfPrint admin login ho gaya</b> (' + esc(SP.email) + ") — dukaan info, order, payment, notification, password reset sab chalega.</div>";
@@ -150,8 +150,8 @@
     $("statusBox").innerHTML = statusHtml();
     renderSettings();
     var jobs = [];
-    if (BLOG.ok) { jobs.push(loadComments()); checkEnhance(); }
-    else { comments = []; renderComments(); }
+    if (BLOG.ok) { jobs.push(loadComments()); checkEnhance(); checkModel(); }
+    else { comments = []; renderComments(); checkModel(); }
     if (SP.ok) {
       jobs.push(Promise.all([
         api(SP, "/rest/v1/shops?select=*&order=created_at.desc&limit=1000").catch(function () { return []; }),
@@ -342,6 +342,128 @@
       .then(function () { return enhUpsert("tool_settings_published", config, nextVersion); })
       .then(function () { return checkEnhance("✅ Live ho gaya (version " + nextVersion + ") — kisi ko update ka message nahi jayega."); })
       .catch(function () { enhButtons(false); enhStatus("❌ Live nahi hua — phir try karo.", "#b91c1c"); });
+  };
+
+
+  /* ---------- AI Model Update (blog project, key=ai_model) ----------
+     Slider setting se bilkul alag: ye asli AI model (BG removal) badalta hai.
+     Draft + ek click live; website silent check karke naya model use karti
+     hai, load fail ho to purana default model. User ko prompt kabhi nahi. */
+  var MODEL_DEFAULT = { enabled: true, model_id: "Xenova/modnet", model_version: "default", model_url: "https://huggingface.co/Xenova/modnet" };
+  var modelPublished = null, modelDraft = null, modelReady = false;
+  function modelStatus(msg, color) { var el = $("modelStatus"); if (el) { el.textContent = msg; el.style.color = color || "#374151"; } }
+  function modelCleanId(raw) {
+    var s = String(raw || "").trim();
+    var m = s.match(/huggingface\.co\/([A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*)/);
+    if (m) s = m[1];
+    s = s.replace(/^\/+|\/+$/g, "");
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)?$/.test(s) || s.indexOf("..") >= 0) return "";
+    return s.slice(0, 140);
+  }
+  function modelConfigFromForm() {
+    var id = modelCleanId($("modelId").value) || modelCleanId($("modelUrl").value);
+    if (!id) return null;
+    var url = String($("modelUrl").value || "").trim();
+    if (url && !/^https:\/\//i.test(url)) url = "";
+    return {
+      enabled: !!$("modelEnabled").checked,
+      model_id: id,
+      model_version: String($("modelVersion").value || "").trim().slice(0, 40) || "1",
+      model_url: url.slice(0, 300)
+    };
+  }
+  function modelFillForm(c) {
+    c = c || MODEL_DEFAULT;
+    $("modelId").value = c.model_id || MODEL_DEFAULT.model_id;
+    $("modelVersion").value = c.model_version || "";
+    $("modelUrl").value = c.model_url || "";
+    $("modelEnabled").checked = c.enabled !== false;
+  }
+  function modelSame(a, b) {
+    if (!a || !b) return false;
+    return a.model_id === b.model_id && String(a.model_version || "") === String(b.model_version || "") &&
+      (a.enabled !== false) === (b.enabled !== false);
+  }
+  function modelRow(table) {
+    return api(BLOG, "/rest/v1/" + table + "?key=eq.ai_model&select=key,config,version,updated_at")
+      .then(function (rows) { return rows && rows.length ? rows[0] : null; });
+  }
+  function modelUpsert(table, config, version) {
+    return api(BLOG, "/rest/v1/" + table + "?on_conflict=key", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=representation" },
+      body: JSON.stringify({ key: "ai_model", config: config, version: version, updated_at: new Date().toISOString() })
+    }).then(function (rows) { return rows && rows.length ? rows[0] : null; });
+  }
+  function modelButtons(disabled) {
+    ["modelDraftBtn", "modelLiveBtn"].forEach(function (id) { var b = $(id); if (b) b.disabled = disabled || !modelReady; });
+  }
+  function modelLiveBox() {
+    var box = $("modelLiveBox"); if (!box) return;
+    if (!BLOG.ok) { box.className = "warnbox"; box.innerHTML = "⚠️ Blog login nahi hai — AI Model Update nahi chalega."; return; }
+    var live = modelPublished ? modelPublished.config : null;
+    var h = live
+      ? "✅ <b>Abhi live model:</b> " + esc(live.model_id || "-") + " · version " + esc(live.model_version || "-") +
+        " · live version " + esc(modelPublished.version) + " · last update " + esc(fmtDate(modelPublished.updated_at)) +
+        (live.enabled === false ? " · <b>band hai</b> (purana default model chal raha hai)" : "")
+      : "✅ <b>Abhi live model:</b> Xenova/modnet (website ka purana default) — abhi tak koi naya model live nahi kiya gaya.";
+    if (modelDraft && (!modelPublished || !modelSame(modelDraft.config, modelPublished.config))) {
+      h += "<br>🆕 <b>Draft me naya model taiyaar hai:</b> " + esc(modelDraft.config.model_id || "-") +
+        " · version " + esc(modelDraft.config.model_version || "-") + " — live karne ke liye ek click karo.";
+    }
+    box.className = "okbox"; box.innerHTML = h;
+  }
+  function checkModel(successMsg) {
+    if (!BLOG.ok) { modelReady = false; modelButtons(true); modelLiveBox(); modelStatus("⚠️ Blog login nahi hai — AI Model Update nahi chalega.", "#b91c1c"); return; }
+    modelStatus("⏳ Model check ho raha hai…");
+    Promise.all([modelRow("tool_settings_draft"), modelRow("tool_settings_published")])
+      .then(function (res) {
+        modelDraft = res[0]; modelPublished = res[1]; modelReady = true;
+        modelFillForm(modelDraft ? modelDraft.config : (modelPublished ? modelPublished.config : MODEL_DEFAULT));
+        modelButtons(false); modelLiveBox();
+        if (successMsg) { modelStatus(successMsg, "#047857"); return; }
+        if (modelDraft && (!modelPublished || !modelSame(modelDraft.config, modelPublished.config))) {
+          modelStatus("🆕 Naya model draft me taiyaar hai — live karne ke liye ek click karo.", "#b45309");
+        } else {
+          modelStatus("✅ Sab live hai, koi naya model draft me nahi hai.", "#047857");
+        }
+      })
+      .catch(function () {
+        modelReady = false; modelButtons(true);
+        modelStatus("⚠️ Model check nahi ho paya — thodi der me Refresh karke dekho.", "#b91c1c");
+      });
+  }
+  ["modelId", "modelVersion", "modelUrl", "modelEnabled"].forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener("input", function () {
+      if (modelReady) modelStatus("✏️ Model badla hai — Draft save karo, ya seedha ek click me live karo.", "#b45309");
+    });
+  });
+  $("modelResetBtn").onclick = function () {
+    modelFillForm(MODEL_DEFAULT);
+    modelStatus("↩️ Purana default model bhar diya hai — live karne ke liye ek click karo.", "#b45309");
+  };
+  $("modelDraftBtn").onclick = function () {
+    if (!modelReady) return;
+    var config = modelConfigFromForm();
+    if (!config) { modelStatus("❌ Model naam/ID sahi likho, jaise Xenova/modnet", "#b91c1c"); return; }
+    modelButtons(true); modelStatus("⏳ Draft save ho raha hai…");
+    var version = modelDraft ? modelDraft.version : (modelPublished ? modelPublished.version : 1);
+    modelUpsert("tool_settings_draft", config, version)
+      .then(function () { return checkModel("💾 Draft save ho gaya — abhi sabke liye live nahi hai."); })
+      .catch(function () { modelButtons(false); modelStatus("❌ Draft save nahi hua — phir try karo.", "#b91c1c"); });
+  };
+  $("modelLiveBtn").onclick = function () {
+    if (!modelReady) return;
+    var config = modelConfigFromForm();
+    if (!config) { modelStatus("❌ Model naam/ID sahi likho, jaise Xenova/modnet", "#b91c1c"); return; }
+    modelButtons(true); modelStatus("⏳ Naya model sabke liye live ho raha hai…");
+    var draftVersion = modelDraft ? modelDraft.version : (modelPublished ? modelPublished.version : 1);
+    var nextVersion = (modelPublished ? modelPublished.version : 0) + 1;
+    modelUpsert("tool_settings_draft", config, draftVersion)
+      .then(function () { return modelUpsert("tool_settings_published", config, nextVersion); })
+      .then(function () { return checkModel("✅ Naya model live ho gaya (version " + nextVersion + ") — user ko update ka message nahi jayega, naya model apne aap chalega."); })
+      .catch(function () { modelButtons(false); modelStatus("❌ Live nahi hua — phir try karo.", "#b91c1c"); });
   };
 
   /* ---------- SelfPrint helpers ---------- */

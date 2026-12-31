@@ -3,7 +3,7 @@
 <meta name="google-adsense-account" content="ca-pub-5562782321944165">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5562782321944165" crossorigin="anonymous"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6SNKrKFncfqKwTtxUDQsFdfbN9WkTwTlB1l2tBFXsFU=' https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in; worker-src 'self' blob:; child-src 'self' blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-6SNKrKFncfqKwTtxUDQsFdfbN9WkTwTlB1l2tBFXsFU=' https://pagead2.googlesyndication.com https://cdn.jsdelivr.net https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' blob: data: https://xuloynfnznxfmcelvnek.supabase.co https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.google.co.in; worker-src 'self' blob:; child-src 'self' blob: https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Tools PRO — Photo, Signature &amp; PDF Studio | The Technical Server</title>
 <meta name="description" content="Free Student Tools PRO: AI background remove, photo crop/compress fix size KB, signature editor, passport photo sheet A4 print, PDF compress/merge/split. Sab kuchh phone me hi hota hai, file upload nahi hoti.">
@@ -679,6 +679,40 @@ canvas.corner{max-width:100%;width:100%;border:2px solid #9ca3af;border-radius:1
 "use strict";
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* ---------- AI Photo Enhance setting: admin live kare to chup-chaap lag jaye ----------
+   User ko update ka koi banner/prompt/message nahi. Kuch bhi fail ho to purani
+   default setting hi chalti hai. Publishable key public hai, suraksha Supabase RLS. */
+const ENH_DEFAULTS={enabled:true,brightness:0.88,colour:1.28,contrast:1.08,sharpness:1.05,denoise:0.18,upscale:1.6};
+const ENH_RANGES={brightness:[0.7,1.1],colour:[1,1.6],contrast:[0.9,1.3],sharpness:[0,2],denoise:[0,0.5],upscale:[1,2]};
+let enhConfig={...ENH_DEFAULTS},enhLastCheck=0,enhChecking=null;
+function enhValidate(raw){
+  if(!raw||typeof raw!=="object"||raw.enabled===false)return{...ENH_DEFAULTS};
+  const out={enabled:true};
+  for(const k in ENH_RANGES){
+    const v=Number(raw[k]);
+    out[k]=isFinite(v)?clamp(v,ENH_RANGES[k][0],ENH_RANGES[k][1]):ENH_DEFAULTS[k];
+  }
+  return out;
+}
+async function enhCheck(force){
+  const now=Date.now();
+  if(!force&&now-enhLastCheck<60000)return enhConfig;
+  if(enhChecking)return enhChecking;
+  enhLastCheck=now;
+  enhChecking=(async()=>{
+    try{
+      const r=await fetch("https://xuloynfnznxfmcelvnek.supabase.co/rest/v1/tool_settings_published?key=eq.ai_photo_enhance&select=config",
+        {headers:{apikey:"sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9",Authorization:"Bearer sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9"},cache:"no-store"});
+      if(r.ok){const rows=await r.json();
+        if(rows&&rows.length)enhConfig=enhValidate(rows[0].config);}
+    }catch(e){/* chup-chaap default setting */}
+    enhChecking=null;
+    return enhConfig;
+  })();
+  return enhChecking;
+}
+enhCheck(true);
+setInterval(()=>enhCheck(true),5*60*1000);
 const kb=b=>Math.max(1,Math.round(b/1024));
 /* ---------- security: escape, safe naam, upload jaanch, error par update ---------- */
 const escHtml=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -890,7 +924,7 @@ let deferredInstall=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
 $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}};
 /* ---------- auto-update: naya version mile to banner, reload sirf user ke dabane par ---------- */
-const APP_VERSION="v20261230a";
+const APP_VERSION="v20261231a";
 let swReg=null,updateReady=false;
 function showUpdateBanner(){$("updateBanner").style.display="";}
 async function checkForUpdate(manual){
@@ -1197,14 +1231,17 @@ function makeEditor(canvas,zoomEl,opts){
     st.zoom=1;st.rot=0;st.flipH=1;st.flipV=1;st.showOriginal=false;syncZoomUI();setMode('move');
     fit();draw();if(opts.onChange)opts.onChange();return true;}
   async function enhance(){
-    if(!st.img)return false;pushHistory();
+    if(!st.img)return false;
+    await enhCheck(false); // 60 second se purana check ho to pehle chup-chaap naya le lo
+    const cfg=enhConfig;
+    pushHistory();
     st.showOriginal=false;
     const work=st.cutout||st.img;
     // chhoti photo ko 1.6x bada karo (upscale) taaki saaf dikhe, badi ko 2400 tak rakho
     let c=imgToCanvas(work,2400);
     const maxSide=Math.max(c.width,c.height);
     if(maxSide<900){
-      const sc=Math.min(1.6,1600/maxSide);
+      const sc=Math.min(cfg.upscale,1600/maxSide);
       const up=document.createElement("canvas");
       up.width=Math.round(c.width*sc);up.height=Math.round(c.height*sc);
       const ux=up.getContext("2d");ux.imageSmoothingEnabled=true;ux.imageSmoothingQuality="high";
@@ -1226,17 +1263,17 @@ function makeEditor(canvas,zoomEl,opts){
     const range=Math.max(40,hi-lo);
     // gamma table: andheri photo roshan, safedi bani rahe
     const gamma=new Uint8ClampedArray(256);
-    for(let v=0;v<256;v++)gamma[v]=clamp(255*Math.pow(v/255,0.88),0,255);
+    for(let v=0;v<256;v++)gamma[v]=clamp(255*Math.pow(v/255,cfg.brightness),0,255);
     for(let y=0;y<H;y++){
       for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d[i+3]<10)continue;
         let r=(d[i]*kr-lo)*255/range,g=(d[i+1]*kg-lo)*255/range,b=(d[i+2]*kbl-lo)*255/range;
         const gray=0.299*r+0.587*g+0.114*b;
         const mx=Math.max(r,g,b),mn=Math.min(r,g,b);
-        const vib=1.28-0.35*((mx-mn)/255); // vibrance: feeke rang zyada, tez rang kam
+        const vib=cfg.colour-0.35*((mx-mn)/255); // vibrance: feeke rang zyada, tez rang kam
         r=gray+(r-gray)*vib;g=gray+(g-gray)*vib;b=gray+(b-gray)*vib;
-        d[i]=gamma[Math.round(clamp((r-128)*1.08+130,0,255))];
-        d[i+1]=gamma[Math.round(clamp((g-128)*1.08+130,0,255))];
-        d[i+2]=gamma[Math.round(clamp((b-128)*1.08+130,0,255))];}
+        d[i]=gamma[Math.round(clamp((r-128)*cfg.contrast+130,0,255))];
+        d[i+1]=gamma[Math.round(clamp((g-128)*cfg.contrast+130,0,255))];
+        d[i+2]=gamma[Math.round(clamp((b-128)*cfg.contrast+130,0,255))];}
       if(y%160===159)await new Promise(r=>setTimeout(r,0)); // UI freeze na ho
     }
     ctx.putImageData(id,0,0);
@@ -1250,13 +1287,13 @@ function makeEditor(canvas,zoomEl,opts){
       const ox=out.getContext("2d");ox.imageSmoothingEnabled=true;ox.imageSmoothingQuality="high";
       ox.drawImage(small,0,0,out.width,out.height);return out;};
     // halka denoise: blur ke saath 18% milao
-    ctx.save();ctx.globalAlpha=0.18;ctx.drawImage(blurOf(c,3),0,0);ctx.restore();
+    ctx.save();ctx.globalAlpha=cfg.denoise;ctx.drawImage(blurOf(c,3),0,0);ctx.restore();
     // unsharp mask: kinare saaf/sharp
     const bd=blurOf(c,4).getContext("2d",{willReadFrequently:true}).getImageData(0,0,W,H).data;
     const id2=ctx.getImageData(0,0,W,H),d2=id2.data;
     for(let y=0;y<H;y++){
       for(let x=0;x<W;x++){const i=(y*W+x)*4;if(d2[i+3]<10)continue;
-        for(let k=0;k<3;k++)d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*1.05,0,255);}
+        for(let k=0;k<3;k++)d2[i+k]=clamp(d2[i+k]+(d2[i+k]-bd[i+k])*cfg.sharpness,0,255);}
       if(y%160===159)await new Promise(r=>setTimeout(r,0));
     }
     ctx.putImageData(id2,0,0);

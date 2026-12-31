@@ -41,6 +41,18 @@ button.primary{background:#b45309}button.danger{background:#b91c1c}button:disabl
 .text{margin:7px 0 10px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
 .reply-box{margin-top:10px}.reply-msg{font-weight:800;margin-left:6px}
 .empty{color:#fff;font-weight:700}
+.enh-card{background:#fff;border:1px solid #e5e7eb;border-left:5px solid #b45309;border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.enh-card h2{margin:0 0 6px;font-size:20px;font-weight:900;color:#0b2a5b}
+.enh-status{font-weight:800;line-height:1.6;margin:0 0 12px;color:#374151}
+.enh-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.enh-row label{flex:0 0 190px;margin:0}
+.enh-row input[type=range]{flex:1 1 160px;min-width:140px;accent-color:#b45309;height:32px}
+.enh-val{flex:0 0 64px;font-weight:900;color:#b45309;text-align:right}
+.enh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.enh-actions button{background:#12325e;color:#fff;border:0;border-radius:9px;padding:12px 18px;font-weight:900;font-size:15px}
+.enh-actions button.primary{background:#b45309}
+.enh-note{color:#6b7280;font-weight:700;line-height:1.6;margin:12px 0 0;font-size:14px}
+@media(max-width:560px){.enh-row label{flex-basis:100%}.enh-val{flex-basis:auto}}
 </style>
 </head>
 <body>
@@ -65,11 +77,26 @@ button.primary{background:#b45309}button.danger{background:#b91c1c}button:disabl
 <div class="topbar"><span class="who">👤 <span id="adminEmail"></span></span>
 <button type="button" id="refreshBtn">🔄 Refresh</button>
 <button type="button" id="logoutBtn" class="danger">Logout</button></div>
+<div class="enh-card" id="enhanceCard">
+<h2>✨ AI Photo Enhance</h2>
+<p class="enh-status" id="enhStatus" role="status">⏳ Setting check ho rahi hai…</p>
+<div class="enh-row"><label for="enhBrightness">Roshni (kam number = zyada roshni)</label><input type="range" id="enhBrightness" min="70" max="110" step="1" value="88"><span class="enh-val" id="enhBrightnessVal">88</span></div>
+<div class="enh-row"><label for="enhColour">Rang</label><input type="range" id="enhColour" min="100" max="160" step="1" value="128"><span class="enh-val" id="enhColourVal">128</span></div>
+<div class="enh-row"><label for="enhContrast">Contrast</label><input type="range" id="enhContrast" min="90" max="130" step="1" value="108"><span class="enh-val" id="enhContrastVal">108</span></div>
+<div class="enh-row"><label for="enhSharpness">Sharpness</label><input type="range" id="enhSharpness" min="0" max="200" step="1" value="105"><span class="enh-val" id="enhSharpnessVal">105</span></div>
+<div class="enh-row"><label for="enhDenoise">Safai (denoise)</label><input type="range" id="enhDenoise" min="0" max="50" step="1" value="18"><span class="enh-val" id="enhDenoiseVal">18</span></div>
+<div class="enh-row"><label for="enhUpscale">Photo bada karna (upscale)</label><input type="range" id="enhUpscale" min="100" max="200" step="1" value="160"><span class="enh-val" id="enhUpscaleVal">160</span></div>
+<div class="enh-actions">
+<button type="button" id="enhDraftBtn">Draft save karo</button>
+<button type="button" id="enhLiveBtn" class="primary">Ek click me sabke liye live karo</button>
+</div>
+<p class="enh-note">Live karte hi nayi setting sabke liye apne aap lag jayegi — kisi user ko update ka koi message ya banner nahi jayega.</p>
+</div>
 <input type="search" id="adminSearch" placeholder="Search name, comment or page…" aria-label="Search comments">
 <p id="adminCount"></p>
 <div id="adminList"></div>
 </section>
 </main>
-<script src="../assets/admin.js?v=7f96f5a6d3" defer></script>
+<script src="../assets/admin.js?v=b6ef8a6bf6" defer></script>
 </body>
 </html>

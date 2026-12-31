@@ -1,13 +1,16 @@
 User-agent: *
 Allow: /
 Disallow: /zdmin/
+Disallow: /zadmin/
 
 User-agent: Mediapartners-Google
 Allow: /
 Disallow: /zdmin/
+Disallow: /zadmin/
 
 User-agent: AdsBot-Google
 Allow: /
 Disallow: /zdmin/
+Disallow: /zadmin/
 
 Sitemap: https://thetechnicalserver.github.io/sitemap.xml

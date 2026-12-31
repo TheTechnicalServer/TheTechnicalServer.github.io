@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Dashboard — The Technical Server</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif;background:#f1f5f9;color:#111827}
+label{display:block;font-weight:800;margin:14px 0 6px;font-size:15px}
+input,select,textarea{width:100%;border:1.5px solid #cbd5e1;border-radius:11px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;color:#111827;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3px rgba(217,119,6,.18)}
+.pwwrap{position:relative}.pwwrap input{padding-right:52px}
+.eye{position:absolute;right:6px;top:6px;width:42px;height:42px;border:0;background:transparent;font-size:20px;cursor:pointer;border-radius:9px}
+.btn{display:inline-block;background:linear-gradient(135deg,#b45309,#d97706);color:#fff;border:0;border-radius:11px;padding:13px 20px;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}.btn:disabled{opacity:.55;cursor:wait}
+.btn.small{padding:9px 14px;font-size:14px}
+.btn.green{background:#047857}.btn.ghost{background:#e2e8f0;color:#111827}.btn.dark{background:#12325e}
+.small{color:#64748b;font-size:14px;font-weight:600}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#0b1220,#12325e 60%,#7f1d1d)}
+.card{background:#fff;border-radius:18px;padding:32px 30px;width:100%;max-width:460px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card h1{margin:0 0 6px;font-size:27px;font-weight:900;text-align:center;color:#0b2a5b}
+.card .sub{text-align:center;color:#475569;font-weight:700;margin:0 0 8px;line-height:1.6}
+.msg{font-weight:800;line-height:1.6;margin:14px 0 0;text-align:center;min-height:24px}
+.note{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:12px;padding:13px 15px;font-weight:700;line-height:1.65;margin-top:16px;font-size:14.5px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:256px;flex:0 0 256px;background:linear-gradient(180deg,#111827,#1e293b);color:#e5e7eb;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;z-index:50}
+.sidebar .brand{padding:20px 18px;border-bottom:1px solid #ffffff22}
+.sidebar .brand b{font-size:23px;color:#fff}.sidebar .brand span{display:block;color:#fca5a5;font-size:13px;font-weight:700;margin-top:2px}
+.sidebar nav{padding:12px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.sidebar nav button{background:none;border:0;color:#cbd5e1;text-align:left;padding:12px 14px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.sidebar nav button:hover{background:#ffffff14;color:#fff}
+.sidebar nav button.active{background:#b45309;color:#fff}
+.pill{background:#dc2626;color:#fff;border-radius:20px;padding:1px 9px;font-size:13px;font-weight:900}
+.sidefoot{margin-top:auto;padding:16px;border-top:1px solid #ffffff22;font-size:14px}
+.sidefoot .who{word-break:break-all;font-weight:800;color:#fcd34d;margin-bottom:10px}
+.main{flex:1;min-width:0;padding:20px 22px 50px}
+.topbar2{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.topbar2 h1{margin:0;font-size:26px;color:#0b2a5b;margin-right:auto}
+.hamb{display:none;background:#12325e;color:#fff;border:0;border-radius:9px;padding:10px 15px;font-size:18px;cursor:pointer}
+.okbox{background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:12px;padding:13px 16px;font-weight:700;line-height:1.65;margin:10px 0}
+.warnbox{background:#fff7ed;border:1.5px solid #fdba74;border-radius:12px;padding:13px 16px;font-weight:700;line-height:1.65;margin:10px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:14px 0}
+.stat{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0f172a0d}
+.stat b{font-size:31px;display:block;line-height:1.1}.stat span{color:#64748b;font-weight:800}
+.stat.red{border-top:5px solid #dc2626}.stat.green{border-top:5px solid #047857}.stat.amber{border-top:5px solid #d97706}.stat.violet{border-top:5px solid #7c3aed}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 10px #0f172a0d}
+.panel h2{margin-top:0;color:#0b2a5b}
+.tblwrap{overflow:auto}.tbl{width:100%;border-collapse:collapse;min-width:660px}
+.tbl th{text-align:left;background:#f8fafc;color:#334155;padding:11px;border-bottom:2px solid #e2e8f0;font-size:14px}
+.tbl td{padding:11px;border-bottom:1px solid #e2e8f0;vertical-align:top}
+.tbl tr:hover td{background:#fff7ed}
+.badge{display:inline-block;border-radius:6px;padding:2px 10px;font-weight:900;font-size:13px;color:#fff;background:#2563eb}
+.badge.author{background:#b45309}.badge.reply{background:#2563eb}.badge.hiddenb{background:#6b7280}
+.badge.pay-pending{background:#d97706}.badge.pay-shot{background:#7c3aed}.badge.pay-paid{background:#047857}.badge.pay-cash{background:#0f766e}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:12px 0}
+.filters .btn{background:#e2e8f0;color:#111827}.filters .btn.on{background:#b45309;color:#fff}
+.filters input{width:auto}
+.citem{background:#fff;border:1px solid #e5e7eb;border-left:5px solid #12325e;border-radius:12px;padding:13px 15px;margin:0 0 12px}
+.citem.is-hidden{opacity:.55;border-left-color:#6b7280}
+.cname{font-weight:900;color:#12325e}.cdate{color:#6b7280;font-size:12.5px;font-weight:600;margin-left:8px}
+.cpage{font-size:13px;color:#4b5563;margin-top:3px;word-break:break-all}.cpage a{color:#b45309;font-weight:700}
+.ctext{margin:7px 0 10px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.cactions button,.reply-box button{background:#12325e;color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:900;font-size:14.5px;margin:0 6px 6px 0;cursor:pointer;font-family:inherit}
+.cactions button.danger{background:#b91c1c}.reply-box button.primary{background:#b45309}
+.reply-msg{font-weight:800;margin-left:6px}
+.enh-row{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.enh-row label{flex:0 0 200px;margin:0}
+.enh-row input[type=range]{flex:1 1 160px;min-width:140px;accent-color:#b45309;height:32px;padding:0;border:0}
+.enh-val{flex:0 0 56px;font-weight:900;color:#b45309;text-align:right}
+.checkrow{font-weight:700;display:block;margin:7px 0}
+.checkrow input{width:auto}
+.notif{border:1px solid #e2e8f0;border-left:5px solid #7c3aed;border-radius:12px;padding:13px 15px;margin:0 0 12px;line-height:1.6}
+.row{display:flex;gap:22px;flex-wrap:wrap}
+.row label input{width:auto}
+@media(max-width:820px){
+ .app{display:block}.hamb{display:block}
+ .sidebar{position:fixed;left:-268px;transition:left .25s;width:256px}
+ .sidebar.open{left:0;box-shadow:0 0 40px #0008}
+ .main{padding:14px 12px 50px}
+ .enh-row label{flex-basis:100%}
+}
+</style>
+</head>
+<body>
+<div id="loginWrap" class="login-wrap">
+  <div class="card">
+    <h1>👑 Ek Hi Admin</h1>
+    <p class="sub">Blog comments, AI setting aur SelfPrint —<br>sab ek hi login se, ek hi jagah.</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" required autocomplete="username" placeholder="jaise xyz@example.com">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password">
+      <p><button type="submit" class="btn" id="loginBtn" style="width:100%">Login karo</button></p>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+    <div class="note">📌 <b>Ek email/password dono jagah rakho:</b> blog admin wala hi email/password SelfPrint par bhi hona chahiye. SelfPrint par usi email/password se dukaan signup karke <b>is_admin</b> on karwao — phir ek hi login se sab chalega. Ek jagah login fail ho to dusri phir bhi chalegi, wajah screen par saaf dikhegi.</div>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><b>👑 Ek Hi Admin</b><span>The Technical Server + SelfPrint</span></div>
+  <nav id="sideNav">
+    <button data-sec="overview" class="active">📊 Overview</button>
+    <button data-sec="comments">💬 Blog Comments</button>
+    <button data-sec="enhance">✨ AI Photo Enhance</button>
+    <button data-sec="shops">🏪 Dukaan User Info</button>
+    <button data-sec="orders">📋 Orders</button>
+    <button data-sec="payments">💰 Payments</button>
+    <button data-sec="notifs">🔔 Notification Bhejo</button>
+    <button data-sec="resets">🔑 Password Reset <span class="pill" id="resetPill" hidden></span></button>
+    <button data-sec="settings">⚙️ Settings</button>
+  </nav>
+  <div class="sidefoot">
+    <div class="who">👤 <span id="whoEmail"></span></div>
+    <button class="btn small ghost" id="logoutBtn" style="width:100%">Logout</button>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar2">
+    <button class="hamb" id="hambBtn" aria-label="Menu">☰</button>
+    <h1 id="secTitle">📊 Overview</h1>
+    <button class="btn small dark" id="refreshBtn">🔄 Refresh</button>
+  </div>
+  <div id="statusBox"></div>
+
+  <section data-panel="overview">
+    <div class="stats" id="ovStats"></div>
+    <div class="panel"><h2>🆕 Taaza dukaanen</h2><div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Dukaan</th><th>Owner</th><th>Mobile</th><th>Email</th><th>Join date</th></tr></thead>
+      <tbody id="ovShops"></tbody></table></div></div>
+    <div class="panel"><h2>📋 Taaza order</h2><div class="tblwrap"><table class="tbl">
+      <thead><tr><th>Date</th><th>Dukaan</th><th>Customer</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+      <tbody id="ovOrders"></tbody></table></div></div>
+  </section>
+
+  <section data-panel="comments" hidden>
+    <div class="panel"><h2>💬 Blog Comments</h2>
+      <input type="search" id="commentSearch" placeholder="🔎 Naam, comment ya page se khojo">
+      <p class="small" id="commentCount" style="margin:12px 0"></p>
+      <div id="commentList"></div>
+    </div>
+  </section>
+
+  <section data-panel="enhance" hidden>
+    <div class="panel"><h2>✨ AI Photo Enhance Setting</h2>
+      <p id="enhStatus" role="status" style="font-weight:800;line-height:1.6">⏳ Setting check ho rahi hai…</p>
+      <div class="enh-row"><label for="enhBrightness">Roshni (kam = zyada roshni)</label><input type="range" id="enhBrightness" min="70" max="110" step="1" value="88"><span class="enh-val" id="enhBrightnessVal">88</span></div>
+      <div class="enh-row"><label for="enhColour">Rang</label><input type="range" id="enhColour" min="100" max="160" step="1" value="128"><span class="enh-val" id="enhColourVal">128</span></div>
+      <div class="enh-row"><label for="enhContrast">Contrast</label><input type="range" id="enhContrast" min="90" max="130" step="1" value="108"><span class="enh-val" id="enhContrastVal">108</span></div>
+      <div class="enh-row"><label for="enhSharpness">Sharpness</label><input type="range" id="enhSharpness" min="0" max="200" step="1" value="105"><span class="enh-val" id="enhSharpnessVal">105</span></div>
+      <div class="enh-row"><label for="enhDenoise">Safai (denoise)</label><input type="range" id="enhDenoise" min="0" max="50" step="1" value="18"><span class="enh-val" id="enhDenoiseVal">18</span></div>
+      <div class="enh-row"><label for="enhUpscale">Photo bada karna (upscale)</label><input type="range" id="enhUpscale" min="100" max="200" step="1" value="160"><span class="enh-val" id="enhUpscaleVal">160</span></div>
+      <p><button class="btn ghost" id="enhDraftBtn">💾 Draft save karo</button>
+      <button class="btn" id="enhLiveBtn">🚀 Ek click me sabke liye live karo</button></p>
+      <p class="small">Live karte hi nayi setting sabke liye apne aap lag jayegi — kisi user ko update ka message nahi jayega.</p>
+    </div>
+  </section>
+
+  <section data-panel="shops" hidden>
+    <div class="panel"><h2>🏪 Dukaan User Info (sab dukaan)</h2>
+      <input id="shopSearch" placeholder="🔎 Dukaan / owner / mobile / email se khojo">
+      <div class="tblwrap" style="margin-top:12px"><table class="tbl">
+      <thead><tr><th>Dukaan</th><th>Owner</th><th>Mobile</th><th>Email</th><th>Rate B&W/Colour</th><th>UPI</th><th>Join date</th><th>Order</th></tr></thead>
+      <tbody id="shopRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-panel="orders" hidden>
+    <div class="panel"><h2>📋 SelfPrint Sab Orders</h2>
+      <input id="orderSearch" placeholder="🔎 Dukaan / customer / order id se khojo">
+      <div class="tblwrap" style="margin-top:12px"><table class="tbl">
+      <thead><tr><th>Date</th><th>Order ID</th><th>Dukaan</th><th>Customer</th><th>Detail</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead>
+      <tbody id="orderRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-panel="payments" hidden>
+    <div class="panel"><h2>💰 Date-wise Payment (sab dukaan)</h2>
+      <div class="filters" id="payFilters">
+        <button class="btn small on" data-range="today">Aaj</button>
+        <button class="btn small" data-range="7d">7 din</button>
+        <button class="btn small" data-range="30d">1 month</button>
+        <button class="btn small" data-range="month">Is mahine</button>
+        <span><label style="margin:0">From</label><input type="date" id="payFrom"></span>
+        <span><label style="margin:0">To</label><input type="date" id="payTo"></span>
+        <button class="btn small" data-range="custom">Custom dekho</button>
+      </div>
+      <div class="stats" id="payStats"></div>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Date</th><th>Dukaan</th><th>Order ID</th><th>Customer</th><th>Amount</th><th>Payment</th></tr></thead>
+      <tbody id="payRows"></tbody></table></div>
+    </div>
+  </section>
+
+  <section data-panel="notifs" hidden>
+    <div class="panel"><h2>🔔 Dukaanon ko Notification Bhejo</h2>
+      <label>Kisko bhejna hai?</label>
+      <div class="row">
+        <label><input type="radio" name="notifTo" value="bulk" checked> 📢 Sab dukaanon ko (bulk)</label>
+        <label><input type="radio" name="notifTo" value="selected"> ✅ Chuni hui dukaanon ko</label>
+      </div>
+      <div id="shopChecks" hidden>
+        <p><button class="btn small ghost" id="checkAll">Sab chuno</button>
+        <button class="btn small ghost" id="checkNone">Sab hatao</button></p>
+        <div id="checkList" style="max-height:260px;overflow:auto;border:1.5px solid #e2e8f0;border-radius:12px;padding:12px"></div>
+      </div>
+      <label>Title</label><input id="notifTitle" maxlength="120" placeholder="Jaise: Naya feature aa gaya">
+      <label>Message</label><textarea id="notifMsg" rows="4" maxlength="1000" placeholder="Dukaanon ko kya batana hai, saaf Hindi me likho"></textarea>
+      <p><button class="btn green" id="sendNotif">🚀 Notification bhejo</button></p>
+    </div>
+    <div class="panel"><h2>📨 Bheji hui notifications</h2><div id="sentList"></div></div>
+  </section>
+
+  <section data-panel="resets" hidden>
+    <div class="panel"><h2>🔑 Password Reset Requests</h2>
+      <p class="small">Dukaan reset form se request bhejti hai, yahan dikhti hai. Pehchan pakki karke naya temporary password do — purana password kabhi nahi dikhta, suraksha ke liye.</p>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Date</th><th>Dukaan</th><th>Owner</th><th>Email</th><th>Mobile</th><th>Wajah</th><th>Status</th><th>Kaam</th></tr></thead>
+      <tbody id="resetRows"></tbody></table></div>
+    </div>
+    <div class="panel"><h2>🆕 Naya Temporary Password Do</h2>
+      <label>Dukaan chuno</label><select id="resetShop"></select>
+      <label>Naya temporary password (kam se kam 8 akshar)</label>
+      <input id="tempPw" type="password" autocomplete="new-password">
+      <p><button class="btn small ghost" id="genPw">🎲 Majboot password banao</button></p>
+      <p><button class="btn" id="doReset">🔑 Password reset karo</button></p>
+      <p class="small">Reset ke baad dukaan ko ye temporary password batao. Dukaan login karke <b>apna naya password set karne par hi</b> dashboard khulega.</p>
+      <div id="resetResult"></div>
+    </div>
+  </section>
+
+  <section data-panel="settings" hidden>
+    <div class="panel"><h2>⚙️ Settings — Login Status</h2><div id="settingsBox"></div></div>
+  </section>
+</main>
+</div>
+<script src="../assets/zadmin.js?v=b6ef8a6bf6" defer></script>
+</body>
+</html>

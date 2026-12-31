@@ -2120,12 +2120,18 @@
       "id": "csir-ugc-net-dec-2026-admit",
       "instagram_post": "https://www.instagram.com/p/Dg3lp-OjrqI/",
       "job_id": null,
-      "note": "Admit card 11 Dec 2026 ko jaari — csirnet.nta.nic.in se download karein. CBT exam 19, 22 aur 27 Dec 2026 ko subject-wise hai.",
-      "official_url": "https://csirnet.nta.nic.in/link/joint-csir-ugc-net-december-2026-admit-card/",
+      "note": "NTA ne Joint CSIR-UGC NET December 2026 ki provisional answer keys aur recorded responses csirnet.nta.nic.in par jaari kar diye hain (Public Notice dated 31.12.2026). Exam 19, 22 aur 27 Dec 2026 ko hua tha. Answer key challenge 31 Dec 2026 se 3 Jan 2027 raat 11:50 PM tak online hoga, challenge fee Rs 200 per question hai aur fee payment ki last date bhi 3 Jan 2027 raat 11:50 PM hai. Ye provisional key hai, final nahi — apna response mila kar hi challenge karein.",
+      "official_url": "https://csirnet.nta.nic.in/",
       "official_website": "https://csirnet.nta.nic.in/",
       "status": "released",
       "status_hi": "जारी हो गया",
-      "title": "Joint CSIR-UGC NET December 2026 — Admit Card"
+      "title": "Joint CSIR-UGC NET December 2026 — Provisional Answer Key Jaari, Challenge 3 Jan 2027 Raat 11:50 Tak",
+      "notification_url": "https://cdnbbsr.s3waas.gov.in/s3efdf562ce2fb0ad460fd8e9d33e57f57/uploads/2026/12/20261231465639625.pdf",
+      "deadline_date": "2027-01-03",
+      "deadline_label": "Answer Key Challenge Last Date",
+      "source": "csirnet.nta.nic.in",
+      "trending": true,
+      "trending_score": 30
     },
     {
       "exam_city_url": "https://ugcnet.nta.nic.in/link/advance-city-intimation-for-ugc-net-december-2026/",
@@ -2418,6 +2424,22 @@
     }
   ],
   "results": [
+    {
+      "id": "ibps-rrb-xiv-office-assistant-reserve-list-2026",
+      "job_id": null,
+      "title": "IBPS RRB XIV Office Assistant Reserve List Allotment Jaari — Apna Status Check Karein",
+      "note": "IBPS ne CRP-RRBs-XIV Office Assistants (Multipurpose) ke liye Provisional Allotment under Reserve List jaari kar diya hai (31 Dec 2026). Reserve list wale candidates ibps.in ke Rural Banks XIV page par official allotment link se apna provisional allotment status check karein aur allot hue RRB ki joining / document verification hidayaton ko follow karein. Listing page par alag deadline nahi dikhi.",
+      "official_url": "https://www.ibps.in/index.php/rural-bank-xiv/",
+      "official_website": "https://www.ibps.in/index.php/rural-bank-xiv/",
+      "notification_url": "https://www.ibps.in/index.php/notification-regarding-crp-rrbsxiv-provisional-allotment-reserve-list-office-assistants-multipurpose/",
+      "result_date": "2026-12-31",
+      "source": "ibps.in",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "instagram_post": null,
+      "trending": true,
+      "trending_score": 25
+    },
     {
       "id": "dsssb-caretaker-male-35-24-marks-edossier-2026",
       "job_id": null,

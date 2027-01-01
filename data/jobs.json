@@ -1706,6 +1706,20 @@
   ],
   "admit_cards": [
     {
+      "id": "supreme-court-computer-test-admit-card-2027",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "Supreme Court Computer Knowledge Test Admit Card Jaari — Museum aur Assistant Librarian Posts",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": null,
+      "note": "Supreme Court of India ne 1 January 2027 ki notice se Assistant Director (Ex-cadre) Supreme Court Museum, Senior Court Assistant (Ex-cadre) Supreme Court Museum aur Assistant Librarian posts ke Computer Knowledge Test ke admit card download link activate kar diya hai. Admit card official notice me diye gaye candidate login (User ID + Password) se download hoga. Test ki date, venue aur reporting time notice me nahi hai — ye sab aapke apne admit card par likha hai, isliye card samay se pehle download karke check kar lein. Ye Junior Court Assistant/Attendant ka admit card nahi hai.",
+      "official_url": "https://www.sci.gov.in/",
+      "official_website": "https://www.sci.gov.in/",
+      "admit_card_url": "https://cdn3.digialm.com//EForms/configuredHtml/32912/95087/login.html",
+      "source": "sci.gov.in"
+    },
+    {
       "id": "up-police-mritak-ashrit-pet-admit-2027",
       "job_id": null,
       "instagram_post": null,
@@ -2540,6 +2554,22 @@
     }
   ],
   "results": [
+    {
+      "id": "isro-icrb-assistant-udc-final-result-2026",
+      "job_id": null,
+      "title": "ISRO Assistant, JPA, UDC, Stenographer Final Result — Zone-Wise Selection Panel Jaari",
+      "note": "ISRO Centralised Recruitment Board (ICRB) ne Advt No. ISRO:ICRB:01(A-JPA):2026 (dated 27.07.2026) ke liye Assistant, Junior Personal Assistant, Upper Division Clerk (UDC) aur Stenographer posts ke Zone-wise Selection Panels written test scores ke saath jaari kar diye hain. Ahmedabad, Bengaluru, Hassan, Hyderabad, Mahendragiri, New Delhi, Sriharikota aur Thiruvananthapuram — 8 zones ke panel PDF official isro.gov.in ke ICRB Recruitment-11 page par hain. Apne zone aur post ka PDF kholkar apna naam/roll number check karein. Aage ki hidayat (offer/appointment) ke liye registered email aur isro.gov.in dekhte rahein.",
+      "official_url": "https://www.isro.gov.in/ICRB_Recruitment11.html",
+      "official_website": "https://www.isro.gov.in/Careers.html",
+      "notification_url": "https://www.isro.gov.in/ICRB_Recruitment11.html",
+      "result_date": "2027-01-01",
+      "source": "isro.gov.in",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "instagram_post": null,
+      "trending": true,
+      "trending_score": 24
+    },
     {
       "id": "ibps-rrb-xiv-office-assistant-reserve-list-2026",
       "job_id": null,

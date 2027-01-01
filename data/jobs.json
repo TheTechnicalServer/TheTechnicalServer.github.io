@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Government Jobs",
-  "last_updated": "2026-12-31",
+  "last_updated": "2027-01-01",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -3362,6 +3362,23 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "MP MSPSTET Answer Key 2026 — Objection AAJ 29 Dec Tak, In-Service Teachers"
+    },
+    {
+      "exam_date": "2026-12-27",
+      "id": "wbpsc-clerkship-part1-2024-answer-key",
+      "instagram_post": null,
+      "job_id": null,
+      "login_url": "https://psc.wb.gov.in/AnswerKeyResponse.jsp",
+      "note": "West Bengal Public Service Commission (WBPSC) ne Clerkship Examination (Part-I), 2024 (Advertisement No. 13/2024) ki provisional answer keys jaari kar di hain — Session-I aur Session-II ka exam 26 December 2026, Session-III ka exam 27 December 2026 ko hua tha. Answer key me koi galti/discrepancy lage to online report karne ki AAKHIRI DATE AAJ 1 January 2027 hai; iske baad bheji gayi discrepancy par vichaar nahi hoga. Apne session ki official answer key PDF psc.wb.gov.in se dekhein, Test Booklet Series aur question serial number note karein, phir official Answer Key Response page se aaj hi submit karein. Official notices me objection fee ka ullekh nahi hai.",
+      "official_url": "https://psc.wb.gov.in/",
+      "official_website": "https://psc.wb.gov.in/",
+      "notification_url": "https://psc.wb.gov.in/Download?param1=202612291545_Provisional_AK_SESSION_I_Clerkship_Preli_2024.pdf&param2=advertisement",
+      "source": "psc.wb.gov.in",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "title": "WBPSC Clerkship Part-I Answer Key 2024 — Objection AAJ 1 Jan 2027 Tak",
+      "trending": true,
+      "trending_score": 35
     }
   ],
   "admissions": []

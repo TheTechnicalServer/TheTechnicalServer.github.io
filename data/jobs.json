@@ -1,6 +1,6 @@
 {
   "site": "The Technical Server — Government Jobs",
-  "last_updated": "2027-01-01",
+  "last_updated": "2027-01-02",
   "instagram": "@thetechnicalserver",
   "youtube": "The Technical Server",
   "jobs": [
@@ -1702,6 +1702,30 @@
       "selection": "Pay Level-14: Rs 39,900 - Rs 1,02,800 (WBS ROPA Rules 2019). Exam date official advertisement me nahi, baad me psc.wb.gov.in par aayegi.",
       "source": "psc.wb.gov.in",
       "added_date": "2027-01-01"
+    },
+    {
+      "id": "iaf-agniveervayu-intake-01-2028",
+      "title": "IAF Agniveervayu Intake 01/2028 — Apply 12 Jan Se 1 Feb 2027, Exam 27-30 March",
+      "title_hi": "IAF अग्निवीरवायु Intake 01/2028 — आवेदन 12 जनवरी से 1 फरवरी 2027",
+      "organisation": "Indian Air Force (IAF)",
+      "category": "Agniveervayu (Agnipath Scheme)",
+      "region": "All India",
+      "posts": null,
+      "notification_no": "Agniveervayu Intake 01/2028",
+      "notification_date": "2027-01-01",
+      "notification_url": "https://iafrecruitment.edcil.co.in/agniveervayu/pdffiles/Final%20Advt%20Agniveervayu%2001%20of%2028.pdf",
+      "official_website": "https://iafrecruitment.edcil.co.in/agniveervayu/",
+      "apply_url": "https://iafrecruitment.edcil.co.in/agniveervayu/",
+      "last_date": "2027-02-01",
+      "last_date_time": "Online registration 12 Jan 2027 subah 11 baje se 1 Feb 2027 raat 11 baje tak. Online exam 27-30 March 2027. Vacancy count official advertisement me nahi diya gaya.",
+      "fee": "Examination fee Rs 550 + 18% GST, non-refundable.",
+      "age": "Date of birth 1 Jan 2006 se 1 July 2010 ke beech (dono date shaamil); enrolment par upper age limit 22 saal.",
+      "qualification": "Unmarried Indian male aur female candidates apply kar sakte hain. Poori eligibility official advertisement PDF me dekhein.",
+      "selection": "Online exam 27-30 March 2027. Aage ke stages official advertisement ke hisaab se honge.",
+      "source": "iafrecruitment.edcil.co.in / indianairforce.nic.in",
+      "added_date": "2027-01-02",
+      "trending": true,
+      "trending_score": 30
     }
   ],
   "admit_cards": [
@@ -3464,6 +3488,40 @@
       "source": "drdo.res.in",
       "trending": true,
       "trending_score": 30
+    },
+    {
+      "id": "bob-local-bank-officer-result-2026",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "Bank of Baroda Local Bank Officer Result 2026 Out — 2,482 Posts, Psychometric Test Jan Dusre Hafte Me",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "result_date": "2026-12-31",
+      "note": "Bank of Baroda (BOB) ne Local Bank Officers (Regular Basis, JMG/S-I) Recruitment Advt BOB/HRM/REC/ADVT/2026/16 ke Online Examination ka result 31 December 2026 ko jaari kar diya hai. Kul 2,482 vacancies ke liye online exam me provisionally shortlisted candidates ke registration numbers official PDF list me diye gaye hain — apna registration number official list me check karein. Shortlisted candidates ko Psychometric Test dena hoga, jo tentatively January 2027 ke dusre hafte me hoga aur mandatory hai. Uske baad jahan lagu ho Language Proficiency Test, Document Verification aur Personal Interview ki jaankari alag se di jayegi. Result sirf official bankofbaroda.bank.in career page se hi check karein.",
+      "official_url": "https://bankofbaroda.bank.in/career/current-opportunities/recruitment-of-local-bank-officers-on-regular-basis-07-09",
+      "official_website": "https://bankofbaroda.bank.in/",
+      "result_url": "https://bankofbaroda.bank.in/-/media/Project/BOB/CountryWebsites/India/Career/2026/26-12/Declaration-of-Online-Examination-Result-31-18.pdf",
+      "login_url": "https://bankofbaroda.bank.in/career/current-opportunities/recruitment-of-local-bank-officers-on-regular-basis-07-09",
+      "source": "bankofbaroda.bank.in",
+      "trending": true,
+      "trending_score": 32
+    },
+    {
+      "id": "dsssb-meter-relay-tester-11-26-result-2026",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "DSSSB Meter & Relay Tester Result 2026 — 34 Posts, E-Dossier 7-21 Jan 2027",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "result_date": "2027-01-01",
+      "note": "Delhi Subordinate Services Selection Board (DSSSB) ne Notice No. 399 dated 1 January 2027 se New Delhi Municipal Council (NDMC) ke Meter & Relay Tester Grade-II (Post Code 11/26, Advertisement 02/2026) ke marks jaari karke e-dossier bulaya hai. Kul 34 vacancies (UR-16, OBC-09, SC-04, ST-02, EWS-03) ke liye Tier-I online exam 1 September 2026 ko hua tha, 2,565 candidates ke marks OARS module (dsssbonline.nic.in) par login karke dekhe ja sakte hain. E-dossier ke liye minimum marks (200 me se): UR 140.87, EWS 128.67, OBC 107.23, SC 133.88, ST 119.01. Shortlisted candidates ko 7 January 2027 se 21 January 2027 tak OARS par e-dossier upload karna hai — closing date ke baad koi aur mauka nahi milega. Final selection merit par hoga, eligibility/document verification ke adheen.",
+      "official_url": "https://dsssb.delhi.gov.in/",
+      "official_website": "https://dsssb.delhi.gov.in/",
+      "result_url": "https://dsssb.delhi.gov.in/sites/default/files/DSSSB/circulars-orders/11-26.pdf",
+      "login_url": "https://dsssbonline.nic.in/",
+      "source": "dsssb.delhi.gov.in",
+      "trending": false,
+      "trending_score": 18
     }
   ],
   "answer_keys": [
@@ -3600,6 +3658,23 @@
       "status": "released",
       "status_hi": "जारी हो गया",
       "title": "RMS CET Answer Key Dec 2026 — OMR Sheet Jaari, Challenge Kal 2 Jan 2027 Tak, Fee Rs 200",
+      "trending": true,
+      "trending_score": 35
+    },
+    {
+      "id": "tgprb-police-constable-2026-answer-key",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "TGPRB Police Constable Answer Key 2026 — 7,112 Posts, Objection 2-4 Jan 2027, Fee Rs 500",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-20",
+      "note": "Telangana Police Recruitment Board (TGPRB) ne SCT Police Constables (Civil) aur equivalent posts ke Preliminary Written Test ki Preliminary Key jaari kar di hai. Kul 7,112 Police Constable vacancies hain, PWT 20 December 2026 ko hua tha. Answer key 1 Jan 2027 shaam se tgprb.in par hai. Galti lage to online objection 2 Jan 2027 subah 8 baje se 4 Jan 2027 shaam 5 baje tak kar sakte hain. Objection fee Rs 500 per objection hai — objection sahi nikla to fee refund ho jayegi.",
+      "official_url": "https://www.tgprb.in/",
+      "official_website": "https://www.tgprb.in/",
+      "notification_url": "https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2001-01-2027.pdf",
+      "login_url": "https://www.tgprb.in/",
+      "source": "tgprb.in",
       "trending": true,
       "trending_score": 35
     }

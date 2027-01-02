@@ -512,7 +512,7 @@
     {
       "added_date": "2026-12-06",
       "age": "22–35 years as on 1 Jul 2027.",
-      "apply_url": "https://uppsc.up.nic.in/candidatepages/notifications.aspx",
+      "apply_url": "https://uppsc.up.nic.in/ApplyOnline.aspx",
       "category": "UP Govt",
       "exam_date": null,
       "fee": "Prelims: Gen/EWS/OBC Rs. 125. SC/ST Rs. 65. PwBD Rs. 25.",
@@ -522,8 +522,8 @@
         "story": "https://www.instagram.com/stories/thetechnicalserver/4047716428715096228"
       },
       "instagram_post": "https://www.instagram.com/p/DgsYH3XEwfa/",
-      "last_date": "2026-12-21",
-      "last_date_time": "21 Dec 2026",
+      "last_date": "2027-01-02",
+      "last_date_time": "Aaj 2 Jan 2027 aakhri din (extension ke baad). Fee reconciliation / online application correction 8 Jan 2027 tak.",
       "login_url": "https://otr.pariksha.nic.in",
       "notification_date": "2026-11-20",
       "notification_no": "Advt. A-6/E-1/2026",
@@ -535,8 +535,10 @@
       "region": "Uttar Pradesh",
       "selection": "Prelims + Mains + Interview",
       "source": "uppsc.up.nic.in",
-      "title": "UPPSC PCS-J Civil Judge (Junior Division) 2026",
-      "title_hi": "यूपीपीएससी PCS-J सिविल जज 2026"
+      "title": "UPPSC PCS-J Civil Judge 2026 — 365 Posts, Last Date Badhi: Aaj 2 Jan 2027 Aakhri Din",
+      "title_hi": "यूपीपीएससी PCS-J सिविल जज 2026",
+      "trending": true,
+      "trending_score": 40
     },
     {
       "added_date": "2026-12-06",
@@ -1825,6 +1827,23 @@
     }
   ],
   "admit_cards": [
+    {
+      "id": "cgssb-forest-guard-fdfg26-admit-card-2027",
+      "job_id": null,
+      "instagram_post": null,
+      "title": "CGSSB Forest Guard Admit Card Jaari — Exam Kal 3 Jan 2027, FDFG26",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2027-01-03",
+      "note": "Chhattisgarh Staff Selection Board (CGSSB) ke Forest Guard (Van Rakshak), Forest & Climate Change Department, dusre charan (main) likhit pariksha FDFG26 ka exam kal 3 January 2027 (Sunday) subah 10:00 baje se dopahar 12:15 baje tak hoga — pehle ye exam 13 December 2026 ko tha, sthagit hokar 3 Jan ko rakha gaya hai. Admit card 28 December 2026 se download ke liye jaari hai. Download ke liye CGSSB profile login par Registered Mobile Number, Password aur Captcha lagega. Admit card print karke valid photo ID ke saath centre par samay se pehle pahunchein; centre aur reporting time admit card par hi diya hai, wahi final hai. Kul posts ki sankhya is exam notice me nahi di gayi hai.",
+      "official_url": "https://cgssb.cgstate.gov.in/",
+      "official_website": "https://cgssb.cgstate.gov.in/",
+      "admit_card_url": "https://vyapamprofile.cgstate.gov.in/Online",
+      "notification_url": "https://cgssb.cgstate.gov.in/uploads/pdfs/1798433566416-78330991.pdf",
+      "source": "cgssb.cgstate.gov.in",
+      "trending": true,
+      "trending_score": 35
+    },
     {
       "id": "dgma-msa-admit-card-2027",
       "job_id": null,

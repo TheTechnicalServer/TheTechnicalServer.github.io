@@ -2,6 +2,8 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://xuloynfnznxfmcelvnek.supabase.co https://dnikunyxpqeyncbbucjh.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -90,13 +92,14 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   <div class="card">
     <h1>👑 Admin Dashboard</h1>
     <p class="sub">Blog comments, AI setting aur SelfPrint —<br>sab ek hi login se, ek hi jagah.</p>
-    <form id="loginForm" autocomplete="on">
+    <form id="loginForm" method="post" autocomplete="on">
       <label for="loginEmail">Email</label>
       <input type="email" id="loginEmail" required autocomplete="username" placeholder="jaise xyz@example.com">
       <label for="loginPassword">Password</label>
       <input type="password" id="loginPassword" required autocomplete="current-password">
       <p><button type="submit" class="btn" id="loginBtn" style="width:100%">Login karo</button></p>
       <p class="msg" id="loginMsg" role="status"></p>
+      <p><button type="button" class="btn ghost" id="nonAdminLogoutBtn" style="width:100%" hidden>Logout karo aur admin email se login karo</button></p>
     </form>
     <div class="note">📌 <b>Ek email/password dono jagah rakho:</b> blog admin wala hi email/password SelfPrint par bhi hona chahiye. SelfPrint par usi email/password se account rakho — admin email se login karte hi ek hi login se sab chalega. Ek jagah login fail ho to dusri phir bhi chalegi, wajah screen par saaf dikhegi.</div>
   </div>
@@ -113,7 +116,7 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
     <button data-sec="shops">🏪 Dukaan User Info</button>
     <button data-sec="orders">📋 Orders</button>
     <button data-sec="payments">💰 Payments</button>
-    <button data-sec="notifs">🔔 Notification Bhejo</button>
+    <button data-sec="notifs">🔔 Notification <span class="pill" id="notifResetPill" hidden></span></button>
     <button data-sec="resets">🔑 Password Reset <span class="pill" id="resetPill" hidden></span></button>
     <button data-sec="settings">⚙️ Settings</button>
   </nav>
@@ -218,6 +221,10 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   </section>
 
   <section data-panel="notifs" hidden>
+    <div class="panel"><h2>🔑 Password Reset Requests <span class="pill" id="resetNotifCount" hidden></span></h2>
+      <div class="warnbox">⚠️ <b>Suraksha niyam:</b> pehchan verify aur temporary password sirf <b>shops table me pehle se registered mobile/email</b> par bhejo. Request me diye gaye number/email par <b>kabhi nahi</b> — koi aur dukaan ke naam se request bhej sakta hai.</div>
+      <div id="resetNotifList"></div>
+    </div>
     <div class="panel"><h2>🔔 Dukaanon ko Notification Bhejo</h2>
       <label>Kisko bhejna hai?</label>
       <div class="row">
@@ -239,11 +246,13 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   <section data-panel="resets" hidden>
     <div class="panel"><h2>🔑 Password Reset Requests</h2>
       <p class="small">Dukaan reset form se request bhejti hai, yahan dikhti hai. Pehchan pakki karke naya temporary password do — purana password kabhi nahi dikhta, suraksha ke liye.</p>
+      <div class="warnbox">⚠️ <b>Suraksha niyam:</b> pehchan verify aur temporary password sirf <b>shops table me pehle se registered mobile/email</b> par bhejo. Request me diye gaye number/email par <b>kabhi nahi</b> — koi aur dukaan ke naam se request bhej sakta hai. Neeche Email/WhatsApp button hamesha registered contact hi use karenge, request wala nahi.</div>
       <div class="tblwrap"><table class="tbl"><thead><tr><th>Date</th><th>Dukaan</th><th>Owner</th><th>Email</th><th>Mobile</th><th>Wajah</th><th>Status</th><th>Kaam</th></tr></thead>
       <tbody id="resetRows"></tbody></table></div>
     </div>
     <div class="panel"><h2>🆕 Naya Temporary Password Do</h2>
       <label>Dukaan chuno</label><select id="resetShop"></select>
+      <div id="resetContactInfo"></div>
       <label>Naya temporary password (kam se kam 8 akshar)</label>
       <input id="tempPw" type="password" autocomplete="new-password">
       <p><button class="btn small ghost" id="genPw">🎲 Majboot password banao</button></p>
@@ -258,6 +267,6 @@ input:focus,select:focus,textarea:focus{border-color:#b45309;box-shadow:0 0 0 3p
   </section>
 </main>
 </div>
-<script src="../assets/admin-dashboard.js?v=a2182be856" defer></script>
+<script src="../assets/admin-dashboard.js?v=3a12c5f14d" defer></script>
 </body>
 </html>

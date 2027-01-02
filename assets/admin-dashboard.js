@@ -1,4 +1,4 @@
-/* The Technical Server — Ek hi Admin Dashboard (/zdmin/ — sirf yehi ek admin page hai)
+/* The Technical Server — Ek hi Admin Dashboard (sirf yehi ek admin page hai)
    Ek login screen, ek email/password: blog project + SelfPrint project
    dono me wahi credentials se login try hota hai. Jo login ho jaye uske
    section chalte hain, jo fail ho uski wajah saaf dikhti hai.
@@ -6,7 +6,8 @@
    15 minute inactive = logout. Publishable key public hai, asal suraksha RLS. */
 (function () {
   "use strict";
-  var BLOG = { url: "https://xuloynfnznxfmcelvnek.supabase.co", key: "sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9", token: "", email: "", ok: false, err: "" };
+  var ADMIN_EMAIL = "thetechnicalserver@gmail.com";
+  var BLOG = { url: "https://xuloynfnznxfmcelvnek.supabase.co", key: "sb_publishable_e9JkjyZdzj1CRikAR6Keeg_yYAr4ad9", token: "", email: "", uid: "", ok: false, err: "", isAdmin: false };
   var SP = { url: "https://dnikunyxpqeyncbbucjh.supabase.co", key: "sb_publishable_bffwGSmDKUEHYGDk6cuH9A_dFla1R0G", token: "", email: "", uid: "", ok: false, err: "", isAdmin: false };
   var AUTHOR_NAME = "The Technical Server";
   var comments = [], shops = [], orders = [], notifs = [], resets = [], payRange = "today", resetReqId = null;
@@ -81,12 +82,17 @@
   });
   function logout(msg) {
     BLOG.token = ""; SP.token = ""; BLOG.ok = SP.ok = false;
+    BLOG.isAdmin = SP.isAdmin = false;
     clearTimeout(idleTimer);
     $("app").hidden = true; $("app").style.display = "none";
     $("loginWrap").hidden = false; $("loginWrap").style.display = "";
+    if ($("nonAdminLogoutBtn")) $("nonAdminLogoutBtn").hidden = true;
     if (msg) { $("loginMsg").style.color = "#b91c1c"; $("loginMsg").textContent = msg; }
   }
   $("logoutBtn").onclick = function () { logout("Logout ho gaya."); };
+  if ($("nonAdminLogoutBtn")) $("nonAdminLogoutBtn").onclick = function () {
+    logout("Logout ho gaya. Ab admin email se login karo.");
+  };
 
   /* ---------- Section navigation ---------- */
   document.querySelectorAll("#sideNav button").forEach(function (b) {
@@ -100,11 +106,74 @@
   $("hambBtn").onclick = function () { $("sidebar").classList.toggle("open"); };
   $("refreshBtn").onclick = loadAll;
 
+  /* ---------- Galat try par cooldown (account lock NAHI hota) ----------
+     5 galat try = 60 second rukna padega, uske baad phir 5 galat try =
+     5 minute. Account band/lock nahi hota, sahi password cooldown ke
+     baad chalega. State localStorage me hai taaki refresh se cooldown
+     na hate. Asli suraksha Supabase Auth + RLS hai, ye sirf extra rok hai. */
+  var COOLDOWN_KEY = "tts_admin_login_cooldown";
+  var cooldownTimer = null;
+  function cooldownState() {
+    try {
+      var s = JSON.parse(localStorage.getItem(COOLDOWN_KEY) || "{}");
+      return { fails: Number(s.fails) || 0, level: Number(s.level) || 0, until: Number(s.until) || 0 };
+    } catch (e) { return { fails: 0, level: 0, until: 0 }; }
+  }
+  function cooldownSave(s) {
+    try { localStorage.setItem(COOLDOWN_KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function cooldownRemaining() {
+    return Math.max(0, Math.ceil((cooldownState().until - Date.now()) / 1000));
+  }
+  function showCooldown() {
+    var left = cooldownRemaining(), btn = $("loginBtn");
+    clearInterval(cooldownTimer);
+    if (!left) { btn.disabled = false; btn.textContent = "Login karo"; return false; }
+    btn.disabled = true;
+    var tick = function () {
+      var s = cooldownRemaining();
+      if (!s) {
+        clearInterval(cooldownTimer);
+        btn.disabled = false; btn.textContent = "Login karo";
+        $("loginMsg").style.color = "#047857";
+        $("loginMsg").textContent = "Cooldown khatm — ab sahi email/password se phir login karo. Account lock nahi hua tha.";
+        return;
+      }
+      btn.textContent = "Cooldown: " + s + " second ruko";
+      $("loginMsg").style.color = "#b91c1c";
+      $("loginMsg").textContent = "Bahut galat try ho gayi — suraksha ke liye " + s +
+        " second ka cooldown hai. Account lock nahi hua hai; cooldown ke baad sahi password chalega.";
+    };
+    tick();
+    cooldownTimer = setInterval(tick, 1000);
+    return true;
+  }
+  function noteFailedTry() {
+    var s = cooldownState();
+    s.fails += 1;
+    if (s.fails >= 5) {
+      var waitSec = s.level === 0 ? 60 : 300;
+      s.until = Date.now() + waitSec * 1000;
+      s.level += 1; s.fails = 0;
+      cooldownSave(s);
+      return waitSec;
+    }
+    cooldownSave(s);
+    return 0;
+  }
+  function resetCooldown() {
+    try { localStorage.removeItem(COOLDOWN_KEY); } catch (e) {}
+    clearInterval(cooldownTimer);
+  }
+  showCooldown();
+
   /* ---------- Login: ek baar, dono project ---------- */
   $("loginForm").addEventListener("submit", function (e) {
     e.preventDefault();
+    if (showCooldown()) return;
     var email = $("loginEmail").value.trim(), password = $("loginPassword").value;
     var btn = $("loginBtn"); btn.disabled = true;
+    if ($("nonAdminLogoutBtn")) $("nonAdminLogoutBtn").hidden = true;
     $("loginMsg").style.color = "#374151";
     $("loginMsg").textContent = "Login ho raha hai — blog aur SelfPrint dono me…";
     Promise.all([loginProj(BLOG, email, password), loginProj(SP, email, password)])
@@ -113,14 +182,57 @@
         if (!BLOG.ok && !SP.ok) {
           $("app").hidden = true; $("app").style.display = "none";
           $("loginWrap").hidden = false; $("loginWrap").style.display = "";
+          var waitSec = noteFailedTry();
+          if (waitSec) { showCooldown(); return; }
+          var leftTries = 5 - cooldownState().fails;
           $("loginMsg").style.color = "#b91c1c";
-          $("loginMsg").textContent = "Login nahi hua. Blog: " + BLOG.err + " · SelfPrint: " + SP.err;
+          $("loginMsg").textContent = "Login nahi hua — email/password galat hai. Account lock nahi hota, " +
+            "lekin " + leftTries + " aur galat try par cooldown lagega (pehle 60 second, phir 5 minute).";
           return;
         }
-        return openApp();
+        return verifyAdminAndOpen();
       })
-      .then(function () { btn.disabled = false; });
+      .then(function () { if (!cooldownRemaining()) btn.disabled = false; });
   });
+
+  /* Admin check bina dashboard kabhi nahi khulta: blog admin email YA
+     SelfPrint shops.is_admin — dono me se ek pakka ho tabhi openApp.
+     Jo project admin nahi hai uska token turant saaf kar dete hain taaki
+     non-admin account se koi data load hi na ho. */
+  function verifyAdminAndOpen() {
+    BLOG.isAdmin = BLOG.ok && (BLOG.email || "").toLowerCase() === ADMIN_EMAIL;
+    var checkSp = SP.ok
+      ? api(SP, "/rest/v1/shops?owner_id=eq." + encodeURIComponent(SP.uid) + "&select=id,is_admin")
+          .then(function (rows) {
+            SP.isAdmin = (SP.email || "").toLowerCase() === ADMIN_EMAIL || !!(rows && rows[0] && rows[0].is_admin);
+          })
+          .catch(function () {
+            SP.isAdmin = (SP.email || "").toLowerCase() === ADMIN_EMAIL;
+          })
+      : Promise.resolve();
+    return checkSp.then(function () {
+      if (BLOG.ok && !BLOG.isAdmin) {
+        BLOG.token = ""; BLOG.ok = false;
+        BLOG.err = "login ho gaya lekin ye blog admin account nahi hai";
+      }
+      if (SP.ok && !SP.isAdmin) {
+        SP.token = ""; SP.ok = false;
+        SP.err = "login ho gaya lekin ye SelfPrint admin account nahi hai";
+      }
+      if (!BLOG.isAdmin && !SP.isAdmin) {
+        BLOG.token = ""; SP.token = ""; BLOG.ok = SP.ok = false;
+        $("app").hidden = true; $("app").style.display = "none";
+        $("loginWrap").hidden = false; $("loginWrap").style.display = "";
+        $("loginMsg").style.color = "#b91c1c";
+        $("loginMsg").textContent = "⚠️ Ye account admin nahi hai, isliye dashboard nahi khulega. " +
+          "Admin email (" + ADMIN_EMAIL + ") se login karo.";
+        if ($("nonAdminLogoutBtn")) $("nonAdminLogoutBtn").hidden = false;
+        return;
+      }
+      resetCooldown();
+      return openApp();
+    });
+  }
 
   function statusHtml() {
     var h = "";
@@ -129,29 +241,22 @@
       : '<div class="warnbox">⚠️ <b>Blog admin login nahi hua:</b> ' + esc(BLOG.err) + " — blog comments/AI setting nahi chalegi. Wahi email/password rakho jo blog admin ka hai.</div>";
     if (SP.ok && SP.isAdmin) {
       h += '<div class="okbox">✅ <b>SelfPrint admin login ho gaya</b> (' + esc(SP.email) + ") — dukaan info, order, payment, notification, password reset sab chalega.</div>";
-    } else if (SP.ok) {
-      h += '<div class="warnbox">⚠️ <b>SelfPrint login ho gaya lekin ye account admin nahi hai</b> — sab dukaanon ki jaankari nahi dikhegi. Admin email thetechnicalserver@gmail.com se login karo.</div>';
     } else {
-      h += '<div class="warnbox">⚠️ <b>SelfPrint login nahi hua:</b> ' + esc(SP.err) + " — pehle SelfPrint par <b>isi email aur isi password</b> se dukaan account banao (signup), tab tak SelfPrint wale section khaali rahenge.</div>";
+      h += '<div class="warnbox">⚠️ <b>SelfPrint admin login nahi hua:</b> ' + esc(SP.err) + " — SelfPrint par <b>isi admin email aur isi password</b> wala account rakho, tab tak SelfPrint wale section khaali rahenge.</div>";
     }
     return h;
   }
 
+  /* Sirf verifyAdminAndOpen() se bulaya jata hai — admin pakka hone ke baad hi */
   function openApp() {
-    var checkAdmin = SP.ok
-      ? api(SP, "/rest/v1/shops?owner_id=eq." + encodeURIComponent(SP.uid) + "&select=id,is_admin")
-          .then(function (rows) { SP.isAdmin = (SP.email || "").toLowerCase() === "thetechnicalserver@gmail.com" || !!(rows && rows[0] && rows[0].is_admin); })
-          .catch(function () { SP.isAdmin = false; })
-      : Promise.resolve();
-    return checkAdmin.then(function () {
-      $("loginWrap").hidden = true; $("loginWrap").style.display = "none";
-      $("app").hidden = false; $("app").style.display = "";
-      window.scrollTo(0, 0);
-      $("whoEmail").textContent = BLOG.email || SP.email;
-      addEyeIcons();
-      armIdle();
-      return loadAll();
-    });
+    if (!BLOG.isAdmin && !SP.isAdmin) return Promise.resolve();
+    $("loginWrap").hidden = true; $("loginWrap").style.display = "none";
+    $("app").hidden = false; $("app").style.display = "";
+    window.scrollTo(0, 0);
+    $("whoEmail").textContent = BLOG.ok ? BLOG.email : SP.email;
+    addEyeIcons();
+    armIdle();
+    return loadAll();
   }
 
   function loadAll() {
@@ -194,7 +299,9 @@
       return '<div class="citem' + (r.is_hidden ? " is-hidden" : "") + '" data-id="' + esc(r.id) + '">' +
         '<div><span class="cname">' + esc(r.name) + "</span>" + badges +
         '<span class="cdate">' + esc(fmtDate(r.created_at)) + "</span></div>" +
-        '<div class="cpage">Page: <a href="' + esc(r.page_path) + '" target="_blank" rel="noopener">' + esc(r.page_path) + "</a></div>" +
+        '<div class="cpage">Page: ' + (safePageHref(r.page_path)
+          ? '<a href="' + esc(safePageHref(r.page_path)) + '" target="_blank" rel="noopener noreferrer">' + esc(r.page_path) + "</a>"
+          : esc(r.page_path)) + "</div>" +
         '<div class="ctext">' + esc(r.comment) + "</div>" +
         '<div class="cactions">' +
         '<button type="button" data-act="reply">↩️ Reply</button>' +
@@ -207,6 +314,15 @@
     }).join("") || '<p class="small">Koi comment nahi mila.</p>';
   }
   $("commentSearch").addEventListener("input", renderComments);
+  /* page_path user-side data hai — link sirf https:// ya apni site ke
+     /path par bane; javascript:/data://// jaisi scheme par link nahi,
+     sirf text dikhega. */
+  function safePageHref(p) {
+    var s = String(p || "").trim();
+    if (/^https:\/\//i.test(s)) return s;
+    if (s === "/" || /^\/[^\/\\]/.test(s)) return s;
+    return "";
+  }
   $("commentList").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-act]"); if (!btn) return;
     var item = btn.closest(".citem"), id = item.getAttribute("data-id");
@@ -624,9 +740,96 @@
     }).catch(function (e) { alert("Notification nahi gayi: " + e.message); });
   };
 
+  /* ---------- Password reset: registered contact hi sach hai ----------
+     Request me diya email/mobile koi bhi likh sakta hai. Verify aur
+     temporary password sirf shops table ke registered email/mobile par
+     jayega — Email/WhatsApp button wahi use karte hain, request wala
+     kabhi nahi. Registered contact na mile to button band + wajah. */
+  var SELFPRINT_LOGIN_URL = "https://thetechnicalserver.github.io/selfprint/dashboard.html";
+  function pendingResets() {
+    return resets.filter(function (r) { return r.status === "pending"; });
+  }
+  function shopById(id) {
+    return shops.filter(function (x) { return x.id === id; })[0] || null;
+  }
+  function registeredEmail(shop) {
+    var e = String((shop && shop.email) || "").trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : "";
+  }
+  function registeredMobile(shop) {
+    var d = String((shop && shop.mobile) || "").replace(/\D/g, "");
+    if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
+    if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
+    return /^[6-9]\d{9}$/.test(d) ? d : "";
+  }
+  function resetMessage(shop, pw) {
+    return "Namaste " + (shop.owner_name || "XYZ") + " ji, aapki dukaan " + (shop.shop_name || "") +
+      " ka SelfPrint password reset ho gaya hai.\n\nTemporary password: " + pw +
+      "\nLogin link: " + SELFPRINT_LOGIN_URL +
+      "\n\nIsi temporary password se login karo — login karte hi aapko apna naya password set karna hoga, tabhi dashboard khulega. Ye password kisi aur ko mat batao.\n— The Technical Server (SelfPrint)";
+  }
+  function selectResetRequest(req) {
+    if (!req) return;
+    resetReqId = req.id;
+    var s = shops.filter(function (x) {
+      return (x.email || "").toLowerCase() === String(req.email || "").toLowerCase();
+    })[0];
+    if (s) $("resetShop").value = s.id;
+    renderResetContact(req);
+    return !!s;
+  }
+  function renderResetContact(req) {
+    var box = $("resetContactInfo"); if (!box) return;
+    var shop = shopById($("resetShop").value);
+    if (!shop) { box.innerHTML = ""; return; }
+    var email = registeredEmail(shop), mobile = registeredMobile(shop);
+    var h = '<div class="okbox">🏪 <b>Registered contact (shops table):</b> ' + esc(shop.shop_name) +
+      " · Owner: " + esc(shop.owner_name || "XYZ") +
+      "<br>📧 Email: " + (email ? "<b>" + esc(email) + "</b>" : "<b>registered email nahi mila</b>") +
+      "<br>📱 Mobile: " + (mobile ? "<b>" + esc(mobile) + "</b>" : "<b>registered mobile nahi mila</b>") +
+      "<br><span class=\"small\">Pehchan isi registered number/email par verify karo, aur temporary password bhi sirf yahi bhejo.</span></div>";
+    if (req) {
+      var reqEmail = String(req.email || "").trim().toLowerCase();
+      var reqMobile = String(req.mobile || "").replace(/\D/g, "").slice(-10);
+      if ((reqEmail && reqEmail !== email.toLowerCase()) || (reqMobile && mobile && reqMobile !== mobile)) {
+        h += '<div class="warnbox">🚨 <b>Request wala contact registered contact se match nahi karta!</b> ' +
+          "Request me email: " + esc(req.email || "-") + " · mobile: " + esc(req.mobile || "-") +
+          " — is par password <b>kabhi mat bhejo</b>. Pehle registered number par call karke pehchan pakki karo, " +
+          "match na ho to reset mat karo.</div>";
+      }
+    }
+    box.innerHTML = h;
+  }
+  function renderResetNotifs() {
+    var list = $("resetNotifList"); if (!list) return;
+    var pending = pendingResets();
+    [$("resetNotifCount"), $("notifResetPill")].forEach(function (pill) {
+      if (pill) { pill.hidden = !pending.length; pill.textContent = pending.length; }
+    });
+    list.innerHTML = pending.map(function (r) {
+      return '<div class="notif"><b>🔑 ' + esc(r.shop_name || "-") + "</b> — password reset request" +
+        "<br>Owner: " + esc(r.owner_name || "XYZ") +
+        "<br>📧 Request email: " + esc(r.email || "-") + " · 📱 Request mobile: " + esc(r.mobile || "-") +
+        "<br>Wajah: " + esc(r.reason || "-") +
+        '<br><span class="small">' + fmtDate(r.created_at) + " · ⏳ Baki hai</span>" +
+        '<br><button class="btn small green" data-goto-reset="' + esc(r.id) + '" style="margin-top:8px">🔑 Password Reset tab par jao</button></div>';
+    }).join("") || '<p class="small">Koi pending password reset request nahi hai. ✅</p>';
+  }
+  if ($("resetNotifList")) $("resetNotifList").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-goto-reset]"); if (!btn) return;
+    var req = resets.filter(function (r) { return r.id === btn.getAttribute("data-goto-reset"); })[0];
+    var nav = document.querySelector('#sideNav button[data-sec="resets"]');
+    if (nav) nav.click();
+    if (req && !selectResetRequest(req)) {
+      alert("Is email ki dukaan shops list me nahi mili — pehchan pakki karke Password Reset tab me dukaan khud chuno. Request wale number par password kabhi mat bhejo.");
+    }
+    $("tempPw").focus();
+  });
+
   function renderResets() {
-    var open = resets.filter(function (r) { return r.status === "pending"; }).length;
+    var open = pendingResets().length;
     $("resetPill").hidden = !open; $("resetPill").textContent = open;
+    renderResetNotifs();
     $("resetRows").innerHTML = resets.map(function (r) {
       return "<tr><td>" + fmtDate(r.created_at) + "</td><td><b>" + esc(r.shop_name || "-") + "</b></td><td>" +
         esc(r.owner_name || "XYZ") + "</td><td>" + esc(r.email || "-") + "</td><td>" + esc(r.mobile || "-") +
@@ -636,18 +839,21 @@
           ? '<button class="btn small green" data-reset-req="' + esc(r.id) + '" data-reset-email="' + esc(r.email || "") + '">Reset karo</button>'
           : "") + "</td></tr>";
     }).join("") || '<tr><td colspan="8">Koi reset request nahi hai.</td></tr>';
+    var prevShop = $("resetShop").value;
     $("resetShop").innerHTML = shops.map(function (s) {
       return '<option value="' + esc(s.id) + '">' + esc(s.shop_name) + " (" + esc(s.owner_name || "XYZ") +
         " · " + esc(s.mobile || "-") + ")</option>";
     }).join("");
+    if (prevShop && shopById(prevShop)) $("resetShop").value = prevShop;
+    renderResetContact();
   }
+  $("resetShop").addEventListener("change", function () { renderResetContact(); });
   $("resetRows").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-reset-req]"); if (!btn) return;
-    var email = btn.getAttribute("data-reset-email") || "";
-    var s = shops.filter(function (x) { return (x.email || "").toLowerCase() === email.toLowerCase(); })[0];
-    if (s) $("resetShop").value = s.id;
-    else alert("Is email ki dukaan list me nahi mili — pehchan pakki karke neeche dukaan khud chuno.");
-    resetReqId = btn.getAttribute("data-reset-req");
+    var req = resets.filter(function (r) { return r.id === btn.getAttribute("data-reset-req"); })[0];
+    if (!selectResetRequest(req)) {
+      alert("Is email ki dukaan shops list me nahi mili — pehchan pakki karke neeche dukaan khud chuno. Request wale number/email par password kabhi mat bhejo.");
+    }
     $("tempPw").focus();
   });
   $("genPw").onclick = function () {
@@ -661,7 +867,11 @@
     var shopId = $("resetShop").value, pw = $("tempPw").value;
     if (!shopId) return alert("Dukaan chuno");
     if (pw.length < 8) return alert("Temporary password kam se kam 8 akshar ka rakho");
-    if (!confirm(shopName(shopId) + " ka password reset kar dein? Purana password band ho jayega.")) return;
+    var shop = shopById(shopId) || {};
+    if (!confirm(shopName(shopId) + " ka password reset kar dein? Purana password band ho jayega.\n\n" +
+      "Pehchan registered contact par verify ki hai na?\nRegistered email: " + (registeredEmail(shop) || "nahi mila") +
+      "\nRegistered mobile: " + (registeredMobile(shop) || "nahi mila") +
+      "\nRequest wale number/email par password kabhi mat bhejo.")) return;
     fetch(SP.url + "/functions/v1/admin-reset-password", {
       method: "POST",
       headers: { "apikey": SP.key, "Authorization": "Bearer " + SP.token, "Content-Type": "application/json" },
@@ -673,8 +883,26 @@
       });
     }).then(function () {
       resetReqId = null;
-      $("resetResult").innerHTML = '<div class="okbox" style="font-size:17px">✅ Password reset ho gaya — dukaan ko ye temporary password batao: <b>' +
-        esc(pw) + '</b><br><span style="font-size:14px">Dukaan login karke apna naya password set karegi, tabhi dashboard khulega.</span></div>';
+      /* Bhejna sirf shops table ke registered contact par — request wala
+         email/mobile yahan istemal hi nahi hota. */
+      var shop = shopById(shopId) || {};
+      var email = registeredEmail(shop), mobile = registeredMobile(shop);
+      var msg = resetMessage(shop, pw);
+      var mailBtn = email
+        ? '<a class="btn green" href="mailto:' + esc(email) + "?subject=" +
+          encodeURIComponent("SelfPrint password reset — " + (shop.shop_name || "aapki dukaan")) +
+          "&body=" + encodeURIComponent(msg) + '">📧 Email bhejo (' + esc(email) + ")</a>"
+        : '<button class="btn green" disabled title="Registered email nahi mila">📧 Email bhejo</button>' +
+          ' <span class="small">Registered email shops table me nahi mila — email button band hai, request wale email par mat bhejo.</span>';
+      var waBtn = mobile
+        ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/91' + mobile +
+          "?text=" + encodeURIComponent(msg) + '">💬 WhatsApp bhejo (' + esc(mobile) + ")</a>"
+        : '<button class="btn" disabled title="Registered mobile nahi mila">💬 WhatsApp bhejo</button>' +
+          ' <span class="small">Registered mobile shops table me nahi mila — WhatsApp button band hai, request wale number par mat bhejo.</span>';
+      $("resetResult").innerHTML = '<div class="okbox" style="font-size:17px">✅ Password reset ho gaya — temporary password: <b>' +
+        esc(pw) + '</b><br><span style="font-size:14px">Dukaan login karke apna naya password set karegi, tabhi dashboard khulega. ' +
+        "Neeche wale button sirf <b>registered</b> email/mobile par bhejte hain.</span>" +
+        '<p style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">' + mailBtn + waBtn + "</p></div>";
       return api(SP, "/rest/v1/reset_requests?select=*&order=created_at.desc&limit=200")
         .then(function (rows) { resets = rows || []; renderResets(); renderOverview(); }).catch(function () {});
     }).catch(function (e) {
@@ -688,9 +916,7 @@
       "<p><b>Blog admin:</b> " + (BLOG.ok ? "✅ login hai (" + esc(BLOG.email) + ")" : "❌ login nahi — " + esc(BLOG.err)) + "</p>" +
       "<p><b>SelfPrint admin:</b> " + (SP.ok ? (SP.isAdmin ? "✅ admin login hai (" + esc(SP.email) + ")" : "⚠️ login hai lekin admin nahi (" + esc(SP.email) + ") — admin email se login karo") : "❌ login nahi — " + esc(SP.err)) + "</p>" +
       "<p><b>Ek email/password dono jagah:</b> blog admin wala hi email/password SelfPrint par bhi rakho. SelfPrint par usi email/password se account rakho — admin email se login karte hi sab chalega, alag se kuch on nahi karwana.</p>" +
-      "<p><b>Suraksha:</b> password kahin save nahi hota, refresh par logout, 15 minute inactive par logout, purana password kahin nahi dikhta, service key website me nahi hai.</p>" +
-      '<p><a class="btn ghost" href="../zdmin/">Purana blog admin (/zdmin/)</a> ' +
-      '<a class="btn ghost" href="../selfprint/admin.html">Purana SelfPrint admin</a></p>';
+      "<p><b>Suraksha:</b> password kahin save nahi hota, refresh par logout, 15 minute inactive par logout, purana password kahin nahi dikhta, service key website me nahi hai. Admin page ka link public site par kahin nahi hai — page seedha apne bookmark se kholo.</p>";
   }
 
   function renderAll() {

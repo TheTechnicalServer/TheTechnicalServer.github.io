@@ -1750,6 +1750,30 @@
       "added_date": "2027-01-02",
       "trending": true,
       "trending_score": 40
+    },
+    {
+      "id": "upsssc-assistant-deputy-controller-01-exam-2027",
+      "title": "UPSSSC Assistant Deputy Controller 2027 — 105 Posts, Apply 15 Jan Se 5 Feb 2027, Fee Rs 25",
+      "title_hi": "UPSSSC सहायक उपनियंत्रक भर्ती 2027 — 105 पद, आवेदन 15 जनवरी से 5 फरवरी",
+      "added_date": "2027-01-02",
+      "organisation": "Uttar Pradesh Subordinate Services Selection Commission (UPSSSC), Lucknow",
+      "category": "Assistant Deputy Controller (Sahayak Up Niyantrak) Main Examination-2027, Advt 01-Exam/2027",
+      "posts": 105,
+      "last_date": "2027-02-05",
+      "last_date_time": "Online application 15 Jan 2027 se 5 Feb 2027 tak upsssc.gov.in par; fee adjustment aur form correction 11 Feb 2027 tak.",
+      "notification_date": "2027-01-01",
+      "notification_no": "01-Exam/2027",
+      "notification_url": "https://upsssc.gov.in/ViewPdf.aspx?ropTJRYN83gVoPTV+148LjPqsrs45NedcnQ+dPA1aTA=",
+      "official_website": "https://upsssc.gov.in/",
+      "apply_url": "https://upsssc.gov.in/",
+      "fee": "Application fee Rs 0 + online processing fee Rs 25, kul Rs 25 sab categories ke liye (official fee table). Main exam fee shortlist hue candidates ko admit card download se pehle alag se deni hogi.",
+      "age": "21 se 40 saal, recruitment calendar year ke 1 July ke hisaab se; chhoot niyamo ke hisaab se.",
+      "qualification": "Bachelor degree (recognised university) + valid UPSSSC PET-2025 score jaruri. Shortlisting PET-2025 normalized score par category-wise vacancies ke 15 guna tak hogi.",
+      "region": "Uttar Pradesh",
+      "selection": "PET-2025 score par shortlist, phir Assistant Deputy Controller Main Examination. Vacancy breakup: General selection 104 (UR 42, SC 23, ST 2, OBC 27, EWS 10) + Special selection 1 (OBC), kul 105.",
+      "source": "upsssc.gov.in",
+      "trending": true,
+      "trending_score": 30
     }
   ],
   "admit_cards": [
@@ -3715,6 +3739,24 @@
       "source": "tgprb.in",
       "trending": true,
       "trending_score": 35
+    },
+    {
+      "id": "gsssb-cce-468-2026-27-answer-key",
+      "title": "GSSSB CCE Answer Key 2026-27 Out — Advt 468/2026-27, Objection 7 Jan 2027 Raat 11:55 Tak",
+      "title_hi": "GSSSB CCE आंसर की जारी — आपत्ति 7 जनवरी 2027 रात 11:55 तक",
+      "status": "released",
+      "status_hi": "जारी हो गया",
+      "exam_date": "2026-12-16",
+      "login_url": "https://cdn3.digialm.com/EForms/configuredHtml/32791/102137/login.html",
+      "official_url": "https://gsssb.gujarat.gov.in/",
+      "official_website": "https://gsssb.gujarat.gov.in/",
+      "notification_url": "https://gsssb.gujarat.gov.in/ViewFile?fileName=gAAAAABrOHaFGa9nKKopPB1ytFLv0zNbNsELLSgLIGyWr-_BwfEqigZFfnYS8iMcvFdJTeOc_fgSDSjMqOimSAmzHfEZIH8itFSGUCowGKEgRtrTTpTJOVhMnoKpN-U5OSbyBX4ynqRe",
+      "source": "gsssb.gujarat.gov.in",
+      "note": "Gujarat Subordinate Services Selection Board (GSSSB) ne Class-3 Combined Competitive Examination (CCE) Group-A aur Group-B, Advertisement No. 468/2026-27 ki Provisional Answer Key aur Response Sheet jaari kar di hai. Preliminary exam 16 se 23 December 2026 tak hua tha. Galti lage to online objection 1 Jan 2027 shaam 4 baje se 7 Jan 2027 raat 11:55 baje tak hi kar sakte hain — uske baad nahi. Login ke liye Confirmation Number aur Date of Birth DDMMYYYY format me lagegi. Objection ke saath supporting document lagana jaruri hai: zyada se zyada 3 file, PDF/JPG/JPEG, har file 400KB tak. Official notice me objection fee nahi di gayi hai.",
+      "instagram_post": null,
+      "job_id": null,
+      "trending": true,
+      "trending_score": 28
     }
   ],
   "admissions": []
